@@ -1,0 +1,3285 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="theme-color" content="#0a080c" />
+<title>跨时空知己 · 古人AI交友</title>
+<meta name="description" content="完成性格测试，匹配性格契合的古代文人墨客，开启一场跨越时空的灵魂对话。" />
+
+<!-- 字体：书法体用于标题，无衬线用于正文（加载失败时优雅回退到系统楷体/雅黑） -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Zhi+Mang+Xing&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet" />
+
+<style>
+/* ==========================================================================
+   跨时空知己 · 古人AI交友 —— 单页应用样式
+   设计语言：新中式科技风（墨黑 · 暗金 · 朱砂 · 月白）
+   ========================================================================== */
+
+:root {
+  /* 墨色层次（背景） */
+  --bg-0: #0a080c;
+  --bg-1: #131017;
+  --bg-2: #1c1622;
+  --ink: #151019;
+
+  /* 金色 */
+  --gold: #d4b06a;
+  --gold-soft: #e6cf9a;
+  --gold-dim: #a8874e;
+  --gold-glow: rgba(212, 176, 106, 0.45);
+
+  /* 朱砂红 */
+  --cinnabar: #c2402f;
+  --cinnabar-bright: #e0553f;
+
+  /* 月白文字 */
+  --moon: #eae5d8;
+  --moon-dim: #b6b0a4;
+  --moon-faint: #7f7a70;
+
+  /* 描边 */
+  --line: rgba(212, 176, 106, 0.20);
+  --line-soft: rgba(212, 176, 106, 0.10);
+
+  /* 字体 */
+  --font-title: "Ma Shan Zheng", "STXingkai", "KaiTi", "STKaiti", "楷体", serif;
+  --font-script: "Zhi Mang Xing", "STXingkai", "KaiTi", "楷体", serif;
+  --font-body: "Noto Sans SC", -apple-system, "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+
+  /* 缓动 */
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+
+  --tabbar-h: 66px;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  font-family: var(--font-body);
+  color: var(--moon);
+  background:
+    radial-gradient(120% 80% at 50% -10%, #221b2c 0%, transparent 55%),
+    radial-gradient(90% 60% at 85% 110%, #201526 0%, transparent 60%),
+    linear-gradient(180deg, #0a080c 0%, #0d0a11 40%, #0a080c 100%);
+  min-height: 100vh;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  line-height: 1.6;
+}
+
+/* 星空层 */
+#stars { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
+.star {
+  position: absolute;
+  border-radius: 50%;
+  background: var(--moon);
+  opacity: 0;
+  animation: twinkle var(--dur, 4s) ease-in-out infinite;
+  animation-delay: var(--delay, 0s);
+}
+@keyframes twinkle {
+  0%, 100% { opacity: 0; transform: scale(0.6); }
+  50%      { opacity: var(--peak, 0.7); transform: scale(1); }
+}
+
+/* 水墨流动层 */
+#ink { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; mix-blend-mode: screen; }
+.ink-blob { position: absolute; border-radius: 50%; filter: blur(60px); will-change: transform, opacity; }
+.ink-blob.b1 {
+  width: 46vw; height: 46vw; max-width: 520px; max-height: 520px;
+  left: -10vw; top: 6vh;
+  background: radial-gradient(circle, rgba(74, 58, 96, 0.55) 0%, transparent 70%);
+  animation: ink-drift-a 26s ease-in-out infinite alternate;
+}
+.ink-blob.b2 {
+  width: 52vw; height: 52vw; max-width: 600px; max-height: 600px;
+  right: -14vw; top: 30vh;
+  background: radial-gradient(circle, rgba(120, 78, 52, 0.34) 0%, transparent 70%);
+  animation: ink-drift-b 32s ease-in-out infinite alternate;
+}
+.ink-blob.b3 {
+  width: 40vw; height: 40vw; max-width: 460px; max-height: 460px;
+  left: 20vw; bottom: -12vh;
+  background: radial-gradient(circle, rgba(52, 46, 74, 0.50) 0%, transparent 70%);
+  animation: ink-drift-c 38s ease-in-out infinite alternate;
+}
+@keyframes ink-drift-a {
+  0%   { transform: translate(0, 0) scale(1); opacity: 0.7; }
+  50%  { transform: translate(9vw, 6vh) scale(1.18); opacity: 1; }
+  100% { transform: translate(-3vw, 10vh) scale(0.92); opacity: 0.6; }
+}
+@keyframes ink-drift-b {
+  0%   { transform: translate(0, 0) scale(1); opacity: 0.6; }
+  100% { transform: translate(-12vw, -7vh) scale(1.25); opacity: 1; }
+}
+@keyframes ink-drift-c {
+  0%   { transform: translate(0, 0) scale(1); opacity: 0.8; }
+  100% { transform: translate(8vw, -12vh) scale(0.85); opacity: 0.5; }
+}
+
+.grain {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ============================= 内容主体 ============================= */
+.shell {
+  position: relative;
+  z-index: 2;
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 0 22px calc(var(--tabbar-h) + 40px);
+}
+
+/* 页面切换：用 display 控制显隐 */
+.page { display: none; flex-direction: column; }
+.page.active { display: flex; }
+#view-home    { gap: 34px; }
+#view-gallery { gap: 22px; }
+
+/* 入场动画 */
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(22px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ============================= 首页 ============================= */
+.site-header {
+  text-align: center;
+  padding-top: clamp(30px, 7vh, 64px);
+  animation: rise-in 0.9s var(--ease-out-expo) both;
+}
+.brand {
+  font-family: var(--font-title);
+  font-weight: 400;
+  font-size: clamp(34px, 9vw, 46px);
+  letter-spacing: 0.06em;
+  color: var(--gold-soft);
+  text-shadow: 0 0 32px var(--gold-glow);
+  line-height: 1.25;
+}
+.brand-seal {
+  display: inline-block;
+  margin-top: 14px;
+  font-size: 12px;
+  letter-spacing: 0.42em;
+  color: var(--cinnabar);
+  padding: 5px 8px 4px 12px;
+  border: 1px solid rgba(194, 64, 47, 0.5);
+  border-radius: 3px;
+  font-family: var(--font-title);
+}
+.tagline { margin-top: 12px; font-size: 15px; letter-spacing: 0.12em; color: var(--moon-dim); }
+.tagline b { font-weight: 500; color: var(--gold-soft); }
+.tagline .dot { color: var(--cinnabar); margin: 0 2px; }
+
+.hero { position: relative; text-align: center; animation: rise-in 0.9s var(--ease-out-expo) 0.12s both; }
+.hero-visual { position: relative; aspect-ratio: 4 / 3; max-width: 520px; margin: 0 auto; }
+.hero-visual svg { width: 100%; height: 100%; display: block; }
+
+.vortex-ring { transform-origin: 360px 250px; animation: spin var(--spin, 60s) linear infinite; }
+.vortex-ring.r2 { animation-direction: reverse; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.gate-halo { transform-origin: 360px 250px; animation: halo 6s ease-in-out infinite; }
+@keyframes halo {
+  0%, 100% { opacity: 0.75; transform: scale(1); }
+  50%      { opacity: 1; transform: scale(1.08); }
+}
+
+.figure { animation: float var(--fl, 6s) ease-in-out infinite; }
+.figure.f2 { animation-delay: -2s; }
+.figure.f3 { animation-delay: -4s; }
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-9px); }
+}
+
+.orbit-dot { transform-origin: 360px 250px; animation: spin var(--spin, 40s) linear infinite; }
+.orbit-dot circle { animation: twinkle 3s ease-in-out infinite; }
+
+/* CTA */
+.cta-wrap { text-align: center; animation: rise-in 0.9s var(--ease-out-expo) 0.22s both; }
+.cta {
+  position: relative;
+  appearance: none;
+  border: 0;
+  cursor: pointer;
+  font-family: var(--font-title);
+  font-size: clamp(21px, 6vw, 25px);
+  letter-spacing: 0.12em;
+  color: #1a1308;
+  padding: 17px 46px;
+  border-radius: 50px;
+  background: radial-gradient(120% 140% at 30% 0%, #f0d69b 0%, var(--gold) 45%, #b88f4e 100%);
+  box-shadow: 0 8px 28px rgba(212, 176, 106, 0.32), 0 2px 6px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+  transition: transform 0.16s var(--ease-out-quart), box-shadow 0.2s var(--ease-out-quart);
+  overflow: hidden;
+  isolation: isolate;
+}
+.cta::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50px;
+  background: linear-gradient(120deg, transparent 20%, rgba(255, 255, 255, 0.45) 48%, transparent 70%);
+  transform: translateX(-120%);
+  transition: transform 0.7s var(--ease-out-quart);
+}
+.cta:hover { transform: translateY(-2px); box-shadow: 0 12px 34px rgba(212,176,106,0.42), 0 3px 8px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.5); }
+.cta:hover::after { transform: translateX(120%); }
+.cta:active { transform: translateY(1px) scale(0.96); box-shadow: 0 4px 14px rgba(212,176,106,0.25), inset 0 2px 5px rgba(0,0,0,0.28); transition-duration: 0.08s; }
+.cta .ripple {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.55);
+  transform: scale(0);
+  animation: ripple 0.6s var(--ease-out-quart);
+  pointer-events: none;
+  z-index: -1;
+}
+@keyframes ripple { to { transform: scale(4); opacity: 0; } }
+
+.cta-hint { margin-top: 16px; font-size: 13px; letter-spacing: 0.05em; color: var(--moon-faint); }
+.cta-hint em { font-style: normal; color: var(--cinnabar-bright); }
+
+/* 今日名士 */
+.daily { animation: rise-in 0.9s var(--ease-out-expo) 0.32s both; }
+.daily-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+.daily-title {
+  display: flex; align-items: center; gap: 10px;
+  font-family: var(--font-title); font-size: 22px; font-weight: 400;
+  color: var(--gold-soft); letter-spacing: 0.08em;
+}
+.daily-title::before {
+  content: "";
+  width: 4px; height: 22px; border-radius: 2px;
+  background: linear-gradient(180deg, var(--cinnabar), var(--gold));
+}
+.daily-badge { font-size: 11px; letter-spacing: 0.18em; color: var(--gold-dim); padding: 4px 10px; border: 1px solid var(--line); border-radius: 20px; }
+
+.daily-card {
+  position: relative;
+  display: flex; gap: 20px; align-items: center;
+  padding: 24px 22px; border-radius: 18px;
+  background: linear-gradient(160deg, rgba(28, 22, 34, 0.92) 0%, rgba(19, 16, 23, 0.94) 100%);
+  border: 1px solid var(--line);
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.4);
+  overflow: hidden;
+  transition: transform 0.25s var(--ease-out-quart), border-color 0.25s;
+}
+.daily-card::before {
+  content: ""; position: absolute; top: -40%; right: -20%; width: 60%; height: 120%;
+  background: radial-gradient(circle, rgba(194, 64, 47, 0.16) 0%, transparent 70%);
+  pointer-events: none;
+}
+.daily-card:hover { transform: translateY(-4px); border-color: rgba(212, 176, 106, 0.36); }
+
+.daily-avatar {
+  flex: 0 0 auto; width: 96px; height: 96px; border-radius: 50%; padding: 3px;
+  background: conic-gradient(from 180deg, var(--gold), var(--cinnabar), var(--gold-dim), var(--gold));
+  box-shadow: 0 0 26px rgba(212, 176, 106, 0.25);
+}
+.daily-avatar svg { width: 100%; height: 100%; border-radius: 50%; display: block; }
+
+.daily-info { flex: 1; min-width: 0; }
+.daily-tags { display: flex; gap: 8px; margin-bottom: 8px; }
+.daily-tags span { font-size: 11px; letter-spacing: 0.12em; color: var(--cinnabar-bright); padding: 3px 9px; border: 1px solid rgba(194, 64, 47, 0.4); border-radius: 4px; }
+.daily-tags span.gold { color: var(--gold-soft); border-color: var(--line); }
+.daily-name { font-family: var(--font-title); font-size: 30px; font-weight: 400; color: var(--moon); line-height: 1.1; letter-spacing: 0.06em; }
+.daily-quote { margin-top: 8px; font-family: var(--font-script); font-size: 21px; color: var(--gold-soft); letter-spacing: 0.06em; line-height: 1.3; }
+.daily-sub { margin-top: 6px; font-size: 12px; color: var(--moon-faint); letter-spacing: 0.05em; }
+
+.chat-btn {
+  margin-top: 14px;
+  appearance: none;
+  border: 1px solid var(--gold-dim);
+  background: transparent;
+  color: var(--gold-soft);
+  font-family: var(--font-body);
+  font-size: 14px;
+  letter-spacing: 0.08em;
+  padding: 8px 22px;
+  border-radius: 30px;
+  cursor: pointer;
+  transition: all 0.2s var(--ease-out-quart);
+}
+.chat-btn:hover { background: rgba(212, 176, 106, 0.12); border-color: var(--gold); }
+.chat-btn:active { transform: scale(0.95); }
+
+.footnote { text-align: center; font-size: 11px; letter-spacing: 0.22em; color: var(--moon-faint); opacity: 0.7; margin-top: 6px; }
+
+/* ============================= 图鉴页 ============================= */
+.page-head { text-align: center; padding-top: 26px; animation: rise-in 0.7s var(--ease-out-expo) both; }
+.page-title { font-family: var(--font-title); font-size: 32px; font-weight: 400; color: var(--gold-soft); letter-spacing: 0.08em; }
+.page-sub { margin-top: 10px; font-size: 13px; color: var(--moon-faint); letter-spacing: 0.08em; }
+.page-sub b { color: var(--gold-soft); font-weight: 500; }
+
+.search-box {
+  position: relative;
+  display: flex; align-items: center; gap: 10px;
+  padding: 12px 16px;
+  border-radius: 50px;
+  background: rgba(24, 19, 29, 0.7);
+  border: 1px solid var(--line);
+  transition: border-color 0.2s, box-shadow 0.2s;
+  animation: rise-in 0.7s var(--ease-out-expo) 0.06s both;
+}
+.search-box:focus-within {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(212, 176, 106, 0.12), 0 0 24px var(--gold-glow);
+}
+.search-icon { width: 20px; height: 20px; color: var(--gold-dim); flex: 0 0 auto; }
+.search-box input {
+  flex: 1; min-width: 0;
+  border: 0; background: transparent; outline: none;
+  color: var(--moon);
+  font-family: var(--font-body); font-size: 15px; letter-spacing: 0.03em;
+}
+.search-box input::placeholder { color: var(--moon-faint); letter-spacing: 0.04em; }
+.search-box input::-webkit-search-cancel-button { -webkit-appearance: none; }
+.search-clear {
+  flex: 0 0 auto; width: 22px; height: 22px;
+  border: 0; border-radius: 50%;
+  background: rgba(212, 176, 106, 0.16);
+  color: var(--gold-soft);
+  font-size: 16px; line-height: 1;
+  cursor: pointer;
+  display: none;
+}
+.search-box.has-value .search-clear { display: block; }
+
+.gallery { display: flex; flex-direction: column; }
+
+/* ============================= 知己阁 ============================= */
+.mates { padding: 24px 18px 30px; }
+
+.mates-hero {
+  text-align: center;
+  padding: 10px 0 8px;
+  animation: rise-in 0.7s var(--ease-out-expo) both;
+}
+.mates-avatar {
+  width: 132px; height: 132px;
+  margin: 0 auto 18px;
+  border-radius: 50%;
+  padding: 4px;
+  background: conic-gradient(from 180deg, var(--gold), var(--cinnabar), var(--gold-dim), var(--gold));
+  box-shadow: 0 0 40px rgba(212, 176, 106, 0.4);
+  overflow: hidden;
+}
+.mates-avatar-inner {
+  width: 100%; height: 100%; border-radius: 50%; overflow: hidden;
+  display: flex; align-items: center; justify-content: center;
+  background: radial-gradient(120% 120% at 30% 25%, #2a2233, #120e16);
+}
+.mates-avatar img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; display: block; }
+.mates-avatar svg { width: 100%; height: 100%; display: block; }
+.mates-avatar .avatar-fallback { font-size: 48px; }
+.mates-name { font-family: var(--font-title); font-size: 36px; font-weight: 400; color: var(--gold-soft); letter-spacing: 0.1em; }
+.mates-dynasty {
+  display: inline-block; margin-top: 8px;
+  font-size: 12px; letter-spacing: 0.16em; color: var(--cinnabar-bright);
+  padding: 3px 12px; border: 1px solid rgba(194, 64, 47, 0.4); border-radius: 4px;
+}
+.mates-greeting {
+  margin-top: 18px; padding: 16px 18px;
+  font-size: 14.5px; color: var(--moon); line-height: 1.75; letter-spacing: 0.03em;
+  border: 1px solid var(--line); border-radius: 14px;
+  background: linear-gradient(160deg, rgba(28, 22, 34, 0.7), rgba(19, 16, 23, 0.8));
+  position: relative;
+}
+.mates-greeting::before {
+  content: ""; position: absolute; top: 0; left: 0; width: 100%; height: 2px;
+  background: linear-gradient(90deg, transparent, var(--gold-dim), transparent);
+}
+
+.mates-actions { margin-top: 22px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.mates-action {
+  appearance: none; border: 1px solid var(--line); cursor: pointer;
+  background: linear-gradient(160deg, rgba(28, 22, 34, 0.8), rgba(19, 16, 23, 0.85));
+  border-radius: 14px; padding: 16px 6px;
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+  color: var(--gold-soft);
+  transition: transform 0.16s var(--ease-out-quart), border-color 0.2s, box-shadow 0.2s;
+}
+.mates-action:hover { border-color: var(--gold); transform: translateY(-3px); box-shadow: 0 8px 20px rgba(212, 176, 106, 0.18); }
+.mates-action:active { transform: scale(0.96); }
+.mates-action svg { width: 26px; height: 26px; }
+.mates-action span { font-family: var(--font-body); font-size: 13px; letter-spacing: 0.06em; }
+
+.mates-empty {
+  text-align: center; padding: 80px 20px 40px;
+  display: flex; flex-direction: column; align-items: center; gap: 14px;
+  animation: rise-in 0.6s var(--ease-out-expo) both;
+}
+.mates-empty svg { width: 60px; height: 60px; color: var(--gold-dim); opacity: 0.7; }
+.mates-empty h3 { font-family: var(--font-title); font-size: 24px; font-weight: 400; color: var(--gold-soft); letter-spacing: 0.08em; }
+.mates-empty p { font-size: 14px; color: var(--moon-dim); line-height: 1.7; max-width: 260px; }
+
+/* 名士录置顶知己卡片 */
+.gallery-pin { padding: 0 0 18px; }
+.gallery-pin:empty { display: none; }
+.pin-card {
+  display: flex; align-items: center; gap: 16px;
+  padding: 16px;
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  background: linear-gradient(160deg, rgba(212, 176, 106, 0.08), rgba(28, 22, 34, 0.85));
+  cursor: pointer;
+  transition: transform 0.2s var(--ease-out-quart), border-color 0.2s, box-shadow 0.2s;
+  animation: rise-in 0.6s var(--ease-out-expo) 0.05s both;
+}
+.pin-card:hover { border-color: var(--gold); transform: translateY(-2px); box-shadow: 0 10px 24px rgba(212, 176, 106, 0.16); }
+.pin-badge {
+  flex: 0 0 auto; align-self: flex-start;
+  font-size: 11px; letter-spacing: 0.1em; color: var(--cinnabar-bright);
+  padding: 2px 8px; border: 1px solid rgba(194, 64, 47, 0.4); border-radius: 3px;
+}
+.pin-avatar {
+  flex: 0 0 auto; width: 58px; height: 58px; border-radius: 50%;
+  overflow: hidden; border: 1px solid var(--gold-soft);
+  box-shadow: 0 0 14px var(--gold-glow);
+  display: flex; align-items: center; justify-content: center;
+  background: radial-gradient(120% 120% at 30% 25%, #2a2233, #120e16);
+}
+.pin-avatar img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; display: block; }
+.pin-avatar svg { width: 100%; height: 100%; display: block; }
+.pin-avatar .avatar-fallback { font-size: 24px; }
+.pin-info { flex: 1; min-width: 0; }
+.pin-name { font-family: var(--font-title); font-size: 21px; color: var(--gold-soft); letter-spacing: 0.06em; }
+.pin-dynasty { margin-top: 3px; font-size: 12px; color: var(--cinnabar-bright); letter-spacing: 0.1em; }
+.pin-greeting { margin-top: 6px; font-size: 12.5px; color: var(--moon-dim); line-height: 1.5; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.pin-go { flex: 0 0 auto; font-size: 13px; color: #1a1308; background: radial-gradient(120% 140% at 30% 0%, #f0d69b, var(--gold) 55%, #b88f4e); padding: 8px 14px; border-radius: 20px; letter-spacing: 0.05em; }
+
+.dynasty-title {
+  display: flex; align-items: baseline; justify-content: space-between;
+  margin: 26px 0 14px; padding-left: 12px; position: relative;
+}
+.dynasty-title::before {
+  content: ""; position: absolute; left: 0; top: 50%; transform: translateY(-50%);
+  width: 3px; height: 18px; border-radius: 2px;
+  background: linear-gradient(180deg, var(--cinnabar), var(--gold));
+}
+.dynasty-title span { font-family: var(--font-title); font-size: 22px; color: var(--gold-soft); letter-spacing: 0.14em; }
+.dynasty-title em { font-style: normal; font-size: 12px; color: var(--moon-faint); letter-spacing: 0.1em; }
+
+.poet-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
+
+.poet-card {
+  position: relative;
+  padding: 20px;
+  border-radius: 16px;
+  background: linear-gradient(160deg, rgba(28, 22, 34, 0.92), rgba(19, 16, 23, 0.94));
+  border: 1px solid var(--line);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+  overflow: hidden;
+  transition: transform 0.25s var(--ease-out-quart), border-color 0.25s;
+  animation: rise-in 0.5s var(--ease-out-expo) both;
+}
+.poet-card::before {
+  content: ""; position: absolute; top: -30%; right: -25%; width: 55%; height: 110%;
+  background: radial-gradient(circle, rgba(194, 64, 47, 0.14), transparent 70%);
+  pointer-events: none;
+}
+.poet-card:hover { transform: translateY(-3px); border-color: rgba(212, 176, 106, 0.38); }
+.poet-head { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 10px; }
+.poet-name { font-family: var(--font-title); font-size: 26px; font-weight: 400; color: var(--moon); letter-spacing: 0.06em; }
+.poet-dynasty { font-size: 11px; color: var(--cinnabar-bright); padding: 3px 9px; border: 1px solid rgba(194, 64, 47, 0.4); border-radius: 4px; letter-spacing: 0.1em; }
+.poet-quote { font-family: var(--font-script); font-size: 20px; color: var(--gold-soft); line-height: 1.4; letter-spacing: 0.04em; margin-bottom: 14px; }
+.poet-deeds { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+.poet-deeds li { position: relative; padding-left: 18px; font-size: 13px; color: var(--moon-dim); line-height: 1.65; }
+.poet-deeds li::before {
+  content: ""; position: absolute; left: 2px; top: 0.66em;
+  width: 5px; height: 5px; border-radius: 50%; background: var(--gold-dim);
+}
+
+.poet-chat-btn {
+  width: 100%;
+  margin-top: 16px;
+  appearance: none;
+  border: 1px solid var(--gold-dim);
+  background: linear-gradient(180deg, rgba(212, 176, 106, 0.14), rgba(212, 176, 106, 0.03));
+  color: var(--gold-soft);
+  font-family: var(--font-title);
+  font-size: 16px;
+  letter-spacing: 0.14em;
+  padding: 10px 0;
+  border-radius: 30px;
+  cursor: pointer;
+  transition: all 0.2s var(--ease-out-quart);
+}
+.poet-chat-btn:hover {
+  background: linear-gradient(180deg, rgba(212, 176, 106, 0.26), rgba(212, 176, 106, 0.08));
+  border-color: var(--gold);
+  box-shadow: 0 0 20px var(--gold-glow);
+}
+.poet-chat-btn:active { transform: scale(0.97); }
+
+.empty { text-align: center; padding: 56px 20px; color: var(--moon-faint); animation: rise-in 0.4s var(--ease-out-expo) both; }
+.empty svg { width: 46px; height: 46px; color: var(--gold-dim); opacity: 0.6; margin-bottom: 14px; }
+.empty p { font-size: 14px; }
+.empty em { font-style: normal; color: var(--gold-soft); }
+.empty .empty-sub { margin-top: 6px; font-size: 12px; opacity: 0.8; }
+
+/* ============================= 占位页 ============================= */
+.placeholder {
+  display: flex; flex-direction: column; align-items: center; text-align: center;
+  padding: 70px 20px 40px; gap: 12px;
+  animation: rise-in 0.6s var(--ease-out-expo) both;
+}
+.placeholder svg { width: 56px; height: 56px; color: var(--gold-dim); opacity: 0.7; }
+.placeholder h3 { font-family: var(--font-title); font-size: 24px; font-weight: 400; color: var(--gold-soft); letter-spacing: 0.08em; }
+.placeholder p { font-size: 14px; color: var(--moon-dim); max-width: 260px; }
+.placeholder .chat-btn { margin-top: 10px; }
+
+/* ============================= 穿越指南页 ============================= */
+.guide { padding: 26px 18px 30px; }
+.guide-head { text-align: center; padding-top: 26px; animation: rise-in 0.7s var(--ease-out-expo) both; }
+.guide-head .guide-kicker {
+  display: inline-block; font-size: 11px; letter-spacing: 0.28em; color: var(--cinnabar-bright);
+  padding: 4px 12px; border: 1px solid rgba(194, 64, 47, 0.4); border-radius: 4px; margin-bottom: 14px;
+}
+.guide-head .guide-title { font-family: var(--font-title); font-size: 32px; font-weight: 400; color: var(--gold-soft); letter-spacing: 0.1em; }
+.guide-head .guide-sub { margin-top: 10px; font-size: 13px; color: var(--moon-faint); letter-spacing: 0.08em; }
+
+.guide-section { margin-top: 30px; animation: rise-in 0.7s var(--ease-out-expo) both; }
+.guide-section-head { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+.guide-section-icon {
+  flex: 0 0 auto; width: 42px; height: 42px; border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--gold-soft);
+  background: radial-gradient(120% 130% at 30% 0%, rgba(212, 176, 106, 0.18), rgba(212, 176, 106, 0.04));
+  border: 1px solid var(--line);
+  box-shadow: 0 0 16px rgba(212, 176, 106, 0.12);
+}
+.guide-section-icon svg { width: 22px; height: 22px; }
+.guide-section-title { font-family: var(--font-title); font-size: 21px; font-weight: 400; color: var(--moon); letter-spacing: 0.06em; }
+
+/* 版块卡片 */
+.guide-card {
+  position: relative;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: linear-gradient(160deg, rgba(28, 22, 34, 0.72), rgba(19, 16, 23, 0.82));
+  padding: 18px 18px 16px;
+  overflow: hidden;
+}
+.guide-card::before {
+  content: ""; position: absolute; top: 0; left: 0; width: 100%; height: 2px;
+  background: linear-gradient(90deg, transparent, var(--gold-dim), transparent);
+}
+.guide-step {
+  display: flex; align-items: flex-start; gap: 14px;
+  padding: 12px 4px;
+}
+.guide-step + .guide-step { border-top: 1px dashed var(--line-soft); }
+.guide-step-node {
+  flex: 0 0 auto; position: relative;
+  width: 30px; height: 30px; margin-top: 2px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-title); font-size: 15px; color: #1a1308;
+  background: radial-gradient(120% 140% at 30% 0%, #f0d69b, var(--gold) 55%, #b88f4e);
+  box-shadow: 0 0 14px rgba(212, 176, 106, 0.35);
+}
+.guide-step-body { flex: 1; min-width: 0; }
+.guide-step-title { font-size: 15px; font-weight: 500; color: var(--gold-soft); letter-spacing: 0.03em; line-height: 1.45; }
+.guide-step-desc { margin-top: 4px; font-size: 13.5px; color: var(--moon-dim); line-height: 1.75; letter-spacing: 0.02em; }
+.guide-step-desc em { font-style: normal; color: var(--gold-soft); }
+.guide-step-desc b { color: var(--cinnabar-bright); font-weight: 500; }
+
+/* 守则条目（时间轴式） */
+.guide-rule {
+  display: flex; align-items: flex-start; gap: 14px;
+  padding: 14px 4px;
+}
+.guide-rule + .guide-rule { border-top: 1px dashed var(--line-soft); }
+.guide-rule-icon {
+  flex: 0 0 auto; width: 34px; height: 34px; margin-top: 1px;
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--gold-soft);
+  border: 1px solid var(--line);
+  background: rgba(212, 176, 106, 0.07);
+}
+.guide-rule-icon svg { width: 18px; height: 18px; }
+.guide-rule-title { font-size: 15px; font-weight: 500; color: var(--gold-soft); letter-spacing: 0.03em; }
+.guide-rule-desc { margin-top: 4px; font-size: 13.5px; color: var(--moon-dim); line-height: 1.75; letter-spacing: 0.02em; }
+.guide-rule-desc em { font-style: normal; color: var(--gold-soft); }
+
+/* 技术原理 */
+.guide-tech {
+  padding: 18px 18px 16px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: linear-gradient(160deg, rgba(28, 22, 34, 0.72), rgba(19, 16, 23, 0.82));
+}
+.guide-tech p { font-size: 13.5px; color: var(--moon-dim); line-height: 1.85; letter-spacing: 0.02em; }
+.guide-tech p em { font-style: normal; color: var(--gold-soft); }
+.guide-tags { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 8px; }
+.guide-tag {
+  font-size: 12px; letter-spacing: 0.04em; color: var(--gold-soft);
+  padding: 5px 12px; border-radius: 20px;
+  border: 1px solid var(--line);
+  background: rgba(212, 176, 106, 0.07);
+}
+
+/* ============================= 底部 Tab Bar ============================= */
+.tabbar {
+  position: fixed;
+  left: 50%; bottom: 0; transform: translateX(-50%);
+  width: 100%; max-width: 560px;
+  height: var(--tabbar-h);
+  display: flex; align-items: stretch;
+  z-index: 20;
+  background: linear-gradient(180deg, rgba(13, 10, 17, 0.0) 0%, rgba(13, 10, 17, 0.92) 22%);
+  padding: 8px 10px calc(10px + env(safe-area-inset-bottom, 0px));
+  gap: 2px;
+}
+.tab {
+  flex: 1;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 3px;
+  cursor: pointer; border-radius: 14px;
+  color: var(--moon-faint);
+  text-decoration: none;
+  font-size: 11px; letter-spacing: 0.06em;
+  transition: color 0.2s, background 0.2s;
+  -webkit-tap-highlight-color: transparent;
+}
+.tab svg { width: 24px; height: 24px; transition: transform 0.2s var(--ease-out-quart); }
+.tab:active svg { transform: scale(0.86); }
+.tab.active { color: var(--gold-soft); }
+.tab.active svg { filter: drop-shadow(0 0 8px var(--gold-glow)); }
+
+/* Toast */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(var(--tabbar-h) + 24px);
+  transform: translateX(-50%) translateY(12px);
+  background: rgba(24, 19, 29, 0.96);
+  border: 1px solid var(--line);
+  color: var(--moon);
+  font-size: 14px; letter-spacing: 0.04em;
+  padding: 11px 22px; border-radius: 30px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  opacity: 0; pointer-events: none;
+  transition: opacity 0.3s var(--ease-out-quart), transform 0.3s var(--ease-out-quart);
+  z-index: 40; white-space: nowrap;
+}
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+/* ============================= 聊天页 ============================= */
+body.lock { overflow: hidden; }
+
+#chatPage {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  display: none;
+  flex-direction: column;
+  background:
+    radial-gradient(120% 80% at 50% -10%, #221b2c 0%, transparent 55%),
+    radial-gradient(90% 60% at 85% 110%, #201526 0%, transparent 60%),
+    linear-gradient(180deg, #0d0a11 0%, #0a080c 100%);
+}
+#chatPage.open { display: flex; }
+
+.chat-inner {
+  width: 100%;
+  max-width: 620px;
+  height: 100%;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.chat-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: calc(12px + env(safe-area-inset-top, 0px)) 16px 12px;
+  border-bottom: 1px solid var(--line);
+  background: rgba(13, 10, 17, 0.6);
+  backdrop-filter: blur(8px);
+}
+.chat-back {
+  appearance: none;
+  border: 1px solid var(--line);
+  background: rgba(24, 19, 29, 0.6);
+  color: var(--gold-soft);
+  font-family: var(--font-body);
+  font-size: 14px;
+  letter-spacing: 0.06em;
+  padding: 7px 14px;
+  border-radius: 30px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: border-color 0.2s;
+}
+.chat-back:hover { border-color: var(--gold); }
+.chat-back:active { transform: scale(0.95); }
+.chat-title { flex: 1; display: flex; flex-direction: column; align-items: center; line-height: 1.2; }
+.chat-name { font-family: var(--font-title); font-size: 24px; font-weight: 400; color: var(--gold-soft); letter-spacing: 0.1em; }
+.chat-dynasty { margin-top: 3px; font-size: 11px; color: var(--cinnabar-bright); letter-spacing: 0.14em; }
+.chat-header-spacer { flex: 0 0 auto; width: 70px; }
+.chat-feast {
+  flex: 0 0 auto;
+  width: 38px; height: 38px;
+  display: flex; align-items: center; justify-content: center;
+  appearance: none; cursor: pointer;
+  color: var(--gold-soft);
+  background: rgba(212, 176, 106, 0.08);
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  transition: all 0.2s;
+}
+.chat-feast svg { width: 20px; height: 20px; }
+.chat-feast:hover { border-color: var(--gold); background: rgba(212, 176, 106, 0.16); box-shadow: 0 0 14px var(--gold-glow); }
+.chat-feast:active { transform: scale(0.9); }
+
+.chat-messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 20px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.msg-row { display: flex; gap: 10px; align-items: flex-end; }
+.msg-row.bot { justify-content: flex-start; }
+.msg-row.user { justify-content: flex-end; }
+.msg-avatar {
+  flex: 0 0 auto;
+  width: 42px; height: 42px;
+  border-radius: 50%;
+  overflow: hidden;
+  display: flex; align-items: center; justify-content: center;
+  background: radial-gradient(120% 120% at 30% 25%, #2a2233, #120e16);
+  border: 1px solid var(--gold-soft);
+  box-shadow: 0 0 12px var(--gold-glow);
+}
+.msg-avatar svg { width: 100%; height: 100%; display: block; }
+.msg-avatar img.msg-avatar-img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+  display: block;
+}
+.avatar-fallback {
+  font-family: var(--font-title);
+  font-size: 18px;
+  color: var(--gold-soft);
+}
+.msg-bubble {
+  max-width: 74%;
+  padding: 11px 14px;
+  font-size: 15px;
+  line-height: 1.6;
+  word-break: break-word;
+}
+.msg-row.bot .msg-bubble {
+  background: linear-gradient(160deg, rgba(28, 22, 34, 0.95), rgba(19, 16, 23, 0.95));
+  border: 1px solid var(--line);
+  color: var(--moon);
+  border-radius: 4px 14px 14px 14px;
+}
+.msg-row.user .msg-bubble {
+  background: linear-gradient(135deg, #ecd6a4, var(--gold) 55%, #c29a5a);
+  color: #241a08;
+  border-radius: 14px 4px 14px 14px;
+  box-shadow: 0 4px 14px rgba(212, 176, 106, 0.25);
+}
+
+/* 正在输入指示 */
+.msg-bubble .tdot {
+  display: inline-block;
+  width: 6px; height: 6px;
+  margin: 2px 2px 0;
+  border-radius: 50%;
+  background: var(--gold-dim);
+  animation: chat-blink 1.2s ease-in-out infinite;
+}
+.msg-bubble .tdot:nth-child(2) { animation-delay: 0.2s; }
+.msg-bubble .tdot:nth-child(3) { animation-delay: 0.4s; }
+@keyframes chat-blink {
+  0%, 100% { opacity: 0.2; transform: translateY(0); }
+  50%      { opacity: 1; transform: translateY(-2px); }
+}
+
+.chat-input-bar {
+  display: flex;
+  gap: 10px;
+  padding: 10px 14px calc(12px + env(safe-area-inset-bottom, 0px));
+  border-top: 1px solid var(--line);
+  background: rgba(13, 10, 17, 0.6);
+  backdrop-filter: blur(8px);
+}
+.chat-input {
+  flex: 1;
+  min-width: 0;
+  border: 1px solid var(--line);
+  background: rgba(24, 19, 29, 0.7);
+  color: var(--moon);
+  font-family: var(--font-body);
+  font-size: 15px;
+  padding: 11px 16px;
+  border-radius: 24px;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.chat-input:focus { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(212, 176, 106, 0.12); }
+.chat-send {
+  appearance: none;
+  border: 0;
+  cursor: pointer;
+  font-family: var(--font-title);
+  font-size: 16px;
+  letter-spacing: 0.1em;
+  color: #1a1308;
+  padding: 0 22px;
+  border-radius: 24px;
+  background: radial-gradient(120% 140% at 30% 0%, #f0d69b, var(--gold) 55%, #b88f4e);
+  box-shadow: 0 4px 16px rgba(212, 176, 106, 0.3);
+  transition: transform 0.15s var(--ease-out-quart);
+}
+.chat-send:active { transform: scale(0.95); }
+
+/* ============================= 问卷页 ============================= */
+#quizPage {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  display: none;
+  flex-direction: column;
+  background:
+    radial-gradient(120% 80% at 50% -10%, #221b2c 0%, transparent 55%),
+    radial-gradient(90% 60% at 85% 110%, #201526 0%, transparent 60%),
+    linear-gradient(180deg, #0d0a11 0%, #0a080c 100%);
+}
+#quizPage.open { display: flex; }
+
+.quiz-inner {
+  width: 100%;
+  max-width: 620px;
+  height: 100%;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.quiz-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: calc(12px + env(safe-area-inset-top, 0px)) 16px 12px;
+  border-bottom: 1px solid var(--line);
+  background: rgba(13, 10, 17, 0.6);
+  backdrop-filter: blur(8px);
+}
+.quiz-back {
+  appearance: none;
+  border: 1px solid var(--line);
+  background: rgba(24, 19, 29, 0.6);
+  color: var(--gold-soft);
+  font-family: var(--font-body);
+  font-size: 14px;
+  letter-spacing: 0.06em;
+  padding: 7px 14px;
+  border-radius: 30px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: border-color 0.2s;
+}
+.quiz-back:hover { border-color: var(--gold); }
+.quiz-back:active { transform: scale(0.95); }
+.quiz-title { flex: 1; text-align: center; font-family: var(--font-title); font-size: 22px; font-weight: 400; color: var(--gold-soft); letter-spacing: 0.1em; }
+.quiz-header-spacer { flex: 0 0 auto; width: 70px; }
+
+.quiz-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 24px 22px 30px;
+  display: flex;
+  flex-direction: column;
+}
+
+.quiz-progress-wrap { margin-bottom: 20px; }
+.quiz-progress-label {
+  display: flex; justify-content: space-between; align-items: baseline;
+  font-size: 12px; letter-spacing: 0.08em; color: var(--moon-faint);
+  margin-bottom: 8px;
+}
+.quiz-progress-label b { font-family: var(--font-title); font-size: 15px; font-weight: 400; color: var(--gold-soft); letter-spacing: 0.12em; }
+.quiz-bar { height: 6px; border-radius: 4px; background: rgba(212, 176, 106, 0.12); overflow: hidden; }
+.quiz-bar-fill {
+  height: 100%; width: 0%;
+  border-radius: 4px;
+  background: linear-gradient(90deg, var(--cinnabar), var(--gold));
+  transition: width 0.5s var(--ease-out-quart);
+}
+
+.quiz-question {
+  font-family: var(--font-title);
+  font-size: clamp(24px, 6vw, 30px);
+  font-weight: 400;
+  color: var(--moon);
+  letter-spacing: 0.04em;
+  line-height: 1.4;
+  margin-bottom: 8px;
+}
+.quiz-q-tag {
+  display: inline-block;
+  font-size: 12px;
+  letter-spacing: 0.18em;
+  color: var(--cinnabar-bright);
+  padding: 3px 10px;
+  border: 1px solid rgba(194, 64, 47, 0.4);
+  border-radius: 4px;
+  font-family: var(--font-body);
+  margin-bottom: 16px;
+}
+
+.quiz-options { display: flex; flex-direction: column; gap: 12px; }
+.quiz-option {
+  position: relative;
+  display: flex; align-items: center; gap: 14px;
+  width: 100%;
+  text-align: left;
+  appearance: none;
+  border: 1px solid var(--line);
+  background: linear-gradient(160deg, rgba(28, 22, 34, 0.92), rgba(19, 16, 23, 0.94));
+  color: var(--moon);
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.5;
+  padding: 15px 18px;
+  border-radius: 14px;
+  cursor: pointer;
+  transition: transform 0.16s var(--ease-out-quart), border-color 0.2s, background 0.2s, box-shadow 0.2s;
+}
+.quiz-option:hover { border-color: var(--gold-dim); transform: translateX(3px); }
+.quiz-option:active { transform: scale(0.98); }
+.quiz-option .opt-key {
+  flex: 0 0 auto;
+  width: 30px; height: 30px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-title);
+  font-size: 16px;
+  color: var(--gold-soft);
+  border: 1px solid var(--gold-dim);
+  background: rgba(212, 176, 106, 0.08);
+  transition: all 0.2s;
+}
+.quiz-option .opt-text { flex: 1; }
+.quiz-option .opt-text b { display: block; font-weight: 500; font-size: 15px; }
+.quiz-option .opt-text span { display: block; margin-top: 2px; font-size: 12px; color: var(--moon-faint); letter-spacing: 0.03em; }
+.quiz-option.selected {
+  border-color: var(--gold);
+  background: linear-gradient(160deg, rgba(212, 176, 106, 0.16), rgba(212, 176, 106, 0.04));
+  box-shadow: 0 0 0 3px rgba(212, 176, 106, 0.14), 0 0 22px var(--gold-glow);
+}
+.quiz-option.selected .opt-key {
+  color: #1a1308;
+  background: var(--gold);
+  border-color: var(--gold);
+}
+
+.quiz-nav { margin-top: 26px; display: flex; gap: 12px; }
+.quiz-prev {
+  appearance: none; border: 1px solid var(--line); background: transparent;
+  color: var(--moon-dim); font-family: var(--font-body); font-size: 15px;
+  padding: 12px 22px; border-radius: 30px; cursor: pointer;
+  transition: all 0.2s;
+}
+.quiz-prev:hover { border-color: var(--gold); color: var(--gold-soft); }
+.quiz-prev:active { transform: scale(0.96); }
+.quiz-next {
+  flex: 1;
+  appearance: none; border: 0; cursor: pointer;
+  font-family: var(--font-title); font-size: 17px; letter-spacing: 0.1em;
+  color: #1a1308; padding: 13px 0; border-radius: 30px;
+  background: radial-gradient(120% 140% at 30% 0%, #f0d69b, var(--gold) 55%, #b88f4e);
+  box-shadow: 0 4px 16px rgba(212, 176, 106, 0.3);
+  transition: transform 0.15s var(--ease-out-quart), opacity 0.2s;
+}
+.quiz-next:active { transform: scale(0.96); }
+.quiz-next:disabled { opacity: 0.35; cursor: not-allowed; box-shadow: none; }
+
+/* 结果卡片 */
+#resultPage {
+  position: fixed;
+  inset: 0;
+  z-index: 32;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(6, 5, 8, 0.82);
+  backdrop-filter: blur(6px);
+}
+#resultPage.open { display: flex; }
+
+.result-card {
+  position: relative;
+  width: 100%;
+  max-width: 400px;
+  padding: 40px 26px 30px;
+  border-radius: 22px;
+  text-align: center;
+  background:
+    radial-gradient(120% 80% at 50% -10%, #241d2e 0%, transparent 55%),
+    linear-gradient(160deg, rgba(28, 22, 34, 0.98), rgba(15, 12, 19, 0.99));
+  border: 1px solid var(--line);
+  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.6), 0 0 50px rgba(212, 176, 106, 0.12);
+  overflow: hidden;
+  animation: result-pop 0.5s var(--ease-out-expo) both;
+}
+@keyframes result-pop {
+  from { opacity: 0; transform: translateY(30px) scale(0.9); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+.result-card::before {
+  content: ""; position: absolute; top: -50%; right: -30%; width: 70%; height: 120%;
+  background: radial-gradient(circle, rgba(194, 64, 47, 0.18), transparent 70%);
+  pointer-events: none;
+}
+.result-seal {
+  position: absolute; top: 18px; right: 20px;
+  font-family: var(--font-title); font-size: 11px; letter-spacing: 0.1em;
+  color: var(--cinnabar); padding: 4px 8px;
+  border: 1px solid rgba(194, 64, 47, 0.5); border-radius: 3px;
+}
+.result-avatar {
+  width: 120px; height: 120px;
+  margin: 0 auto 18px;
+  border-radius: 50%;
+  padding: 4px;
+  background: conic-gradient(from 180deg, var(--gold), var(--cinnabar), var(--gold-dim), var(--gold));
+  box-shadow: 0 0 34px rgba(212, 176, 106, 0.35);
+  overflow: hidden;
+}
+.result-avatar .result-avatar-inner {
+  width: 100%; height: 100%; border-radius: 50%; overflow: hidden;
+  display: flex; align-items: center; justify-content: center;
+  background: radial-gradient(120% 120% at 30% 25%, #2a2233, #120e16);
+}
+.result-avatar img {
+  width: 100%; height: 100%; object-fit: cover; border-radius: 50%; display: block;
+}
+.result-avatar svg { width: 100%; height: 100%; display: block; }
+.result-avatar .avatar-fallback { font-size: 44px; }
+.result-kicker {
+  font-size: 12px; letter-spacing: 0.3em; color: var(--moon-faint); margin-bottom: 8px;
+}
+.result-name {
+  font-family: var(--font-title); font-size: 42px; font-weight: 400;
+  color: var(--gold-soft); letter-spacing: 0.08em; line-height: 1.1;
+  text-shadow: 0 0 30px var(--gold-glow);
+}
+.result-dynasty {
+  display: inline-block; margin-top: 10px;
+  font-size: 12px; letter-spacing: 0.16em; color: var(--cinnabar-bright);
+  padding: 3px 12px; border: 1px solid rgba(194, 64, 47, 0.4); border-radius: 4px;
+}
+.result-comment {
+  margin: 20px 0 6px; font-size: 15px; color: var(--moon-dim); line-height: 1.7; letter-spacing: 0.02em;
+}
+.result-comment b { color: var(--gold-soft); font-weight: 500; }
+.result-quote {
+  font-family: var(--font-script); font-size: 19px; color: var(--gold-soft);
+  letter-spacing: 0.04em; margin-top: 14px; opacity: 0.9;
+}
+.result-actions { margin-top: 26px; display: flex; flex-direction: column; gap: 12px; }
+.result-chat-btn {
+  appearance: none; border: 0; cursor: pointer;
+  font-family: var(--font-title); font-size: 18px; letter-spacing: 0.12em;
+  color: #1a1308; padding: 14px 0; border-radius: 40px;
+  background: radial-gradient(120% 140% at 30% 0%, #f0d69b, var(--gold) 55%, #b88f4e);
+  box-shadow: 0 6px 20px rgba(212, 176, 106, 0.35);
+  transition: transform 0.16s var(--ease-out-quart), box-shadow 0.2s;
+}
+.result-chat-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 26px rgba(212, 176, 106, 0.45); }
+.result-chat-btn:active { transform: scale(0.97); }
+.result-retry {
+  appearance: none; border: 1px solid var(--line); background: transparent;
+  color: var(--moon-dim); font-family: var(--font-body); font-size: 14px;
+  padding: 10px 0; border-radius: 40px; cursor: pointer; letter-spacing: 0.08em;
+  transition: all 0.2s;
+}
+.result-retry:hover { border-color: var(--gold); color: var(--gold-soft); }
+.result-foot {
+  margin-top: 18px;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  line-height: 1.8;
+  color: rgba(212, 176, 106, 0.55);
+  text-align: center;
+}
+
+/* ============================= 雅号设置遮罩 ============================= */
+#yahaoPage {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(6, 5, 8, 0.85);
+  backdrop-filter: blur(8px);
+}
+#yahaoPage.open { display: flex; }
+.yahao-card {
+  position: relative;
+  width: 100%;
+  max-width: 380px;
+  padding: 42px 30px 32px;
+  border-radius: 22px;
+  text-align: center;
+  background:
+    radial-gradient(120% 80% at 50% -10%, #241d2e 0%, transparent 55%),
+    linear-gradient(160deg, rgba(28, 22, 34, 0.98), rgba(15, 12, 19, 0.99));
+  border: 1px solid var(--line);
+  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.6), 0 0 50px rgba(212, 176, 106, 0.12);
+  overflow: hidden;
+  animation: result-pop 0.5s var(--ease-out-expo) both;
+}
+.yahao-card::before {
+  content: ""; position: absolute; top: -50%; right: -30%; width: 70%; height: 120%;
+  background: radial-gradient(circle, rgba(194, 64, 47, 0.16), transparent 70%);
+  pointer-events: none;
+}
+.yahao-seal {
+  position: absolute; top: 18px; right: 20px;
+  font-family: var(--font-title); font-size: 11px; letter-spacing: 0.1em;
+  color: var(--cinnabar); padding: 4px 8px;
+  border: 1px solid rgba(194, 64, 47, 0.5); border-radius: 3px;
+}
+.yahao-kicker { font-size: 12px; letter-spacing: 0.28em; color: var(--moon-faint); margin-bottom: 14px; }
+.yahao-title {
+  font-family: var(--font-title); font-size: 28px; font-weight: 400;
+  color: var(--gold-soft); letter-spacing: 0.08em; line-height: 1.4;
+  margin-bottom: 26px;
+}
+.yahao-input {
+  width: 100%;
+  background: rgba(13, 10, 17, 0.6);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  color: var(--moon);
+  font-family: var(--font-title); font-size: 20px; letter-spacing: 0.06em;
+  padding: 14px 18px;
+  text-align: center;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.yahao-input:focus { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(212, 176, 106, 0.1); }
+.yahao-input::placeholder { color: var(--moon-faint); font-family: var(--font-body); font-size: 15px; }
+.yahao-count { margin-top: 8px; font-size: 12px; color: var(--moon-faint); letter-spacing: 0.05em; }
+.yahao-count.over { color: var(--cinnabar-bright); }
+.yahao-confirm {
+  margin-top: 22px;
+  width: 100%;
+  appearance: none; border: 0; cursor: pointer;
+  font-family: var(--font-title); font-size: 17px; letter-spacing: 0.1em;
+  color: #1a1308; padding: 14px 0; border-radius: 40px;
+  background: radial-gradient(120% 140% at 30% 0%, #f0d69b, var(--gold) 55%, #b88f4e);
+  box-shadow: 0 6px 20px rgba(212, 176, 106, 0.35);
+  transition: transform 0.16s var(--ease-out-quart), opacity 0.2s, box-shadow 0.2s;
+}
+.yahao-confirm:hover { transform: translateY(-2px); box-shadow: 0 10px 26px rgba(212, 176, 106, 0.45); }
+.yahao-confirm:active { transform: scale(0.97); }
+.yahao-confirm:disabled { opacity: 0.35; cursor: not-allowed; box-shadow: none; transform: none; }
+.yahao-skip {
+  margin-top: 14px;
+  appearance: none; border: 0; background: transparent;
+  color: var(--moon-faint); font-family: var(--font-body); font-size: 13px;
+  cursor: pointer; letter-spacing: 0.06em;
+  transition: color 0.2s;
+}
+.yahao-skip:hover { color: var(--gold-soft); }
+
+/* ============================= 酒局玩法 ============================= */
+#feastPage {
+  position: fixed;
+  inset: 0;
+  z-index: 34;
+  display: none;
+  flex-direction: column;
+  background:
+    radial-gradient(120% 80% at 50% -10%, #241c24 0%, transparent 55%),
+    radial-gradient(90% 60% at 80% 110%, #1e1a14 0%, transparent 60%),
+    linear-gradient(180deg, #100c10 0%, #0a080c 100%);
+}
+#feastPage.open { display: flex; }
+
+.feast-inner {
+  width: 100%;
+  max-width: 620px;
+  height: 100%;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.feast-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: calc(12px + env(safe-area-inset-top, 0px)) 16px 12px;
+  border-bottom: 1px solid var(--line);
+  background: rgba(13, 10, 17, 0.6);
+  backdrop-filter: blur(8px);
+}
+.feast-back {
+  appearance: none;
+  border: 1px solid var(--line);
+  background: rgba(24, 19, 29, 0.6);
+  color: var(--gold-soft);
+  font-family: var(--font-body);
+  font-size: 14px;
+  letter-spacing: 0.06em;
+  padding: 7px 14px;
+  border-radius: 30px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: border-color 0.2s;
+}
+.feast-back:hover { border-color: var(--gold); }
+.feast-back:active { transform: scale(0.95); }
+.feast-title { flex: 1; text-align: center; font-family: var(--font-title); font-size: 22px; font-weight: 400; color: var(--gold-soft); letter-spacing: 0.1em; }
+.feast-header-spacer { flex: 0 0 auto; width: 70px; }
+
+.feast-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 24px 22px 30px;
+  display: flex;
+  flex-direction: column;
+}
+
+.feast-step-label {
+  display: inline-block;
+  align-self: flex-start;
+  font-size: 11px; letter-spacing: 0.24em; color: var(--cinnabar-bright);
+  padding: 4px 12px; border: 1px solid rgba(194, 64, 47, 0.4); border-radius: 4px;
+  margin-bottom: 14px;
+}
+.feast-subtitle { font-size: 13px; color: var(--moon-faint); letter-spacing: 0.06em; margin-top: -6px; margin-bottom: 18px; }
+
+/* 场景/玩法选择卡片 */
+.feast-cards { display: flex; flex-direction: column; gap: 14px; }
+.feast-card {
+  position: relative;
+  display: flex; align-items: center; gap: 16px;
+  width: 100%;
+  text-align: left;
+  appearance: none;
+  border: 1px solid var(--line);
+  background: linear-gradient(160deg, rgba(28, 22, 34, 0.88), rgba(19, 16, 23, 0.92));
+  color: var(--moon);
+  padding: 18px 20px;
+  border-radius: 16px;
+  cursor: pointer;
+  overflow: hidden;
+  transition: transform 0.16s var(--ease-out-quart), border-color 0.2s, box-shadow 0.2s;
+}
+.feast-card::before {
+  content: ""; position: absolute; inset: 0;
+  opacity: 0; transition: opacity 0.3s;
+  pointer-events: none;
+}
+.feast-card.indoor::before { background: radial-gradient(120% 100% at 100% 0%, rgba(212, 176, 106, 0.16), transparent 60%); }
+.feast-card.outdoor::before { background: radial-gradient(120% 100% at 0% 100%, rgba(92, 141, 92, 0.2), transparent 60%); }
+.feast-card:hover { border-color: var(--gold-dim); transform: translateY(-2px); }
+.feast-card:active { transform: scale(0.98); }
+.feast-card.selected { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(212, 176, 106, 0.12), 0 0 24px var(--gold-glow); }
+.feast-card.selected::before { opacity: 1; }
+.feast-card-icon {
+  flex: 0 0 auto; width: 52px; height: 52px; border-radius: 14px;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--gold-soft);
+  border: 1px solid var(--line);
+  background: rgba(212, 176, 106, 0.08);
+}
+.feast-card-icon svg { width: 26px; height: 26px; }
+.feast-card-info { flex: 1; min-width: 0; }
+.feast-card-name { font-family: var(--font-title); font-size: 20px; font-weight: 400; color: var(--gold-soft); letter-spacing: 0.06em; }
+.feast-card-desc { margin-top: 4px; font-size: 12.5px; color: var(--moon-dim); letter-spacing: 0.02em; }
+
+.feast-next {
+  margin-top: 26px;
+  appearance: none; border: 0; cursor: pointer;
+  font-family: var(--font-title); font-size: 17px; letter-spacing: 0.1em;
+  color: #1a1308; padding: 13px 0; border-radius: 30px;
+  background: radial-gradient(120% 140% at 30% 0%, #f0d69b, var(--gold) 55%, #b88f4e);
+  box-shadow: 0 4px 16px rgba(212, 176, 106, 0.3);
+  transition: transform 0.15s var(--ease-out-quart), opacity 0.2s;
+}
+.feast-next:active { transform: scale(0.96); }
+.feast-next:disabled { opacity: 0.35; cursor: not-allowed; box-shadow: none; }
+
+/* 飞花令 */
+.feast-subhead { font-family: var(--font-title); font-size: 24px; font-weight: 400; color: var(--moon); letter-spacing: 0.06em; margin-bottom: 4px; }
+.feast-chars { display: flex; flex-wrap: wrap; gap: 10px; margin: 14px 0 20px; }
+.feast-char-btn {
+  appearance: none; border: 1px solid var(--line); background: rgba(212, 176, 106, 0.06);
+  color: var(--gold-soft); font-family: var(--font-title); font-size: 20px;
+  width: 52px; height: 52px; border-radius: 12px; cursor: pointer;
+  transition: all 0.2s;
+}
+.feast-char-btn:hover { border-color: var(--gold); transform: translateY(-2px); }
+.feast-char-btn:active { transform: scale(0.92); }
+
+.feast-duel {
+  flex: 1;
+  display: flex; flex-direction: column;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: linear-gradient(160deg, rgba(28, 22, 34, 0.7), rgba(19, 16, 23, 0.8));
+  overflow: hidden;
+}
+.feast-duel-char {
+  padding: 12px 18px; text-align: center;
+  font-family: var(--font-title); font-size: 18px; color: var(--cinnabar-bright); letter-spacing: 0.2em;
+  border-bottom: 1px dashed var(--line-soft);
+  background: rgba(194, 64, 47, 0.06);
+}
+.feast-duel-log {
+  flex: 1; overflow-y: auto; padding: 16px;
+  display: flex; flex-direction: column; gap: 12px;
+  max-height: 340px; min-height: 180px;
+}
+.duel-turn { display: flex; flex-direction: column; gap: 4px; }
+.duel-turn .duel-who { font-size: 11px; letter-spacing: 0.1em; color: var(--moon-faint); }
+.duel-turn.opponent .duel-who { color: var(--gold-soft); }
+.duel-turn .duel-verse {
+  font-family: var(--font-title); font-size: 19px; color: var(--moon); letter-spacing: 0.05em; line-height: 1.5;
+}
+.duel-turn.me { align-items: flex-end; }
+.duel-turn.me .duel-verse { color: var(--gold-soft); }
+.duel-penalty { font-size: 13px; color: var(--cinnabar-bright); letter-spacing: 0.04em; }
+
+.feast-input-bar { display: flex; gap: 10px; padding: 12px 14px; border-top: 1px solid var(--line-soft); }
+.feast-input {
+  flex: 1; min-width: 0;
+  background: rgba(13, 10, 17, 0.6);
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  color: var(--moon);
+  font-family: var(--font-body); font-size: 14px;
+  padding: 11px 16px;
+  outline: none;
+}
+.feast-input:focus { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(212, 176, 106, 0.1); }
+.feast-input::placeholder { color: var(--moon-faint); }
+.feast-send {
+  flex: 0 0 auto;
+  appearance: none; border: 0; cursor: pointer;
+  font-family: var(--font-title); font-size: 15px; letter-spacing: 0.08em;
+  color: #1a1308; padding: 10px 18px; border-radius: 24px;
+  background: radial-gradient(120% 140% at 30% 0%, #f0d69b, var(--gold) 55%, #b88f4e);
+  transition: transform 0.15s;
+}
+.feast-send:active { transform: scale(0.94); }
+
+/* 自主作诗 */
+.feast-poem-textarea {
+  width: 100%; min-height: 160px;
+  background: rgba(13, 10, 17, 0.6);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  color: var(--moon);
+  font-family: var(--font-title); font-size: 17px; line-height: 1.9;
+  letter-spacing: 0.04em;
+  padding: 16px;
+  resize: vertical;
+  outline: none;
+}
+.feast-poem-textarea:focus { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(212, 176, 106, 0.1); }
+.feast-poem-textarea::placeholder { color: var(--moon-faint); }
+.feast-poem-count { margin-top: 8px; font-size: 12px; color: var(--moon-faint); text-align: right; letter-spacing: 0.05em; }
+
+/* 挂诗墙 */
+.feast-wall {
+  position: relative;
+  margin-top: 26px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 20px 16px 24px;
+  min-height: 180px;
+  overflow: hidden;
+}
+.feast-wall.indoor {
+  background:
+    repeating-linear-gradient(90deg, rgba(212, 176, 106, 0.04) 0 1px, transparent 1px 34px),
+    linear-gradient(180deg, #2a2018 0%, #241a12 100%);
+}
+.feast-wall.outdoor {
+  background:
+    radial-gradient(80% 60% at 50% 100%, rgba(92, 141, 92, 0.18), transparent 70%),
+    linear-gradient(180deg, #1a2018 0%, #141a12 100%);
+}
+.feast-wall-title {
+  font-family: var(--font-title); font-size: 16px; color: var(--gold-soft); letter-spacing: 0.12em;
+  text-align: center; margin-bottom: 16px;
+}
+.feast-wall-empty { text-align: center; font-size: 13px; color: var(--moon-faint); letter-spacing: 0.04em; padding: 20px 0; }
+.feast-wire {
+  position: absolute; top: 34px; left: 0; right: 0; height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(212, 176, 106, 0.4), transparent);
+}
+
+/* 宣纸 */
+.feast-paper {
+  position: relative;
+  width: 78%;
+  margin: 8px auto 0;
+  background: linear-gradient(180deg, #f3ead2, #ece0c0);
+  color: #2a2018;
+  border-radius: 3px;
+  padding: 18px 16px;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);
+  transform-origin: top center;
+  animation: paper-hang 0.9s var(--ease-out-expo) both;
+}
+@keyframes paper-hang {
+  0%   { opacity: 0; transform: translateY(-60px) rotate(-7deg) scale(0.9); }
+  60%  { opacity: 1; transform: translateY(2px) rotate(1.5deg) scale(1); }
+  80%  { transform: translateY(-1px) rotate(-0.6deg); }
+  100% { transform: translateY(0) rotate(0deg) scale(1); }
+}
+.feast-paper::before {
+  content: ""; position: absolute; top: -8px; left: 50%; transform: translateX(-50%);
+  width: 14px; height: 14px; border-radius: 50%;
+  background: var(--gold-dim);
+  box-shadow: 0 0 0 3px rgba(212, 176, 106, 0.2);
+}
+.feast-paper::after {
+  content: ""; position: absolute; top: -26px; left: 50%;
+  width: 2px; height: 26px;
+  background: linear-gradient(180deg, transparent, rgba(212, 176, 106, 0.7));
+}
+.feast-paper-poem {
+  font-family: var(--font-script); font-size: 20px; line-height: 1.9;
+  letter-spacing: 0.06em; color: #2a2018;
+  white-space: pre-wrap; word-break: break-word;
+}
+.feast-paper-author { margin-top: 10px; text-align: right; font-size: 12px; color: #8a6d3f; letter-spacing: 0.08em; }
+
+/* 文人对诗的赞语气泡 */
+.feast-compliment {
+  display: flex; gap: 10px; align-items: flex-start;
+  margin-top: 18px;
+  animation: rise-in 0.6s var(--ease-out-expo) both;
+}
+.feast-compliment .msg-avatar { width: 36px; height: 36px; }
+.feast-compliment-bubble {
+  max-width: 78%;
+  background: rgba(24, 19, 29, 0.85);
+  border: 1px solid var(--line);
+  border-radius: 14px 14px 14px 4px;
+  padding: 10px 14px;
+  font-size: 14px; color: var(--moon); line-height: 1.6;
+  letter-spacing: 0.02em;
+}
+
+/* 响应式 */
+@media (min-width: 720px) {
+  .shell { max-width: 620px; }
+  .hero-visual { max-width: 600px; }
+  .daily-card { padding: 28px 26px; }
+  .daily-avatar { width: 108px; height: 108px; }
+  .poet-grid { grid-template-columns: 1fr 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001s !important;
+  }
+}
+</style>
+</head>
+<body>
+
+<!-- 背景氛围层 -->
+<div id="stars" aria-hidden="true"></div>
+<div id="ink" aria-hidden="true">
+  <div class="ink-blob b1"></div>
+  <div class="ink-blob b2"></div>
+  <div class="ink-blob b3"></div>
+</div>
+<div class="grain" aria-hidden="true"></div>
+
+<div class="shell">
+
+  <!-- ======================= 首页 ======================= -->
+  <section class="page active" id="view-home" aria-label="首页">
+
+    <header class="site-header">
+      <h1 class="brand">跨越时空的知己</h1>
+      <span class="brand-seal">跨时空知己</span>
+      <p class="tagline">盈盈一水间，以 AI 破无言</p>
+    </header>
+
+    <section class="hero" aria-label="时空漩涡中的古人剪影">
+      <div class="hero-visual">
+        <svg viewBox="0 0 720 520" role="img" aria-label="不同朝代的文人剪影在时空漩涡中交错">
+          <defs>
+            <radialGradient id="gate" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#f0d69b" stop-opacity="0.95" />
+              <stop offset="35%" stop-color="#d4b06a" stop-opacity="0.45" />
+              <stop offset="70%" stop-color="#a8874e" stop-opacity="0.12" />
+              <stop offset="100%" stop-color="#a8874e" stop-opacity="0" />
+            </radialGradient>
+            <radialGradient id="moon" cx="50%" cy="42%" r="55%">
+              <stop offset="0%" stop-color="#efece2" stop-opacity="0.9" />
+              <stop offset="60%" stop-color="#d8d0bc" stop-opacity="0.25" />
+              <stop offset="100%" stop-color="#d8d0bc" stop-opacity="0" />
+            </radialGradient>
+            <linearGradient id="ring" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#d4b06a" stop-opacity="0.05" />
+              <stop offset="50%" stop-color="#d4b06a" stop-opacity="0.55" />
+              <stop offset="100%" stop-color="#d4b06a" stop-opacity="0.05" />
+            </linearGradient>
+            <filter id="soft" x="-40%" y="-40%" width="180%" height="180%">
+              <feGaussianBlur stdDeviation="6" />
+            </filter>
+          </defs>
+
+          <circle cx="360" cy="250" r="96" fill="url(#moon)" />
+
+          <g class="gate-halo">
+            <circle cx="360" cy="250" r="118" fill="url(#gate)" />
+            <circle cx="360" cy="250" r="64" fill="none" stroke="#e6cf9a" stroke-opacity="0.5" stroke-width="1" filter="url(#soft)" />
+          </g>
+
+          <g class="vortex-ring" style="--spin: 70s" fill="none" stroke="url(#ring)">
+            <circle cx="360" cy="250" r="152" stroke-width="1.4" stroke-dasharray="2 12" />
+            <circle cx="360" cy="250" r="206" stroke-width="1" stroke-dasharray="1 20" stroke-opacity="0.6" />
+          </g>
+          <g class="vortex-ring r2" style="--spin: 52s" fill="none" stroke="url(#ring)">
+            <circle cx="360" cy="250" r="178" stroke-width="1.1" stroke-dasharray="14 6 40 10" />
+            <circle cx="360" cy="250" r="246" stroke-width="0.8" stroke-dasharray="1 16" stroke-opacity="0.5" />
+          </g>
+
+          <g class="orbit-dot" style="--spin: 46s"><circle cx="360" cy="98" r="2.4" fill="#e6cf9a" /></g>
+          <g class="orbit-dot" style="--spin: 60s"><circle cx="360" cy="402" r="1.8" fill="#e0553f" /></g>
+          <g class="orbit-dot r2" style="--spin: 54s"><circle cx="154" cy="250" r="2" fill="#d4b06a" /></g>
+          <g class="orbit-dot r2" style="--spin: 66s"><circle cx="566" cy="250" r="1.6" fill="#e6cf9a" /></g>
+
+          <g class="figure" style="--fl: 7s" transform="translate(112 74)">
+            <g transform="scale(0.94)">
+              <circle cx="30" cy="14" r="8" fill="var(--ink)" />
+              <path d="M30 22 L23 22 C20 25 19 29 18 34 C17 40 16 48 15 56 C14 64 13 72 13 82 C13 92 17 100 30 100 C43 100 47 92 47 82 C47 72 46 64 45 56 C44 48 43 40 42 34 C41 29 40 25 37 22 L30 22 Z" fill="var(--ink)" />
+              <path d="M21 42 C26 37 34 37 39 42 L37 54 C33 49 27 49 23 54 Z" fill="var(--ink)" />
+              <path d="M24 6 L30 1 L36 6 L34 9 L30 5 L26 9 Z" fill="var(--ink)" />
+              <path d="M34 26 L46 16" stroke="var(--ink)" stroke-width="3.4" stroke-linecap="round" fill="none" />
+              <path d="M44 10 L52 8 L50 17 Z" fill="var(--ink)" />
+            </g>
+          </g>
+
+          <g class="figure f2" style="--fl: 8s" transform="translate(492 96)">
+            <g transform="scale(1)">
+              <circle cx="30" cy="14" r="8" fill="var(--ink)" />
+              <path d="M30 24 L24 24 C20 27 18 32 16 39 C15 46 14 54 13 64 C12 76 12 86 13 94 C13 99 18 102 30 102 C42 102 47 99 47 94 C48 86 48 76 47 64 C46 54 45 46 44 39 C42 32 40 27 36 24 L30 24 Z" fill="var(--ink)" />
+              <path d="M20 46 C26 40 34 40 40 46 L38 60 C33 55 27 55 22 60 Z" fill="var(--ink)" />
+              <path d="M26 3 C29 -1 31 -1 34 3 C32 7 28 7 26 3 Z" fill="var(--ink)" />
+              <rect x="4" y="66" width="52" height="7" rx="3.5" fill="var(--ink)" />
+              <g stroke="#d4b06a" stroke-width="0.8" stroke-opacity="0.55">
+                <line x1="9" y1="69.5" x2="51" y2="69.5" />
+                <line x1="9" y1="71.5" x2="51" y2="71.5" />
+              </g>
+            </g>
+          </g>
+
+          <g class="figure f3" style="--fl: 6.5s" transform="translate(330 306)">
+            <g transform="scale(0.96)">
+              <circle cx="30" cy="14" r="8" fill="var(--ink)" />
+              <path d="M30 23 L23 23 C20 26 19 30 18 36 C17 42 16 50 15 58 C14 66 13 74 13 84 C13 93 17 100 30 100 C43 100 47 93 47 84 C47 74 46 66 45 58 C44 50 43 42 42 36 C41 30 40 26 37 23 L30 23 Z" fill="var(--ink)" />
+              <path d="M21 44 C26 39 34 39 39 44 L37 56 C33 51 27 51 23 56 Z" fill="var(--ink)" />
+              <path d="M24 5 L30 0 L36 5 L34 8 L30 4 L26 8 Z" fill="var(--ink)" />
+              <path d="M44 40 L56 100" stroke="var(--ink)" stroke-width="3.2" stroke-linecap="round" />
+              <path d="M52 34 L56 26" stroke="var(--ink)" stroke-width="3.2" stroke-linecap="round" />
+            </g>
+          </g>
+
+          <g class="figure f2" style="--fl: 9s" transform="translate(150 366)">
+            <rect x="0" y="12" width="44" height="20" rx="3" fill="var(--ink)" />
+            <circle cx="3" cy="22" r="4.5" fill="var(--ink)" />
+            <circle cx="41" cy="22" r="4.5" fill="var(--ink)" />
+            <g stroke="#d4b06a" stroke-width="0.9" stroke-opacity="0.6" fill="none">
+              <path d="M8 18 q5 -3 5 0" />
+              <path d="M14 18 q5 -3 5 0" />
+            </g>
+          </g>
+
+          <g class="figure f3" style="--fl: 7.5s" transform="translate(588 150)">
+            <path d="M18 0 C18 -4 26 -4 26 0 L28 6 L24 10 L20 10 L16 6 Z" fill="var(--ink)" />
+            <path d="M12 12 L32 12 C34 22 34 30 30 36 C27 41 17 41 14 36 C10 30 10 22 12 12 Z" fill="var(--ink)" />
+            <path d="M28 10 C34 8 36 12 33 15" stroke="var(--ink)" stroke-width="2.4" fill="none" stroke-linecap="round" />
+          </g>
+
+          <g class="figure" style="--fl: 10s" transform="translate(566 44)">
+            <path d="M20 0 L40 22 L20 18 L0 22 Z" fill="var(--ink)" />
+            <path d="M20 18 L20 34" stroke="var(--ink)" stroke-width="1.6" />
+            <path d="M16 28 L10 36 M24 28 L30 36" stroke="var(--ink)" stroke-width="1.4" />
+          </g>
+        </svg>
+      </div>
+    </section>
+
+    <section class="cta-wrap">
+      <button class="cta" id="cta" type="button">开启跨时空奇遇</button>
+      <p class="cta-hint">完成性格测试，寻找你的古代 <em>知己 / 恋人 / 死党 / 师徒</em> / ……</p>
+    </section>
+
+    <section class="daily" aria-label="今日推荐名士">
+      <div class="daily-head">
+        <h2 class="daily-title">今日名士</h2>
+        <span class="daily-badge">每日一遇 · 苏轼</span>
+      </div>
+      <article class="daily-card">
+        <div class="daily-avatar">
+          <svg viewBox="0 0 120 120" role="img" aria-label="苏轼半身像">
+            <defs>
+              <radialGradient id="ava-bg" cx="50%" cy="40%" r="65%">
+                <stop offset="0%" stop-color="#241d2e" />
+                <stop offset="100%" stop-color="#0f0c13" />
+              </radialGradient>
+            </defs>
+            <rect width="120" height="120" fill="url(#ava-bg)" />
+            <circle cx="60" cy="44" r="26" fill="#efece2" opacity="0.07" />
+            <g fill="#1a141d">
+              <circle cx="60" cy="40" r="15" />
+              <path d="M60 24 L54 26 L54 30 L60 28 L66 30 L66 26 Z" fill="#1a141d" />
+              <path d="M34 96 C32 82 38 70 48 62 L60 58 C72 64 80 76 84 90 L86 96 Z" fill="#1a141d" />
+              <path d="M40 52 C46 48 52 48 58 52 L58 62 C52 58 46 58 40 62 Z" fill="#1a141d" />
+            </g>
+            <g fill="none" stroke="#d4b06a" stroke-opacity="0.7" stroke-width="1.2">
+              <circle cx="60" cy="40" r="15" />
+              <path d="M34 96 C32 82 38 70 48 62 L60 58 C72 64 80 76 84 90 L86 96" />
+            </g>
+          </svg>
+        </div>
+        <div class="daily-info">
+          <div class="daily-tags">
+            <span>北宋</span>
+            <span class="gold">豪放派</span>
+          </div>
+          <h3 class="daily-name">苏 轼</h3>
+          <p class="daily-quote">竹杖芒鞋轻胜马，谁怕？</p>
+          <p class="daily-sub">一蓑烟雨任平生 · 东坡居士</p>
+          <button class="chat-btn" id="chatBtn" type="button">找他聊聊</button>
+        </div>
+      </article>
+    </section>
+
+    <p class="footnote">跨越时空 · 一眼千年</p>
+  </section>
+
+  <!-- ======================= 时空行馆 ======================= -->
+  <section class="page" id="view-mates" aria-label="时空行馆">
+    <div class="mates" id="matesContent">
+      <!-- 由 JS 动态渲染：未匹配引导 / 已匹配知己主页 -->
+    </div>
+  </section>
+
+  <!-- ======================= 穿越指南 ======================= -->
+  <section class="page" id="view-about" aria-label="穿越指南">
+    <div class="guide">
+      <header class="guide-head">
+        <span class="guide-kicker">跨 时 空 知 己</span>
+        <h2 class="guide-title">时空旅人手册</h2>
+        <p class="guide-sub">一册在手 · 穿越无忧</p>
+      </header>
+
+      <!-- 版块零：创作初衷 -->
+      <section class="guide-section">
+        <div class="guide-section-head">
+          <span class="guide-section-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 21 C7 21 4.5 18.5 4.5 15 C4.5 11.5 7 9 12 9 C17 9 19.5 11.5 19.5 15 C19.5 18.5 17 21 12 21 Z" />
+              <path d="M12 9 C12 7 12 5 12 4 C12 3 13 3 14 3.5" />
+            </svg>
+          </span>
+          <h3 class="guide-section-title">创作初衷</h3>
+        </div>
+        <div class="guide-tech">
+          <p>古诗云：<em>“盈盈一水间，脉脉不得语”</em>，那是牛郎织女隔着星河的无奈。本项目试图用 AI 技术填平这条星河，让你不再单向仰望，而是能与千年前的文人跨越时空，把酒言欢、有言有语。</p>
+        </div>
+      </section>
+
+      <!-- 版块一：如何开启奇遇 -->
+      <section class="guide-section">
+        <div class="guide-section-head">
+          <span class="guide-section-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M13 2 L4.5 13.5 H11 L9.5 22 L19 9.5 H12.5 Z" />
+            </svg>
+          </span>
+          <h3 class="guide-section-title">如何开启奇遇</h3>
+        </div>
+        <div class="guide-card">
+          <div class="guide-step">
+            <span class="guide-step-node">壹</span>
+            <div class="guide-step-body">
+              <p class="guide-step-title">踏入时空之门</p>
+              <p class="guide-step-desc">在首页点击 <em>『开启跨时空奇遇』</em>，命运之轮开始转动。</p>
+            </div>
+          </div>
+          <div class="guide-step">
+            <span class="guide-step-node">贰</span>
+            <div class="guide-step-body">
+              <p class="guide-step-title">完成灵魂契合度测试</p>
+              <p class="guide-step-desc">完成 <em>5 道</em> 基于 MBTI 与大五人格改良的 <em>『灵魂契合度测试』</em>，让千年之前的知己听见你的心弦。</p>
+            </div>
+          </div>
+          <div class="guide-step">
+            <span class="guide-step-node">叁</span>
+            <div class="guide-step-body">
+              <p class="guide-step-title">命中注定的相逢</p>
+              <p class="guide-step-desc">系统将通过大语言模型（LLM）的语义分析，为你匹配 <em>性格最契合的古代名士</em>。</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 版块二：跨时空社交守则 -->
+      <section class="guide-section">
+        <div class="guide-section-head">
+          <span class="guide-section-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M8 10 H16 M8 14 H13" />
+              <path d="M21 12 C21 16.5 17.5 19 12 19 C10.6 19 9.3 18.7 8.2 18.2 L4 20 L5.3 16.2 C3.6 15 2.5 13.6 2.5 12 C2.5 7.5 6 5 12 5 C17.5 5 21 7.5 21 12 Z" />
+            </svg>
+          </span>
+          <h3 class="guide-section-title">跨时空社交守则</h3>
+        </div>
+        <div class="guide-card">
+          <div class="guide-rule">
+            <span class="guide-rule-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="9" />
+                <path d="M12 8 V13 M12 16 H12.01" />
+              </svg>
+            </span>
+            <div class="guide-step-body">
+              <p class="guide-rule-title">人设沉浸</p>
+              <p class="guide-rule-desc">所有的文人均搭载了专属的 <em>Persona（人设提示词）</em>，请用真诚与他们交流，他们会记得你说过的话。</p>
+            </div>
+          </div>
+          <div class="guide-rule">
+            <span class="guide-rule-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 9 H20 V19 C20 20 19 21 18 21 H6 C5 21 4 20 4 19 Z" />
+                <path d="M4 9 C4 8 5 7 6 7 H18 C19 7 20 8 20 9" />
+                <path d="M8 4 C8 4 8 7 12 7 C16 7 16 4 16 4" />
+              </svg>
+            </span>
+            <div class="guide-step-body">
+              <p class="guide-rule-title">酒局彩蛋</p>
+              <p class="guide-rule-desc">试着在聊天框里对他们说 <em>“我们去喝酒吧”</em>，或许会触发隐藏的 <em>飞花令</em> 玩法。</p>
+            </div>
+          </div>
+          <div class="guide-rule">
+            <span class="guide-rule-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="4" y="3" width="16" height="18" rx="2" />
+                <path d="M8 8 H16 M8 12 H16 M8 16 H12" />
+              </svg>
+            </span>
+            <div class="guide-step-body">
+              <p class="guide-rule-title">财会跨服</p>
+              <p class="guide-rule-desc">作为现代财会学子，若遇到古人抱怨算账难，不妨向他们科普一下 <em>「复式记账法」</em>。</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 版块三：技术原理解析 -->
+      <section class="guide-section">
+        <div class="guide-section-head">
+          <span class="guide-section-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="3" />
+              <path d="M12 3 V6 M12 18 V21 M3 12 H6 M18 12 H21 M5.6 5.6 L7.7 7.7 M16.3 16.3 L18.4 18.4 M18.4 5.6 L16.3 7.7 M7.7 16.3 L5.6 18.4" />
+            </svg>
+          </span>
+          <h3 class="guide-section-title">技术原理解析</h3>
+        </div>
+        <div class="guide-tech">
+          <p>本项目基于 <em>AIGC 技术</em>构建，融合了 <em>自然语言处理（NLP）</em>与 <em>角色扮演智能体（Agent）</em>。通过 <em>RAG（检索增强生成）</em>技术结合古人历史生平知识库，确保对话符合时代背景；利用前端状态管理实现 <em>多轮对话记忆</em>，提供沉浸式陪伴体验。</p>
+          <div class="guide-tags">
+            <span class="guide-tag">AIGC</span>
+            <span class="guide-tag">NLP</span>
+            <span class="guide-tag">Agent</span>
+            <span class="guide-tag">RAG</span>
+            <span class="guide-tag">多轮对话记忆</span>
+          </div>
+        </div>
+      </section>
+
+      <p class="footnote">愿你在时空长河中，遇见灵魂相契的知己</p>
+    </div>
+  </section>
+
+  <!-- ======================= 名士录 ======================= -->
+  <section class="page" id="view-gallery" aria-label="名士录">
+    <header class="page-head">
+      <h2 class="page-title">名士录</h2>
+      <p class="page-sub">共 <b id="galleryCount">0</b> 位古代知己 · 按朝代分组</p>
+    </header>
+
+    <!-- 置顶：我的知己 -->
+    <div class="gallery-pin" id="galleryPin"></div>
+
+    <div class="search-box" id="searchBox">
+      <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="11" cy="11" r="7" />
+        <path d="M21 21 L16.5 16.5" />
+      </svg>
+      <input type="search" id="gallerySearch" placeholder="输入姓名，如「苏轼」" autocomplete="off" aria-label="搜索人物" />
+      <button type="button" class="search-clear" id="searchClear" aria-label="清除搜索">×</button>
+    </div>
+
+    <div class="gallery" id="galleryList"></div>
+
+    <div class="empty" id="galleryEmpty" hidden>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="11" cy="11" r="7" />
+        <path d="M21 21 L16.5 16.5" />
+        <path d="M8 11 L14 11" />
+      </svg>
+      <p>未找到与「<em id="emptyKeyword"></em>」匹配的文人</p>
+      <p class="empty-sub">换个姓名试试吧</p>
+    </div>
+  </section>
+
+</div>
+
+<!-- 底部导航栏 -->
+<nav class="tabbar" aria-label="底部导航">
+  <a class="tab active" data-tab="home" href="#" role="button">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M3 10.5 L12 3 L21 10.5" />
+      <path d="M5 9.5 V20 H19 V9.5" />
+      <path d="M10 20 V14 H14 V20" />
+    </svg>
+    <span>首页</span>
+  </a>
+  <a class="tab" data-tab="mates" href="#" role="button">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="9" cy="8" r="3.2" />
+      <path d="M3.5 19 C3.5 15.5 5.8 13.5 9 13.5 C12.2 13.5 14.5 15.5 14.5 19" />
+      <circle cx="17" cy="9" r="2.4" />
+      <path d="M16 13.6 C18.8 13.9 20.5 15.8 20.5 19" />
+    </svg>
+    <span>时空行馆</span>
+  </a>
+  <a class="tab" data-tab="gallery" href="#" role="button">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4 5 C4 4.5 5 4 6 4 L12 5 L18 4 C19 4 20 4.5 20 5 L20 18 C20 18.5 19 19 18 19 L12 20 L6 19 C5 19 4 18.5 4 18 Z" />
+      <path d="M12 5 L12 20" />
+      <path d="M8.5 9 L8.5 14 M11.5 9 L11.5 14 M14.5 9 L14.5 14" />
+    </svg>
+    <span>名士录</span>
+  </a>
+  <a class="tab" data-tab="about" href="#" role="button">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 3 C7 3 4 6 4 10 C4 13 5.5 15.5 8 17 L12 21 L16 17 C18.5 15.5 20 13 20 10 C20 6 17 3 12 3 Z" />
+      <circle cx="12" cy="10" r="2.2" />
+    </svg>
+    <span>穿越指南</span>
+  </a>
+</nav>
+
+<!-- 聊天页面（全屏覆盖） -->
+<div id="chatPage" aria-label="模拟聊天页面">
+  <div class="chat-inner">
+    <header class="chat-header">
+      <button class="chat-back" id="chatBack" type="button" aria-label="返回">‹ 返回</button>
+      <div class="chat-title">
+        <h2 class="chat-name" id="chatName">苏轼</h2>
+        <span class="chat-dynasty" id="chatDynasty">宋</span>
+      </div>
+      <button class="chat-feast" id="chatFeast" type="button" aria-label="共赴酒局" title="共赴酒局">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 3 C6 3 5 5 5 7 C5 8 6 9 7 9 L8 9 C8 9 8 12 7 14 L5 21 L13 21 L11 14 C10 12 10 9 10 9 L11 9 C12 9 13 8 13 7 C13 5 12 3 9 3 Z" />
+          <path d="M12.5 7 L17 7 C18 7 19 8 19 9 C19 10 18 10.5 17 10.5" />
+        </svg>
+      </button>
+    </header>
+    <div class="chat-messages" id="chatMessages"></div>
+    <div class="chat-input-bar">
+      <input type="text" class="chat-input" id="chatInput" placeholder="说点什么，跨越时空发给他…" autocomplete="off" />
+      <button class="chat-send" id="chatSend" type="button">发送</button>
+    </div>
+  </div>
+</div>
+
+<!-- 酒局玩法页面（全屏覆盖） -->
+<div id="feastPage" aria-label="共赴酒局">
+  <div class="feast-inner">
+    <header class="feast-header">
+      <button class="feast-back" id="feastBack" type="button" aria-label="返回">‹ 返回</button>
+      <h2 class="feast-title" id="feastTitle">共赴酒局</h2>
+      <div class="feast-header-spacer" aria-hidden="true"></div>
+    </header>
+    <div class="feast-body" id="feastBody">
+      <!-- 由 JS 渲染：第一层场景 / 第二层玩法 / 飞花令 / 自主作诗 -->
+    </div>
+  </div>
+</div>
+
+<!-- 问卷页面（全屏覆盖） -->
+<div id="quizPage" aria-label="灵魂匹配测试问卷">
+  <div class="quiz-inner">
+    <header class="quiz-header">
+      <button class="quiz-back" id="quizBack" type="button" aria-label="返回">‹ 返回</button>
+      <h2 class="quiz-title">灵魂匹配测试</h2>
+      <div class="quiz-header-spacer" aria-hidden="true"></div>
+    </header>
+    <div class="quiz-body">
+      <div class="quiz-progress-wrap">
+        <div class="quiz-progress-label">
+          <span id="quizTag">初入时空</span>
+          <b id="quizCount">1 / 5</b>
+        </div>
+        <div class="quiz-bar"><div class="quiz-bar-fill" id="quizBarFill"></div></div>
+      </div>
+      <h3 class="quiz-question" id="quizQuestion"></h3>
+      <div class="quiz-options" id="quizOptions"></div>
+      <div class="quiz-nav">
+        <button class="quiz-prev" id="quizPrev" type="button" disabled>上一题</button>
+        <button class="quiz-next" id="quizNext" type="button" disabled>下一题</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 雅号设置遮罩（进入问卷前） -->
+<div id="yahaoPage" aria-label="设置雅号">
+  <div class="yahao-card">
+    <span class="yahao-seal">雅号</span>
+    <p class="yahao-kicker">跨 时 空 之 旅</p>
+    <h2 class="yahao-title">时空旅人，请留下你的雅号：</h2>
+    <input type="text" class="yahao-input" id="yahaoInput" maxlength="10" placeholder="如「青莲客」「望舒」…" autocomplete="off" />
+    <div class="yahao-count" id="yahaoCount">0 / 10</div>
+    <button class="yahao-confirm" id="yahaoConfirm" type="button" disabled>确认，踏入时空</button>
+    <button class="yahao-skip" id="yahaoSkip" type="button">暂不设置，先逛逛</button>
+  </div>
+</div>
+
+<!-- 匹配结果卡片（全屏覆盖） -->
+<div id="resultPage" aria-label="匹配结果">
+  <div class="result-card">
+    <span class="result-seal">跨时空知己</span>
+    <div class="result-avatar">
+      <div class="result-avatar-inner" id="resultAvatar"></div>
+    </div>
+    <p class="result-kicker">你的灵魂知己是</p>
+    <h2 class="result-name" id="resultName">苏轼</h2>
+    <span class="result-dynasty" id="resultDynasty">宋</span>
+    <p class="result-comment" id="resultComment"></p>
+    <p class="result-quote" id="resultQuote"></p>
+    <div class="result-actions">
+      <button class="result-chat-btn" id="resultChatBtn" type="button">立刻去找 TA 聊天</button>
+      <button class="result-retry" id="resultRetry" type="button">重新测试</button>
+    </div>
+    <p class="result-foot">盈盈一水间，今夕已得语。跨越千年，TA 终于听见了你的声音。</p>
+  </div>
+</div>
+
+<!-- Toast 提示 -->
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- 运行时数据（由 data/poets.json 生成，file:// 下 script 引入规避 fetch 跨域） -->
+<script src="data/poets.js"></script>
+
+<script>
+/* ==========================================================================
+   跨时空知己 · 单页交互脚本
+   页面切换：用 display: block/none 控制四个 page 视图的显隐
+   后续接入点：quiz.html（问卷）、chat.html?s=xxx（聊天）
+   ========================================================================== */
+
+(function () {
+  'use strict';
+
+  /* ---------- 星空生成 ---------- */
+  var starsWrap = document.getElementById('stars');
+  function makeStar() {
+    var s = document.createElement('span');
+    s.className = 'star';
+    var size = Math.random() * 1.8 + 0.5;
+    s.style.width = size + 'px';
+    s.style.height = size + 'px';
+    s.style.left = (Math.random() * 100) + '%';
+    s.style.top = (Math.random() * 100) + '%';
+    s.style.setProperty('--dur', (Math.random() * 5 + 3).toFixed(2) + 's');
+    s.style.setProperty('--delay', (Math.random() * 6).toFixed(2) + 's');
+    s.style.setProperty('--peak', (Math.random() * 0.5 + 0.3).toFixed(2));
+    return s;
+  }
+  function seedStars(count) {
+    var frag = document.createDocumentFragment();
+    for (var i = 0; i < count; i++) frag.appendChild(makeStar());
+    starsWrap.appendChild(frag);
+  }
+  seedStars(window.innerWidth < 600 ? 60 : 110);
+
+  /* ---------- Toast ---------- */
+  var toastEl = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 2200);
+  }
+
+  /* ---------- HTML 转义 ---------- */
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+
+  /* ==========================================================================
+     页面切换（四个底部按钮 → 四个 page 视图）
+     ========================================================================== */
+  var PAGES = { home: 'view-home', mates: 'view-mates', about: 'view-about', gallery: 'view-gallery' };
+  var tabs = document.querySelectorAll('.tab');
+  var pageEls = {};
+  Object.keys(PAGES).forEach(function (k) { pageEls[k] = document.getElementById(PAGES[k]); });
+
+  function switchPage(key) {
+    if (!pageEls[key]) return;
+    tabs.forEach(function (t) { t.classList.toggle('active', t.getAttribute('data-tab') === key); });
+    Object.keys(pageEls).forEach(function (k) {
+      pageEls[k].classList.toggle('active', k === key);
+    });
+    // 切换到时空行馆/名士录时刷新动态内容（读取 localStorage 并更新 DOM）
+    if (key === 'mates') {
+      var m = getMatch();
+      console.log('[跨时空知己] 切到「时空行馆」，hasMatched =', m.hasMatched, '| poetName =', m.poetName);
+      renderMates();
+    }
+    if (key === 'gallery') {
+      renderGalleryPin();
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  tabs.forEach(function (tab) {
+    tab.addEventListener('click', function (e) {
+      e.preventDefault();
+      switchPage(tab.getAttribute('data-tab'));
+    });
+  });
+
+  // 占位页内的返回按钮
+  document.querySelectorAll('[data-goto]').forEach(function (btn) {
+    btn.addEventListener('click', function () { switchPage(btn.getAttribute('data-goto')); });
+  });
+
+  /* ==========================================================================
+     人物图鉴：渲染 + 实时搜索
+     ========================================================================== */
+  var ORDER = ['先秦', '魏晋', '唐', '宋', '元', '明', '清'];
+  var POETS = window.POETS || [];
+  var galleryList = document.getElementById('galleryList');
+  var galleryCount = document.getElementById('galleryCount');
+  var gallerySearch = document.getElementById('gallerySearch');
+  var searchBox = document.getElementById('searchBox');
+  var searchClear = document.getElementById('searchClear');
+  var galleryEmpty = document.getElementById('galleryEmpty');
+  var emptyKeyword = document.getElementById('emptyKeyword');
+
+  /* ==========================================================================
+     知己阁 + 名士录置顶卡片（读取匹配结果与雅号）
+     ========================================================================== */
+  var matesContent = document.getElementById('matesContent');
+  var galleryPin = document.getElementById('galleryPin');
+
+  /* 生成带雅号的专属问候语 */
+  function makeGreeting(poet) {
+    var yh = getYaHao() || '小友';
+    var map = {
+      '苏轼': '今日阳光正好，老夫温了茶，快来共饮！',
+      '李白': '老夫刚温好一壶好酒，快来同饮！',
+      '李清照': '窗外的海棠开得正好，且来陪我小酌一杯。',
+      '王维': '山中的云起了，且随我坐看云起时。',
+      '杜甫': '茅屋虽陋，却有一盏清茶相候。',
+      '屈原': '泽畔香草已盛，且来与我说说楚国的风。',
+      '庄子': '蝴蝶刚飞过，你可分得清梦与醒？',
+      '谢道韫': '柳絮因风起，恰似当年那场雪。',
+      '嵇康': '竹林里的琴已调好，只等你来听。',
+      '阮籍': '车到穷途，不如停车共饮一杯。',
+      '辛弃疾': '昨夜挑灯看剑，今日且与你把酒言欢。',
+      '陆游': '铁马冰河入梦来，醒时且共你饮茶。',
+      '王安石': '钟山的风正好，且来与我谈古论今。',
+      '关汉卿': '勾栏里的戏正要开场，快来占个座。',
+      '马致远': '古道西风瘦马，且来陪我看看夕阳。',
+      '杨慎': '滚滚长江东逝水，且来听我讲一段沧桑。',
+      '唐寅': '桃花庵里花开正好，快来赏花饮酒。',
+      '纳兰性德': '雪又落了，且来听我吹一曲笛。'
+    };
+    var msg = map[poet.name] || '跨越千年，终于等到你来了。';
+    return yh + '，' + msg;
+  }
+
+  /* 渲染知己阁：未匹配 → 引导；已匹配 → 知己主页 */
+  function renderMates() {
+    if (!matesContent) return;
+    var match = getMatch();
+
+    if (!match.hasMatched || !match.poetName) {
+      matesContent.innerHTML =
+        '<div class="mates-empty">' +
+          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">' +
+            '<circle cx="9" cy="8" r="3.2" />' +
+            '<path d="M3.5 19 C3.5 15.5 5.8 13.5 9 13.5 C12.2 13.5 14.5 15.5 14.5 19" />' +
+            '<circle cx="17" cy="9" r="2.4" />' +
+            '<path d="M16 13.6 C18.8 13.9 20.5 15.8 20.5 19" />' +
+          '</svg>' +
+          '<h3>时空行馆</h3>' +
+          '<p>你尚未寻得知己，点击下方按钮去完成灵魂测试吧</p>' +
+          '<button class="chat-btn" id="matesGoQuiz" type="button">去完成灵魂测试</button>' +
+        '</div>';
+      var goBtn = matesContent.querySelector('#matesGoQuiz');
+      if (goBtn) goBtn.addEventListener('click', function () {
+        if (getYaHao()) openQuiz();
+        else openYahao();
+      });
+      return;
+    }
+
+    var poet = findPoet(match.poetName);
+    if (!poet) poet = findPoet('苏轼');
+    var av = avatarHtml(poet.avatar, poet.name);
+    var greeting = makeGreeting(poet);
+
+    matesContent.innerHTML =
+      '<div class="mates-hero">' +
+        '<div class="mates-avatar"><div class="mates-avatar-inner">' + av + '</div></div>' +
+        '<h2 class="mates-name">' + esc(poet.name) + '</h2>' +
+        '<span class="mates-dynasty">' + esc(poet.dynasty) + '</span>' +
+        '<p class="mates-greeting">' + esc(greeting) + '</p>' +
+      '</div>' +
+      '<div class="mates-actions">' +
+        '<button class="mates-action" data-act="feast" type="button">' +
+          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3 C6 3 5 5 5 7 C5 8 6 9 7 9 L8 9 C8 9 8 12 7 14 L5 21 L13 21 L11 14 C10 12 10 9 10 9 L11 9 C12 9 13 8 13 7 C13 5 12 3 9 3 Z"/><path d="M12.5 7 L17 7 C18 7 19 8 19 9 C19 10 18 10.5 17 10.5"/></svg>' +
+          '<span>赴酒局</span>' +
+        '</button>' +
+        '<button class="mates-action" data-act="account" type="button">' +
+          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8 H16 M8 12 H16 M8 16 H12"/></svg>' +
+          '<span>帮古人做账</span>' +
+        '</button>' +
+        '<button class="mates-action" data-act="gift" type="button">' +
+          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M12 10 V20 M4 10 H20 M12 10 C11 7 9.5 5 8 5 C6.5 5 6 6.5 6.8 7.8 C7.6 9.1 10 10 12 10 Z M12 10 C13 7 14.5 5 16 5 C17.5 5 18 6.5 17.2 7.8 C16.4 9.1 14 10 12 10 Z"/></svg>' +
+          '<span>赠送信物</span>' +
+        '</button>' +
+        '<button class="mates-action" data-act="chat" type="button">' +
+          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 10 H16 M8 14 H13"/><path d="M21 12 C21 16.5 17.5 19 12 19 C10.6 19 9.3 18.7 8.2 18.2 L4 20 L5.3 16.2 C3.6 15 2.5 13.6 2.5 12 C2.5 7.5 6 5 12 5 C17.5 5 21 7.5 21 12 Z"/></svg>' +
+          '<span>闲谈</span>' +
+        '</button>' +
+      '</div>';
+
+    matesContent.querySelectorAll('.mates-action').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var act = btn.getAttribute('data-act');
+        if (act === 'chat') { openChat(poet); }
+        else if (act === 'feast') { openFeast(poet); }
+        else if (act === 'account') { showToast('财会副本开发中，敬请期待！'); }
+        else if (act === 'gift') { showToast('信物系统开发中'); }
+      });
+    });
+  }
+
+  /* 渲染名士录置顶知己卡片 */
+  function renderGalleryPin() {
+    if (!galleryPin) return;
+    var match = getMatch();
+    if (!match.hasMatched || !match.poetName) {
+      galleryPin.innerHTML = '';
+      return;
+    }
+    var poet = findPoet(match.poetName);
+    if (!poet) { galleryPin.innerHTML = ''; return; }
+    var av = avatarHtml(poet.avatar, poet.name);
+    var greeting = makeGreeting(poet);
+
+    galleryPin.innerHTML =
+      '<div class="pin-card" id="pinCard" data-name="' + esc(poet.name) + '">' +
+        '<span class="pin-badge">我的知己</span>' +
+        '<div class="pin-avatar">' + av + '</div>' +
+        '<div class="pin-info">' +
+          '<h3 class="pin-name">' + esc(poet.name) + '</h3>' +
+          '<div class="pin-dynasty">' + esc(poet.dynasty) + '</div>' +
+          '<p class="pin-greeting">' + esc(greeting) + '</p>' +
+        '</div>' +
+        '<span class="pin-go">去聊</span>' +
+      '</div>';
+
+    galleryPin.querySelector('#pinCard').addEventListener('click', function () {
+      openChat(poet);
+    });
+  }
+
+  function renderGallery() {
+    if (!POETS.length) {
+      galleryList.innerHTML = '<div class="empty"><p>人物数据加载失败，请确认 data/poets.js 存在</p></div>';
+      return;
+    }
+    var html = '';
+    ORDER.forEach(function (dyn) {
+      var list = POETS.filter(function (p) { return p.dynasty === dyn; });
+      if (!list.length) return;
+      html += '<div class="dynasty-group" data-dynasty="' + esc(dyn) + '">';
+      html += '<div class="dynasty-title"><span>' + esc(dyn) + '</span><em>' + list.length + ' 人</em></div>';
+      html += '<div class="poet-grid">';
+      list.forEach(function (p) {
+        html += '<article class="poet-card" data-name="' + esc(p.name) + '">';
+        html += '<div class="poet-head"><h3 class="poet-name">' + esc(p.name) + '</h3><span class="poet-dynasty">' + esc(p.dynasty) + '</span></div>';
+        html += '<p class="poet-quote">' + esc(p.quote) + '</p>';
+        html += '<ul class="poet-deeds">';
+        p.deeds.forEach(function (d) { html += '<li>' + esc(d) + '</li>'; });
+        html += '</ul>';
+        html += '<button class="poet-chat-btn" data-chat-name="' + esc(p.name) + '" type="button">找他聊聊</button>';
+        html += '</article>';
+      });
+      html += '</div></div>';
+    });
+    galleryList.innerHTML = html;
+    galleryCount.textContent = POETS.length;
+
+    // 卡片依次入场
+    galleryList.querySelectorAll('.poet-card').forEach(function (card, i) {
+      card.style.animationDelay = Math.min(i * 0.04, 0.5) + 's';
+    });
+  }
+
+  function filterGallery() {
+    var kw = gallerySearch.value.trim();
+    var any = false;
+
+    galleryList.querySelectorAll('.poet-card').forEach(function (card) {
+      var show = !kw || card.getAttribute('data-name').indexOf(kw) !== -1;
+      card.style.display = show ? '' : 'none';
+      if (show) any = true;
+    });
+
+    // 隐藏无匹配的分组标题
+    galleryList.querySelectorAll('.dynasty-group').forEach(function (group) {
+      var visible = 0;
+      group.querySelectorAll('.poet-card').forEach(function (c) {
+        if (c.style.display !== 'none') visible++;
+      });
+      group.style.display = visible > 0 ? '' : 'none';
+    });
+
+    // 空结果提示
+    emptyKeyword.textContent = kw;
+    galleryEmpty.hidden = any;
+
+    // 清除按钮显隐
+    searchBox.classList.toggle('has-value', kw.length > 0);
+  }
+
+  gallerySearch.addEventListener('input', filterGallery);
+  searchClear.addEventListener('click', function () {
+    gallerySearch.value = '';
+    filterGallery();
+    gallerySearch.focus();
+  });
+
+  /* ==========================================================================
+     模拟聊天页
+     ========================================================================== */
+  /* 头像 SVG 库：20 位文人的国潮古风剪影头像（纯 SVG，无需联网） */
+  var AVATARS = {
+    'qu-yuan': '<svg viewBox="0 0 96 96" xmlns="http://www.w3.org/2000/svg"><path d="M24 36 q4 5 1 9 M31 44 q4 5 1 9" stroke="#a8874e" stroke-width="1.2" fill="none" opacity="0.55"/><path d="M58 58 L58 90" stroke="#d4b06a" stroke-width="1.7" stroke-linecap="round"/><path d="M54 56 L62 56" stroke="#d4b06a" stroke-width="1.9" stroke-linecap="round"/><path d="M59 56 L57 50" stroke="#d4b06a" stroke-width="1.9" stroke-linecap="round"/><path d="M45.5 29 L47.5 11 L49.5 11 L51.5 29 Z" fill="#1a141d" stroke="#d4b06a" stroke-width="1" stroke-opacity="0.7"/><circle cx="48" cy="40" r="11" fill="#1a141d" stroke="#d4b06a" stroke-width="1" stroke-opacity="0.7"/><path d="M35 96 C33 84 38 70 45 63 C47 61.5 49 61.5 51 63 C58 70 63 84 61 96 Z" fill="#1a141d" stroke="#d4b06a" stroke-width="1" stroke-opacity="0.7"/><circle cx="48" cy="48" r="46.5" fill="none" stroke="#d4b06a" stroke-opacity="0.5" stroke-width="1"/></svg>',
+
+    'zhuang-zi': '<svg viewBox="0 0 96 96" xmlns="http://www.w3.org/2000/svg"><path d="M46 16 c-5 -3 -9 2 -5 5 c3 -1 6 -2 5 -5 Z M50 16 c5 -3 9 2 5 5 c-3 -1 -6 -2 -5 -5 Z" fill="#d4b06a" opacity="0.85"/><path d="M47 21 L47 24 M49 21 L49 24" stroke="#d4b06a" stroke-width="0.8" opacity="0.7"/><path d="M18 90 q7 -6 14 0 M38 88 q7 -6 14 0 M58 90 q7 -6 14 0" stroke="#a8874e" stroke-width="1.1" fill="none" opacity="0.5"/><path d="M46 30 L48 24 L50 30 Z" fill="#1a141d" stroke="#d4b06a" stroke-width="1" stroke-opacity="0.7"/><circle cx="48" cy="40" r="11" fill="#1a141d" stroke="#d4b06a" stroke-width="1" stroke-opacity="0.7"/><path d="M35 96 C33 84 38 70 45 63 C47 61.5 49 61.5 51 63 C58 70 63 84 61 96 Z" fill="#1a141d" stroke="#d4b06a" stroke-width="1" stroke-opacity="0.7"/><circle cx="48" cy="48" r="46.5" fill="none" stroke="#d4b06a" stroke-opacity="0.5" stroke-width="1"/></svg>',
+
+    'xie-dao-yun': '<svg viewBox="0 0 96 96" xmlns="http://www.w3.org/2000/svg"><circle cx="28" cy="24" r="1.6" fill="#efece2" opacity="0.85"/><circle cx="66" cy="20" r="1.4" fill="#efece2" opacity="0.7"/><circle cx="72" cy="34" r="1.3" fill="#efece2" opacity="0.6"/><circle cx="22" cy="40" r="1.2" fill="#efece2" opacity="0.55"/><path d="M42 28 q6 -8 12 0" fill="#1a141d" stroke="#d4b06a" stroke-width="1" stroke-opacity="0.7"/><path d="M54 22 L62 20" stroke="#d4b06a" stroke-width="1.4" stroke-linecap="round"/><circle cx="48" cy="40" r="11" fill="#1a141d" stroke="#d4b06a" stroke-width="1" stroke-opacity="0.7"/><path d="M35 96 C33 84 38 70 45 63 C47 61.5 49 61.5 51 63 C58 70 63 84 61 96 Z" fill="#1a141d" stroke="#d4b06a" stroke-width="1" stroke-opacity="0.7"/><circle cx="48" cy="48" r="46.5" fill="none" stroke="#d4b06a" stroke-opacity="0.5" stroke-width="1"/></svg>',
+
+    'ji-kang': '<svg viewBox="0 0 96 96" xmlns="http://www.w3.org/2000/svg"><path d="M22 32 L22 90 M22 40 q8 -4 8 -12" stroke="#a8874e" stroke-width="1.8" fill="none" opacity="0.5"/><path d="M72 30 L72 86 M72 38 q-8 -4 -8 -12" stroke="#a8874e" stroke-width="1.8" fill="none" opacity="0.45"/><rect x="28" y="66" width="40" height="6" rx="3" fill="#1a141d" stroke="#d4b06a" stroke-width="1" stroke-opacity="0.7"/><path d="M32 68.5 L64 68.5 M32 70 L64 70" stroke="#d4b06a" stroke-width="0.7" opacity="0.6"/><path d="M46 28 L48 22 L50 28 Z" fill="#1a141d" stroke="#d4b06a" stroke-width="1" stroke-opacity="0.7"/><circle cx="48" cy="40" r="11" fill="#1a141d" stroke="#d4b06a" stroke-width="1" stroke-opacity="0.7"/><path d="M35 96 C33 84 38 70 45 63 C47 61.5 49 61.5 51 63 C58 70 63 84 61 96 Z" fill="#1a141d" stroke="#d4b06a" stroke-width="1" stroke-opacity="0.7"/><circle cx="48" cy="48" r="46.5" fill="none" stroke="#d4b06a" stroke-opacity="0.5" stroke-width="1"/></svg>',
+
+    'ruan-ji': '<svg viewBox="0 0 96 96" xmlns="http://www.w3.org/2000/svg"><path d="M14 44 L34 28 L54 44 Z" fill="#a8874e" opacity="0.22"/><path d="M26 44 L40 32 L52 44 Z" fill="none" stroke="#a8874e" stroke-width="0.8" opacity="0.4"/><path d="M30 54 C36 46 44 44 52 46" stroke="#d4b06a" stroke-width="1.4" fill="none" stroke-linecap="round" opacity="0.7"/><path d="M44 29 L48 22 L52 29 Z" fill="#1a141d" stroke="#d4b06a" stroke-width="1" stroke-opacity="0.7"/><circle cx="48" cy="40" r="11" fill="#1a141d" stroke="#d4b06a" stroke-width="1" stroke-opacity="0.7"/><path d="M35 96 C33 84 38 70 45 63 C47 61.5 49 61.5 51 63 C58 70 63 84 61 96 Z" fill="#1a141d" stroke="#d4b06a" stroke-width="1" stroke-opacity="0.7"/><circle cx="48" cy="48" r="46.5" fill="none" stroke="#d4b06a" stroke-opacity="0.5" stroke-width="1"/></svg>',
+
+    'li-bai': '<svg viewBox="0 0 96 96" xmlns="http://www.w3.org/2000/svg"><circle cx="74" cy="22" r="9" fill="#efece2" opacity="0.16"/><circle cx="74" cy="22" r="9" fill="none" stroke="#efece2" stroke-opacity="0.35" stroke-width="0.8"/><path d="M34 30 L38 22 L44 24 L40 30 Z" fill="#1a141d" stroke="#d4b06a" stroke-width="1" stroke-opacity="0.7"/><path d="M40 54 C46 50 52 44 54 38" stroke="#1a141d" stroke-width="3.4" fill="none" stroke-linecap="round"/><path d="M52 32 L58 30 L57 38 Z" fill="#1a141d" stroke="#d4b06a" stroke-width="1" stroke-opacity="0.7"/><path d="M46 28 L48 21 L50 28 Z" fill="#1a141d" stroke="#d4b06a" stroke-width="1" stroke-opacity="0.7"/><circle cx="48" cy="40" r="11" fill="#1a141d" stroke="#d4b06a" stroke-width="1" stroke-opacity="0.7"/><path d="M35 96 C33 84 38 70 45 63 C47 61.5 49 61.5 51 63 C58 70 63 84 61 96 Z" fill="#1a141d" stroke="#d4b06a" stroke-width="1" stroke-opacity="0.7"/><circle cx="48" cy="48" r="46.5" fill="none" stroke="#d4b06a" stroke-opacity="0.5" stroke-width="1"/></svg>',
+
+    'du-fu': '<svg viewBox="0 0 96 96" xmlns="http://www.w3.org/2000/svg"><path d="M24 34 q4 5 1 9 M70 38 q-4 5 -1 9" stroke="#a8874e" stroke-width="1.1" fill="none" opacity="0.45"/><path d="M30 30 L32 24 L34 30 Z M38 28 L40 23 L42 28 Z" stroke="#a8874e" stroke-width="1.2" fill="none" opacity="0.5"/><path d="M46 27 L48 22 L50 27 Z" fill="#1a141d" stroke="#d4b06a" stroke-width="1" stroke-opacity="0.7"/><circle cx="48" cy="40" r="11" fill="#1a141d" stroke="#d4b06a" stroke-width="1" stroke-opacity="0.7"/><path d="M35 96 C33 84 38 70 45 63 C47 61.5 49 61.5 51 63 C58 70 63 84 61 96 Z" fill="#1a141d" stroke="#d4b06a" stroke-width="1" stroke-opacity="0.7"/><circle cx="48" cy="48" r="46.5" fill="none" stroke="#d4b06a" stroke-opacity="0.5" stroke-width="1"/></svg>',
+
+    'wang-wei': '<svg viewBox="0 0 96 96" xmlns="http://www.w3.org/2000/svg"><path d="M12 50 L30 30 L48 50 Z M30 50 L46 34 L62 50 Z" fill="#a8874e" opacity="0.2"/><path d="M20 46 q10 -4 20 0" stroke="#efece2" stroke-width="1" fill="none" opacity="0.25"/><rect x="30" y="64" width="36" height="6" rx="3" fill="#1a141d" stroke="#d4b06a" stroke-width="1" stroke-opacity="0.7"/><path d="M34 66.5 L62 66.5 M34 68 L62 68" stroke="#d4b06a" stroke-width="0.7" opacity="0.6"/><path d="M46 28 L48 22 L50 28 Z" fill="#1a141d" stroke="#d4b06a" stroke-width="1" stroke-opacity="0.7"/><circle cx="48" cy="40" r="11" fill="#1a141d" stroke="#d4b06a" stroke-width="1" stroke-opacity="0.7"/><path d="M35 96 C33 84 38 70 45 63 C47 61.5 49 61.5 51 63 C58 70 63 84 61 96 Z" fill="#1a141d" stroke="#d4b06a" stroke-width="1" stroke-opacity="0.7"/><circle cx="48" cy="48" r="46.5" fill="none" stroke="#d4b06a" stroke-opacity="0.5" stroke-width="1"/></svg>',
+
+    'su-shi': '<svg viewBox="0 0 96 96" xmlns="http://www.w3.org/2000/svg"><path d="M70 30 L70 70 M70 40 q8 -4 8 -12" stroke="#a8874e" stroke-width="1.6" fill="none" opacity="0.45"/><path d="M28 32 q20 -20 40 0 q-20 7 -40 0 Z" fill="#1a141d" stroke="#d4b06a" stroke-width="1.1" stroke-opacity="0.8"/><path d="M40 48 q8 4 16 0" stroke="#d4b06a" stroke-width="1.1" fill="none" opacity="0.7"/><circle cx="48" cy="46" r="11" fill="#1a141d" stroke="#d4b06a" stroke-width="1" stroke-opacity="0.7"/><path d="M35 96 C33 84 38 70 45 63 C47 61.5 49 61.5 51 63 C58 70 63 84 61 96 Z" fill="#1a141d" stroke="#d4b06a" stroke-width="1" stroke-opacity="0.7"/><circle cx="48" cy="48" r="46.5" fill="none" stroke="#d4b06a" stroke-opacity="0.5" stroke-width="1"/></svg>',
+
+    'li-qing-zhao': '<svg viewBox="0 0 96 96" xmlns="http://www.w3.org/2000/svg"><path d="M22 26 L22 70 M38 26 L38 70 M22 26 L38 26 M22 48 L38 48" stroke="#a8874e" stroke-width="1" opacity="0.35"/><path d="M40 58 L46 54 L48 62 Z" fill="#1a141d" stroke="#d4b06a" stroke-width="1" stroke-opacity="0.7"/><path d="M42 28 q6 -8 12 0" fill="#1a141d" stroke="#d4b06a" stroke-width="1" stroke-opacity="0.7"/><path d="M54 22 L62 20" stroke="#d4b06a" stroke-width="1.4" stroke-linecap="round"/><circle cx="48" cy="40" r="11" fill="#1a141d" stroke="#d4b06a" stroke-width="1" stroke-opacity="0.7"/><path d="M35 96 C33 84 38 70 45 63 C47 61.5 49 61.5 51 63 C58 70 63 84 61 96 Z" fill="#1a141d" stroke="#d4b06a" stroke-width="1" stroke-opacity="0.7"/><circle cx="48" cy="48" r="46.5" fill="none" stroke="#d4b06a" stroke-opacity="0.5" stroke-width="1"/></svg>',
+
+    'xin-qi-ji': '<svg viewBox="0 0 96 96" xmlns="http://www.w3.org/2000/svg"><path d="M60 56 L60 90" stroke="#d4b06a" stroke-width="1.8" stroke-linecap="round"/><path d="M56 54 L64 54" stroke="#d4b06a" stroke-width="2" stroke-linecap="round"/><path d="M61 54 L59 47" stroke="#d4b06a" stroke-width="2" stroke-linecap="round"/><path d="M30 20 L34 14 L38 20 Z" fill="#c2402f" opacity="0.75"/><path d="M34 20 L34 26" stroke="#c2402f" stroke-width="1.4" opacity="0.7"/><path d="M46 27 L48 21 L50 27 Z" fill="#1a141d" stroke="#d4b06a" stroke-width="1" stroke-opacity="0.7"/><circle cx="48" cy="40" r="11" fill="#1a141d" stroke="#d4b06a" stroke-width="1" stroke-opacity="0.7"/><path d="M35 96 C33 84 38 70 45 63 C47 61.5 49 61.5 51 63 C58 70 63 84 61 96 Z" fill="#1a141d" stroke="#d4b06a" stroke-width="1" stroke-opacity="0.7"/><circle cx="48" cy="48" r="46.5" fill="none" stroke="#d4b06a" stroke-opacity="0.5" stroke-width="1"/></svg>',
+
+    'lu-you': '<svg viewBox="0 0 96 96" xmlns="http://www.w3.org/2000/svg"><circle cx="24" cy="26" r="1.5" fill="#efece2" opacity="0.8"/><circle cx="68" cy="22" r="1.4" fill="#efece2" opacity="0.7"/><circle cx="74" cy="36" r="1.2" fill="#efece2" opacity="0.6"/><circle cx="20" cy="44" r="1.2" fill="#efece2" opacity="0.5"/><path d="M14 52 L30 36 L46 52 Z" fill="#a8874e" opacity="0.2"/><path d="M60 56 L60 88" stroke="#d4b06a" stroke-width="1.7" stroke-linecap="round"/><path d="M56 54 L64 54" stroke="#d4b06a" stroke-width="1.9" stroke-linecap="round"/><path d="M46 28 L48 22 L50 28 Z" fill="#1a141d" stroke="#d4b06a" stroke-width="1" stroke-opacity="0.7"/><circle cx="48" cy="40" r="11" fill="#1a141d" stroke="#d4b06a" stroke-width="1" stroke-opacity="0.7"/><path d="M35 96 C33 84 38 70 45 63 C47 61.5 49 61.5 51 63 C58 70 63 84 61 96 Z" fill="#1a141d" stroke="#d4b06a" stroke-width="1" stroke-opacity="0.7"/><circle cx="48" cy="48" r="46.5" fill="none" stroke="#d4b06a" stroke-opacity="0.5" stroke-width="1"/></svg>',
+
+    'wang-an-shi': '<svg viewBox="0 0 96 96" xmlns="http://www.w3.org/2000/svg"><path d="M34 30 L14 30 M62 30 L82 30" stroke="#1a141d" stroke-width="3.4" stroke-linecap="round"/><path d="M34 30 L14 30 M62 30 L82 30" stroke="#d4b06a" stroke-width="0.8" stroke-linecap="round" opacity="0.5"/><path d="M40 32 q8 -8 16 0 L52 22 L44 22 Z" fill="#1a141d" stroke="#d4b06a" stroke-width="1" stroke-opacity="0.7"/><circle cx="48" cy="42" r="11" fill="#1a141d" stroke="#d4b06a" stroke-width="1" stroke-opacity="0.7"/><path d="M35 96 C33 84 38 70 45 63 C47 61.5 49 61.5 51 63 C58 70 63 84 61 96 Z" fill="#1a141d" stroke="#d4b06a" stroke-width="1" stroke-opacity="0.7"/><circle cx="48" cy="48" r="46.5" fill="none" stroke="#d4b06a" stroke-opacity="0.5" stroke-width="1"/></svg>',
+
+    'guan-han-qing': '<svg viewBox="0 0 96 96" xmlns="http://www.w3.org/2000/svg"><circle cx="30" cy="24" r="3.4" fill="#c2402f" opacity="0.6"/><circle cx="66" cy="30" r="2.6" fill="#c2402f" opacity="0.45"/><path d="M46 66 L30 80 A30 30 0 0 1 66 80 L50 66 Z" fill="#1a141d" stroke="#d4b06a" stroke-width="1" stroke-opacity="0.7"/><path d="M40 74 L56 74" stroke="#d4b06a" stroke-width="0.8" opacity="0.6"/><path d="M46 28 L48 22 L50 28 Z" fill="#1a141d" stroke="#d4b06a" stroke-width="1" stroke-opacity="0.7"/><circle cx="48" cy="40" r="11" fill="#1a141d" stroke="#d4b06a" stroke-width="1" stroke-opacity="0.7"/><path d="M35 96 C33 84 38 70 45 63 C47 61.5 49 61.5 51 63 C58 70 63 84 61 96 Z" fill="#1a141d" stroke="#d4b06a" stroke-width="1" stroke-opacity="0.7"/><circle cx="48" cy="48" r="46.5" fill="none" stroke="#d4b06a" stroke-opacity="0.5" stroke-width="1"/></svg>',
+
+    'ma-zhi-yuan': '<svg viewBox="0 0 96 96" xmlns="http://www.w3.org/2000/svg"><circle cx="48" cy="26" r="13" fill="#c2402f" opacity="0.28"/><circle cx="48" cy="26" r="13" fill="none" stroke="#c2402f" stroke-opacity="0.4" stroke-width="0.8"/><path d="M22 80 q26 -14 52 0" stroke="#a8874e" stroke-width="1.2" fill="none" opacity="0.5"/><path d="M66 76 q8 -10 4 -20 q-4 -6 -2 -12" stroke="#1a141d" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M46 27 L48 21 L50 27 Z" fill="#1a141d" stroke="#d4b06a" stroke-width="1" stroke-opacity="0.7"/><circle cx="48" cy="40" r="11" fill="#1a141d" stroke="#d4b06a" stroke-width="1" stroke-opacity="0.7"/><path d="M35 96 C33 84 38 70 45 63 C47 61.5 49 61.5 51 63 C58 70 63 84 61 96 Z" fill="#1a141d" stroke="#d4b06a" stroke-width="1" stroke-opacity="0.7"/><circle cx="48" cy="48" r="46.5" fill="none" stroke="#d4b06a" stroke-opacity="0.5" stroke-width="1"/></svg>',
+
+    'yang-shen': '<svg viewBox="0 0 96 96" xmlns="http://www.w3.org/2000/svg"><path d="M62 40 L62 90 L78 90 L78 40 Z" fill="#1a141d" opacity="0.4"/><path d="M62 40 L78 40 M62 50 L78 50" stroke="#a8874e" stroke-width="0.8" opacity="0.4"/><path d="M14 78 q6 -4 12 0 t12 0 t12 0 t12 0 t12 0" stroke="#d4b06a" stroke-width="1.1" fill="none" opacity="0.5"/><path d="M42 30 q6 -8 12 0" fill="#efece2" opacity="0.5"/><path d="M46 28 L48 22 L50 28 Z" fill="#1a141d" stroke="#d4b06a" stroke-width="1" stroke-opacity="0.7"/><circle cx="48" cy="40" r="11" fill="#1a141d" stroke="#d4b06a" stroke-width="1" stroke-opacity="0.7"/><path d="M35 96 C33 84 38 70 45 63 C47 61.5 49 61.5 51 63 C58 70 63 84 61 96 Z" fill="#1a141d" stroke="#d4b06a" stroke-width="1" stroke-opacity="0.7"/><circle cx="48" cy="48" r="46.5" fill="none" stroke="#d4b06a" stroke-opacity="0.5" stroke-width="1"/></svg>',
+
+    'tang-yin': '<svg viewBox="0 0 96 96" xmlns="http://www.w3.org/2000/svg"><path d="M20 30 q6 3 2 8 M72 24 q-6 3 -2 8" stroke="#a8874e" stroke-width="1" fill="none" opacity="0.4"/><circle cx="70" cy="26" r="4" fill="#c2402f" opacity="0.7"/><circle cx="70" cy="26" r="2" fill="#e0553f" opacity="0.8"/><circle cx="24" cy="30" r="3.4" fill="#c2402f" opacity="0.6"/><path d="M40 62 L28 76 A26 26 0 0 1 58 76 L46 62 Z" fill="#1a141d" stroke="#d4b06a" stroke-width="1" stroke-opacity="0.7"/><path d="M38 70 L48 70" stroke="#d4b06a" stroke-width="0.8" opacity="0.6"/><path d="M42 28 q6 -8 12 0" fill="#1a141d" stroke="#d4b06a" stroke-width="1" stroke-opacity="0.7"/><circle cx="48" cy="40" r="11" fill="#1a141d" stroke="#d4b06a" stroke-width="1" stroke-opacity="0.7"/><path d="M35 96 C33 84 38 70 45 63 C47 61.5 49 61.5 51 63 C58 70 63 84 61 96 Z" fill="#1a141d" stroke="#d4b06a" stroke-width="1" stroke-opacity="0.7"/><circle cx="48" cy="48" r="46.5" fill="none" stroke="#d4b06a" stroke-opacity="0.5" stroke-width="1"/></svg>',
+
+    'na-lan-xing-de': '<svg viewBox="0 0 96 96" xmlns="http://www.w3.org/2000/svg"><circle cx="24" cy="22" r="1.5" fill="#efece2" opacity="0.8"/><circle cx="70" cy="20" r="1.4" fill="#efece2" opacity="0.7"/><circle cx="76" cy="34" r="1.2" fill="#efece2" opacity="0.6"/><circle cx="18" cy="40" r="1.2" fill="#efece2" opacity="0.5"/><path d="M52 46 L78 44" stroke="#d4b06a" stroke-width="2.4" stroke-linecap="round"/><circle cx="78" cy="44" r="1.4" fill="#d4b06a"/><path d="M42 28 q6 -8 12 0" fill="#1a141d" stroke="#d4b06a" stroke-width="1" stroke-opacity="0.7"/><circle cx="48" cy="40" r="11" fill="#1a141d" stroke="#d4b06a" stroke-width="1" stroke-opacity="0.7"/><path d="M35 96 C33 84 38 70 45 63 C47 61.5 49 61.5 51 63 C58 70 63 84 61 96 Z" fill="#1a141d" stroke="#d4b06a" stroke-width="1" stroke-opacity="0.7"/><circle cx="48" cy="48" r="46.5" fill="none" stroke="#d4b06a" stroke-opacity="0.5" stroke-width="1"/></svg>',
+
+    'yuan-mei': '<svg viewBox="0 0 96 96" xmlns="http://www.w3.org/2000/svg"><path d="M26 30 h20 M26 30 v6 h20 v-6" fill="none" stroke="#d4b06a" stroke-width="1" opacity="0.55"/><path d="M30 32 v4 M36 32 v4" stroke="#d4b06a" stroke-width="0.8" opacity="0.4"/><path d="M58 62 q10 8 0 16" stroke="#1a141d" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M48 78 q2 -4 0 -6 M44 76 q2 -4 0 -6" stroke="#efece2" stroke-width="0.9" fill="none" opacity="0.4"/><path d="M44 29 L48 23 L52 29 Z" fill="#1a141d" stroke="#d4b06a" stroke-width="1" stroke-opacity="0.7"/><circle cx="48" cy="40" r="11" fill="#1a141d" stroke="#d4b06a" stroke-width="1" stroke-opacity="0.7"/><path d="M35 96 C33 84 38 70 45 63 C47 61.5 49 61.5 51 63 C58 70 63 84 61 96 Z" fill="#1a141d" stroke="#d4b06a" stroke-width="1" stroke-opacity="0.7"/><circle cx="48" cy="48" r="46.5" fill="none" stroke="#d4b06a" stroke-opacity="0.5" stroke-width="1"/></svg>',
+
+    'gong-zi-zhen': '<svg viewBox="0 0 96 96" xmlns="http://www.w3.org/2000/svg"><circle cx="72" cy="24" r="7" fill="#c2402f" opacity="0.25"/><circle cx="72" cy="24" r="7" fill="none" stroke="#c2402f" stroke-opacity="0.4" stroke-width="0.8"/><path d="M28 70 h24" stroke="#d4b06a" stroke-width="1" opacity="0.5"/><path d="M28 66 h24" stroke="#d4b06a" stroke-width="0.8" opacity="0.35"/><path d="M60 56 L68 44 L72 46 L64 58 Z" fill="#1a141d" stroke="#d4b06a" stroke-width="1" stroke-opacity="0.7"/><path d="M46 28 L48 22 L50 28 Z" fill="#1a141d" stroke="#d4b06a" stroke-width="1" stroke-opacity="0.7"/><circle cx="48" cy="40" r="11" fill="#1a141d" stroke="#d4b06a" stroke-width="1" stroke-opacity="0.7"/><path d="M35 96 C33 84 38 70 45 63 C47 61.5 49 61.5 51 63 C58 70 63 84 61 96 Z" fill="#1a141d" stroke="#d4b06a" stroke-width="1" stroke-opacity="0.7"/><circle cx="48" cy="48" r="46.5" fill="none" stroke="#d4b06a" stroke-opacity="0.5" stroke-width="1"/></svg>'
+  };
+
+  var GREETINGS = {
+    '屈原': '长太息以掩涕兮，哀民生之多艰……阁下来自千年之后，可曾见到楚国太平？',
+    '庄子': '鲲鹏之变，蝶梦之间……阁下从何处来？且与我说说，今日之世，可还有是非之辩？',
+    '谢道韫': '未若柳絮因风起——当年一句，竟让千年之后的你，也记住了我的名号？',
+    '嵇康': '《广陵散》于今绝矣……却不料，千年之后，尚有来客愿听我抚琴。',
+    '阮籍': '此路不通，我便痛哭一场。今日遇你，倒算是通了一条路。',
+    '李白': '哈哈，小友，跨越千年来看我？老夫刚温好一壶好酒，快来同饮！',
+    '杜甫': '安得广厦千万间……千年之后，天下寒士，可已有屋可居、有饭可食？',
+    '王维': '行到水穷处，坐看云起时。既来了，不妨与我静坐听泉，看云。',
+    '苏轼': '竹杖芒鞋轻胜马，谁怕？来，随我雨中徐行，一蓑烟雨任平生。',
+    '李清照': '知否，知否？应是绿肥红瘦。这千年后的景致，可还如我词中一般？',
+    '辛弃疾': '醉里挑灯看剑，梦回吹角连营。小友，可愿听我讲讲那金戈铁马？',
+    '陆游': '王师北定中原日……不知后世的江山，可曾北定？你且说与我听。',
+    '王安石': '不畏浮云遮望眼，自缘身在最高层。变法之事，后人究竟如何评说？',
+    '关汉卿': '我是那蒸不烂、煮不熟的铜豌豆！你这后生，可愿来勾栏听一曲《窦娥冤》？',
+    '马致远': '夕阳西下，断肠人在天涯。今日有客，便不独断肠了。',
+    '杨慎': '滚滚长江东逝水，浪花淘尽英雄。古今多少事，都付笑谈中。',
+    '唐寅': '别人笑我太疯癫，我笑他人看不穿。来桃花庵，共饮一杯桃花酒！',
+    '纳兰性德': '人生若只如初见，何事秋风悲画扇。这世间，最难得的，便是初见。',
+    '袁枚': '苔花如米小，也学牡丹开。随园之中，诗与食，皆不可辜负。',
+    '龚自珍': '我劝天公重抖擞，不拘一格降人才。你既来了，必是那“不拘一格”之才。'
+  };
+  var DEFAULT_GREETING = '阁下从千年之后而来，在下有礼了。愿与君一叙。';
+  var REPLIES = [
+    '善！此言甚妙！',
+    '来，满饮此杯！',
+    '哈哈哈，正合我意！',
+    '此事说来话长，容我慢慢道来。',
+    '有意思，有意思。',
+    '千年之后，竟有如此见地？',
+    '妙哉妙哉，当浮一大白！',
+    '你且听我细细分说。',
+    '此言深得我心。',
+    '有趣，有趣！继续说下去。'
+  ];
+
+  var chatPage = document.getElementById('chatPage');
+  var chatNameEl = document.getElementById('chatName');
+  var chatDynastyEl = document.getElementById('chatDynasty');
+  var chatMessages = document.getElementById('chatMessages');
+  var chatInput = document.getElementById('chatInput');
+  var chatSend = document.getElementById('chatSend');
+  var chatBack = document.getElementById('chatBack');
+  var currentName = '';
+  var currentAvatar = '';
+  var chatHistory = [];   // 当前对话的上下文记忆 [{role:'system'|'user'|'assistant', content}]
+
+  function findPoet(name) {
+    for (var i = 0; i < POETS.length; i++) {
+      if (POETS[i].name === name) return POETS[i];
+    }
+    return null;
+  }
+
+  /* 取人设提示词：优先用数据里的 persona，缺失时用姓名/朝代/名句拼一个通用人设 */
+  function getPersona(poet) {
+    if (poet.persona) return poet.persona;
+    return '你是' + poet.name + '，' + poet.dynasty + '时期的文人，名句：「' + poet.quote + '」。请以' + poet.name + '的口吻与气质对话，谈吐古风雅致，符合你的性格与所处时代。';
+  }
+
+  function scrollChatBottom() {
+    chatMessages.scrollTop = chatMessages.scrollHeight;
+  }
+
+  /* 图片加载失败兜底：隐藏裂图，显示默认古风底色 + 姓名首字 */
+  window.avatarError = function (img) {
+    img.onerror = null;
+    var first = (img.alt || '?').charAt(0);
+    img.style.display = 'none';
+    var span = document.createElement('span');
+    span.className = 'avatar-fallback';
+    span.textContent = first;
+    img.parentNode.appendChild(span);
+  };
+
+  /* 头像渲染：本地图片 > SVG key > 姓名首字兜底 */
+  function avatarHtml(avatarKey, name) {
+    if (avatarKey && /\.(jpg|jpeg|png|webp|gif|avif)$/i.test(avatarKey)) {
+      return '<img class="msg-avatar-img" src="' + esc(avatarKey) + '" alt="' + esc(name) + '" onerror="avatarError(this)">';
+    }
+    if (avatarKey && AVATARS[avatarKey]) {
+      return AVATARS[avatarKey];
+    }
+    return '<span class="avatar-fallback">' + esc(name.charAt(0)) + '</span>';
+  }
+
+  function addMessage(role, text) {
+    var row = document.createElement('div');
+    row.className = 'msg-row ' + role;
+    if (role === 'bot') {
+      row.innerHTML = '<div class="msg-avatar">' + avatarHtml(currentAvatar, currentName) + '</div><div class="msg-bubble">' + esc(text) + '</div>';
+    } else {
+      row.innerHTML = '<div class="msg-bubble">' + esc(text) + '</div>';
+    }
+    chatMessages.appendChild(row);
+    scrollChatBottom();
+    return row;
+  }
+
+  function showTyping() {
+    var row = document.createElement('div');
+    row.className = 'msg-row bot typing';
+    row.innerHTML = '<div class="msg-avatar">' + avatarHtml(currentAvatar, currentName) + '</div><div class="msg-bubble"><span class="tdot"></span><span class="tdot"></span><span class="tdot"></span></div>';
+    chatMessages.appendChild(row);
+    scrollChatBottom();
+    return row;
+  }
+
+  function randomReply() {
+    return REPLIES[Math.floor(Math.random() * REPLIES.length)];
+  }
+
+  function openChat(poet) {
+    if (!poet) return;
+    currentName = poet.name;
+    currentAvatar = poet.avatar || '';
+    chatNameEl.textContent = poet.name;
+    chatDynastyEl.textContent = poet.dynasty;
+    chatMessages.innerHTML = '';
+    var welcome = poet.welcomeMsg || GREETINGS[poet.name] || DEFAULT_GREETING;
+    // 若有雅号，则文人带称呼问好（如「[雅号] 兄，千年来见」）
+    var yh = getYaHao();
+    if (yh && welcome.indexOf(yh) === -1) {
+      welcome = yh + ' 兄，' + welcome;
+    }
+    addMessage('bot', welcome);
+    // 初始化上下文：system 人设 + 开场白（让 AI 知道“自己刚才说过什么”）
+    chatHistory = [
+      { role: 'system', content: getPersona(poet) },
+      { role: 'assistant', content: welcome }
+    ];
+    chatPage.classList.add('open');
+    document.body.classList.add('lock');
+    setTimeout(function () { chatInput.focus(); }, 60);
+  }
+
+  function closeChat() {
+    chatPage.classList.remove('open');
+    document.body.classList.remove('lock');
+  }
+
+  function sendMessage() {
+    var text = chatInput.value.trim();
+    if (!text) return;
+
+    // 1. 先显示用户气泡
+    addMessage('user', text);
+    chatInput.value = '';
+    chatHistory.push({ role: 'user', content: text });
+
+    // 2. 显示「对方正在输入...」动画
+    var typing = showTyping();
+
+    // 3. 请求本地代理 → DeepSeek（persona 作为 system 角色、聊天历史一起带上）
+    fetch('http://localhost:8787', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        model: 'deepseek-chat',       // 若报「模型不存在」，改成 deepseek-v4-flash
+        messages: chatHistory,        // 含 system 人设 + 完整上下文
+        temperature: 1.1,
+        max_tokens: 512,
+        stream: false
+      })
+    })
+      .then(function (res) {
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        return res.json();
+      })
+      .then(function (data) {
+        typing.remove();
+        var reply = (data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content) || '';
+        reply = reply.trim();
+        if (!reply) reply = '（对方沉默了片刻……）';
+        chatHistory.push({ role: 'assistant', content: reply });
+        addMessage('bot', reply);
+      })
+      .catch(function (err) {
+        typing.remove();
+        addMessage('bot', '（连接失败：' + err.message + '。请确认已用 node server.js 启动了代理，且 API Key 已填对。）');
+      });
+  }
+
+  chatBack.addEventListener('click', closeChat);
+  chatSend.addEventListener('click', sendMessage);
+  chatInput.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter' || e.keyCode === 13) {
+      e.preventDefault();
+      sendMessage();
+    }
+  });
+
+  /* ==========================================================================
+     共赴酒局玩法
+     ========================================================================== */
+  var feastPage = document.getElementById('feastPage');
+  var feastBody = document.getElementById('feastBody');
+  var feastTitle = document.getElementById('feastTitle');
+  var feastBack = document.getElementById('feastBack');
+  var feastPoet = null;        // 当前共饮的文人
+  var feastScene = '';         // 'indoor' | 'outdoor'
+  var feastSceneName = '';     // '长安酒馆' | '亭台花园'
+  var feastMode = '';          // 'feihua' | 'poem'
+  var feastOpponent = '';      // 'poet' | 'netizen'
+  var feastChar = '';          // 飞花令的字
+  var feastRound = 0;          // 对诗轮次
+
+  var FEAST_CHARS = ['月', '酒', '花', '风', '雪', '山'];
+  /* 预置古诗（每句含对应关键字） */
+  var FEAST_VERSES = {
+    '月': ['床前明月光，疑是地上霜。', '海上生明月，天涯共此时。', '举杯邀明月，对影成三人。', '月落乌啼霜满天，江枫渔火对愁眠。', '春江潮水连海平，海上明月共潮生。'],
+    '酒': ['葡萄美酒夜光杯，欲饮琵琶马上催。', '对酒当歌，人生几何。', '花间一壶酒，独酌无相亲。', '劝君更尽一杯酒，西出阳关无故人。', '绿蚁新醅酒，红泥小火炉。'],
+    '花': ['忽如一夜春风来，千树万树梨花开。', '感时花溅泪，恨别鸟惊心。', '人闲桂花落，夜静春山空。', '乱花渐欲迷人眼，浅草才能没马蹄。', '落花人独立，微雨燕双飞。'],
+    '风': ['春风又绿江南岸，明月何时照我还。', '随风潜入夜，润物细无声。', '长风破浪会有时，直挂云帆济沧海。', '昨夜西风凋碧树，独上高楼，望尽天涯路。', '北风卷地白草折，胡天八月即飞雪。'],
+    '雪': ['忽如一夜春风来，千树万树梨花开。', '孤舟蓑笠翁，独钓寒江雪。', '梅须逊雪三分白，雪却输梅一段香。', '窗含西岭千秋雪，门泊东吴万里船。', '北风卷地白草折，胡天八月即飞雪。'],
+    '山': ['会当凌绝顶，一览众山小。', '国破山河在，城春草木深。', '山重水复疑无路，柳暗花明又一村。', '会当凌绝顶，一览众山小。', '横看成岭侧成峰，远近高低各不同。']
+  };
+  var FEAST_PRAISE = [
+    '好诗！小友这文采，当浮一大白！',
+    '妙哉妙哉！此诗颇有灵气，老夫自愧不如！',
+    '好一个佳作！字字珠玑，老夫为你击节叫好！',
+    '善！此等才情，当以金樽满饮相贺！',
+    '哈哈，小友出手不凡，这诗挂在墙上，定能流传千古！',
+    '好！读来口齿生香，来来来，为你斟满此杯！'
+  ];
+  var NETIZEN_PRAISE = [
+    '醉月书生：好诗！在下也来凑个热闹，兄台这文采，佩服佩服！',
+    '醉月书生：妙啊！读罢此诗，在下酒都醒了三分！',
+    '醉月书生：兄台大才！这诗我抄下来贴在酒馆了，哈哈！'
+  ];
+
+  function feastAvatar() {
+    return feastPoet ? avatarHtml(feastPoet.avatar, feastPoet.name) : '';
+  }
+
+  /* 打开酒局入口 */
+  function openFeast(poet) {
+    if (!poet) return;
+    feastPoet = poet;
+    feastScene = '';
+    feastMode = '';
+    feastOpponent = '';
+    feastChar = '';
+    feastRound = 0;
+    feastPage.classList.add('open');
+    document.body.classList.add('lock');
+    renderFeastScene();
+  }
+
+  function closeFeast() {
+    feastPage.classList.remove('open');
+    document.body.classList.remove('lock');
+  }
+
+  /* 第一层：选择场景 */
+  function renderFeastScene() {
+    feastTitle.textContent = '共赴酒局';
+    feastBody.innerHTML =
+      '<span class="feast-step-label">第 壹 步 · 择景</span>' +
+      '<p class="feast-subtitle">与 ' + esc(feastPoet.name) + ' 同游，欲往何处共饮？</p>' +
+      '<div class="feast-cards">' +
+        '<button class="feast-card indoor" data-scene="indoor" type="button">' +
+          '<span class="feast-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21 H21 M4 21 V10 H20 V21 M8 21 V16 H16 V21 M12 6 L3 10 V7 L12 3 L21 7 V10 Z"/></svg></span>' +
+          '<span class="feast-card-info"><span class="feast-card-name">长安酒馆</span><span class="feast-card-desc">室内 · 灯影摇曳，觥筹交错</span></span>' +
+        '</button>' +
+        '<button class="feast-card outdoor" data-scene="outdoor" type="button">' +
+          '<span class="feast-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 21 C8 16 8 11 6 6 C10 8 10 12 10 14 C12 10 16 10 18 8 C18 14 16 18 13 21 M4 21 H20"/></svg></span>' +
+          '<span class="feast-card-info"><span class="feast-card-name">亭台花园</span><span class="feast-card-desc">室外 · 竹影婆娑，临风把盏</span></span>' +
+        '</button>' +
+      '</div>' +
+      '<button class="feast-next" id="feastSceneNext" type="button" disabled>下一步</button>';
+
+    var cards = feastBody.querySelectorAll('.feast-card');
+    var next = feastBody.querySelector('#feastSceneNext');
+    cards.forEach(function (c) {
+      c.addEventListener('click', function () {
+        cards.forEach(function (x) { x.classList.remove('selected'); });
+        c.classList.add('selected');
+        feastScene = c.getAttribute('data-scene');
+        feastSceneName = c.getAttribute('data-scene') === 'indoor' ? '长安酒馆' : '亭台花园';
+        next.disabled = false;
+      });
+    });
+    next.addEventListener('click', function () {
+      if (!feastScene) return;
+      renderFeastMode();
+    });
+  }
+
+  /* 第二层：选择玩法 */
+  function renderFeastMode() {
+    feastTitle.textContent = feastPoet.name + ' · ' + feastSceneName;
+    feastBody.innerHTML =
+      '<span class="feast-step-label">第 贰 步 · 择戏</span>' +
+      '<p class="feast-subtitle">与 ' + esc(feastPoet.name) + ' 共饮于' + esc(feastSceneName) + '，欲行何种乐事？</p>' +
+      '<div class="feast-cards">' +
+        '<button class="feast-card" data-mode="feihua" type="button">' +
+          '<span class="feast-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5 H20 V19 H4 Z M8 9 H16 M8 13 H13"/><path d="M12 19 L12 21 M9 21 H15"/></svg></span>' +
+          '<span class="feast-card-info"><span class="feast-card-name">飞花令</span><span class="feast-card-desc">以字为令，对诗接招</span></span>' +
+        '</button>' +
+        '<button class="feast-card" data-mode="poem" type="button">' +
+          '<span class="feast-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19 C4 15 6 13 9 13 C11 13 12 14 14 14 C17 14 19 16 19 19 M9 13 C9 10 11 8 13 8 C14 8 15 9 16 9 M12 5 H19 M15.5 5 V8"/></svg></span>' +
+          '<span class="feast-card-info"><span class="feast-card-name">自主作诗</span><span class="feast-card-desc">挥毫泼墨，挂诗上墙</span></span>' +
+        '</button>' +
+      '</div>';
+
+    feastBody.querySelectorAll('.feast-card').forEach(function (c) {
+      c.addEventListener('click', function () {
+        feastMode = c.getAttribute('data-mode');
+        if (feastMode === 'feihua') renderFeihuaOpponent();
+        else renderPoem();
+      });
+    });
+  }
+
+  /* 飞花令：选择对手 */
+  function renderFeihuaOpponent() {
+    feastTitle.textContent = '飞花令 · ' + feastSceneName;
+    feastBody.innerHTML =
+      '<span class="feast-step-label">第 叁 步 · 择对手</span>' +
+      '<p class="feast-subtitle">飞花令一局，欲与谁人对诗？</p>' +
+      '<div class="feast-cards">' +
+        '<button class="feast-card" data-opp="poet" type="button">' +
+          '<span class="feast-card-icon"><div style="width:34px;height:34px;border-radius:50%;overflow:hidden;">' + feastAvatar() + '</div></span>' +
+          '<span class="feast-card-info"><span class="feast-card-name">与' + esc(feastPoet.name) + '对诗</span><span class="feast-card-desc">' + esc(feastPoet.name) + ' 出题，你来接招</span></span>' +
+        '</button>' +
+        '<button class="feast-card" data-opp="netizen" type="button">' +
+          '<span class="feast-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19 C3.5 15.5 5.8 13.5 9 13.5 C12.2 13.5 14.5 15.5 14.5 19"/><circle cx="17" cy="9" r="2.4"/><path d="M16 13.6 C18.8 13.9 20.5 15.8 20.5 19"/></svg></span>' +
+          '<span class="feast-card-info"><span class="feast-card-name">匹配同频网友</span><span class="feast-card-desc">随机匹配一位江湖同好</span></span>' +
+        '</button>' +
+      '</div>';
+
+    feastBody.querySelectorAll('.feast-card').forEach(function (c) {
+      c.addEventListener('click', function () {
+        feastOpponent = c.getAttribute('data-opp');
+        renderFeihuaChar();
+      });
+    });
+  }
+
+  /* 飞花令：选字 */
+  function renderFeihuaChar() {
+    feastTitle.textContent = '飞花令 · 选字';
+    var oppName = feastOpponent === 'poet' ? feastPoet.name : '醉月书生';
+    feastBody.innerHTML =
+      '<span class="feast-step-label">第 肆 步 · 定令</span>' +
+      '<p class="feast-subtitle">对手：' + esc(oppName) + ' · 请选一个飞花令的字</p>' +
+      '<div class="feast-chars">' +
+        FEAST_CHARS.map(function (ch) {
+          return '<button class="feast-char-btn" data-char="' + ch + '" type="button">' + ch + '</button>';
+        }).join('') +
+      '</div>';
+
+    feastBody.querySelectorAll('.feast-char-btn').forEach(function (b) {
+      b.addEventListener('click', function () {
+        feastChar = b.getAttribute('data-char');
+        feastRound = 0;
+        renderFeihuaDuel();
+      });
+    });
+  }
+
+  /* 飞花令：对诗主界面 */
+  function renderFeihuaDuel() {
+    var oppName = feastOpponent === 'poet' ? feastPoet.name : '醉月书生';
+    feastTitle.textContent = '飞花令 · 字「' + feastChar + '」';
+    feastBody.innerHTML =
+      '<div class="feast-duel">' +
+        '<div class="feast-duel-char">飞花令 · 「' + feastChar + '」</div>' +
+        '<div class="feast-duel-log" id="feastDuelLog"></div>' +
+        '<div class="feast-input-bar">' +
+          '<input type="text" class="feast-input" id="feastDuelInput" placeholder="接一句含「' + feastChar + '」的诗…" autocomplete="off" />' +
+          '<button class="feast-send" id="feastDuelSend" type="button">对诗</button>' +
+        '</div>' +
+      '</div>';
+
+    var log = feastBody.querySelector('#feastDuelLog');
+    var input = feastBody.querySelector('#feastDuelInput');
+    var send = feastBody.querySelector('#feastDuelSend');
+    var myName = getYaHao() || '你';
+    var isNetizen = feastOpponent === 'netizen';
+
+    function addTurn(who, verse, penalty) {
+      var div = document.createElement('div');
+      div.className = 'duel-turn ' + (who === 'me' ? 'me' : 'opponent');
+      var whoLabel = who === 'me' ? myName : esc(oppName);
+      div.innerHTML = '<span class="duel-who">' + whoLabel + '</span>' +
+        '<span class="duel-verse">' + esc(verse) + '</span>' +
+        (penalty ? '<span class="duel-penalty">' + esc(penalty) + '</span>' : '');
+      log.appendChild(div);
+      log.scrollTop = log.scrollHeight;
+    }
+
+    /* 对手出题（第一句） */
+    function opponentTurn() {
+      var list = FEAST_VERSES[feastChar] || [];
+      var verse = list[feastRound % list.length];
+      // 网友对手带称呼问好
+      if (isNetizen && feastRound === 0) {
+        verse = myName + ' 兄，接招！' + verse;
+      }
+      addTurn('opponent', verse);
+    }
+
+    opponentTurn();
+
+    function handleSend() {
+      var text = input.value.trim();
+      if (!text) return;
+      addTurn('me', text);
+      input.value = '';
+      if (text.indexOf(feastChar) === -1) {
+        addTurn('opponent', '（笑）这一句，可没有「' + feastChar + '」字呀。', '罚酒一杯！');
+        return;
+      }
+      // 正确，对手继续接
+      feastRound++;
+      setTimeout(function () {
+        var list = FEAST_VERSES[feastChar] || [];
+        addTurn('opponent', list[feastRound % list.length]);
+      }, 900);
+    }
+
+    send.addEventListener('click', handleSend);
+    input.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.keyCode === 13) { e.preventDefault(); handleSend(); }
+    });
+  }
+
+  /* 模式B：自主作诗 */
+  function renderPoem() {
+    feastTitle.textContent = '自主作诗 · ' + feastSceneName;
+    feastBody.innerHTML =
+      '<span class="feast-step-label">第 叁 步 · 作诗</span>' +
+      '<p class="feast-subtitle">与 ' + esc(feastPoet.name) + ' 共饮于' + esc(feastSceneName) + '，请赋诗一首</p>' +
+      '<textarea class="feast-poem-textarea" id="feastPoemInput" placeholder="写下你的诗作…&#10;（可换行，如五言、七言或任意体裁）"></textarea>' +
+      '<div class="feast-poem-count" id="feastPoemCount">0 字</div>' +
+      '<button class="feast-next" id="feastPoemSubmit" type="button">挥毫泼墨，挂诗上墙</button>' +
+      '<div class="feast-wall ' + (feastScene === 'outdoor' ? 'outdoor' : 'indoor') + '" id="feastWall">' +
+        '<div class="feast-wire"></div>' +
+        '<div class="feast-wall-title">' + (feastScene === 'outdoor' ? '竹林诗墙' : '酒馆诗墙') + '</div>' +
+        '<div class="feast-wall-empty" id="feastWallEmpty">你的诗作将悬挂于此</div>' +
+      '</div>';
+
+    var ta = feastBody.querySelector('#feastPoemInput');
+    var count = feastBody.querySelector('#feastPoemCount');
+    var submit = feastBody.querySelector('#feastPoemSubmit');
+    var wall = feastBody.querySelector('#feastWall');
+    var empty = feastBody.querySelector('#feastWallEmpty');
+
+    ta.addEventListener('input', function () {
+      count.textContent = ta.value.replace(/\s/g, '').length + ' 字';
+    });
+
+    submit.addEventListener('click', function () {
+      var poem = ta.value.trim();
+      if (!poem) { showToast('先写下你的诗作吧'); return; }
+      if (empty) empty.remove();
+
+      var paper = document.createElement('div');
+      paper.className = 'feast-paper';
+      // 落款署名：有雅号用「[雅号] 题」，否则用「你」
+      var authorName = getYaHao() || '你';
+      paper.innerHTML = '<div class="feast-paper-poem">' + esc(poem) + '</div>' +
+        '<div class="feast-paper-author">—— ' + esc(authorName) + ' 题 于' + esc(feastSceneName) + '</div>';
+      wall.appendChild(paper);
+
+      // 文人的随机夸赞
+      setTimeout(function () {
+        var c = document.createElement('div');
+        c.className = 'feast-compliment';
+        var praise = feastOpponent === 'netizen'
+          ? NETIZEN_PRAISE[Math.floor(Math.random() * NETIZEN_PRAISE.length)]
+          : FEAST_PRAISE[Math.floor(Math.random() * FEAST_PRAISE.length)];
+        c.innerHTML = '<div class="msg-avatar">' + feastAvatar() + '</div>' +
+          '<div class="feast-compliment-bubble">' + esc(praise) + '</div>';
+        wall.appendChild(c);
+      }, 700);
+
+      submit.disabled = true;
+      submit.textContent = '已挂上墙';
+      showToast('诗作已挂上' + (feastScene === 'outdoor' ? '竹林诗墙' : '酒馆诗墙'));
+    });
+  }
+
+  /* 聊天页 header 的酒壶按钮 → 进入酒局 */
+  var chatFeast = document.getElementById('chatFeast');
+  chatFeast.addEventListener('click', function () {
+    if (!currentName) return;
+    openFeast(findPoet(currentName));
+  });
+
+  feastBack.addEventListener('click', closeFeast);
+
+  /* ==========================================================================
+     灵魂匹配测试问卷
+     ========================================================================== */
+  var QUIZ = [
+    {
+      tag: '初入时空',
+      question: '你刚穿越到古代繁华街道，你的第一反应是？',
+      options: [
+        { key: 'A', text: '结交新朋友，打听趣事', sub: '外向 · 社交' },
+        { key: 'B', text: '找个安静茶楼观察', sub: '内向 · 谨慎' },
+        { key: 'C', text: '被街边字画或新奇物件吸引', sub: '感性 · 审美' },
+        { key: 'D', text: '思考这里的商业和经济是如何运转的', sub: '理性 · 务实' }
+      ]
+    },
+    {
+      tag: '月下独酌',
+      question: '你刚经历了一场挫折，夜晚独坐客栈，你会如何排解？',
+      options: [
+        { key: 'A', text: '举杯痛饮，写诗痛骂命运', sub: '豪放 · 外露' },
+        { key: 'B', text: '写信倾诉，渴望有人陪伴', sub: '依恋 · 重感情' },
+        { key: 'C', text: '理性复盘，记录教训', sub: '务实 · 坚毅' },
+        { key: 'D', text: '倒头就睡，或找点好吃的安慰自己', sub: '豁达 · 乐天' }
+      ]
+    },
+    {
+      tag: '朝堂风云',
+      question: '丞相赏识你，但要求你做假账，你会？',
+      options: [
+        { key: 'A', text: '断然拒绝，辞官归隐', sub: '坚守底线' },
+        { key: 'B', text: '搜集证据，暗中揭露他', sub: '抗争 · 变革' },
+        { key: 'C', text: '委婉周旋，指出假账风险', sub: '圆融 · 机智' },
+        { key: 'D', text: '表面答应，随后卷款跑路', sub: '向往自由 · 不羁' }
+      ]
+    },
+    {
+      tag: '共赴酒局',
+      question: '你最期待和古人共赴哪种酒局？',
+      options: [
+        { key: 'A', text: '狂歌痛饮，飞花令接龙', sub: '狂欢' },
+        { key: 'B', text: '聊人生哲学，听他讲通透的道理', sub: '治愈' },
+        { key: 'C', text: '听他吐槽八卦，弹琴唱曲', sub: '文艺' },
+        { key: 'D', text: '边喝酒边讨论美食，哪里的肉最好吃', sub: '市井生活' }
+      ]
+    },
+    {
+      tag: '家国情怀',
+      question: '如果可以选择一种方式名垂青史，你希望是？',
+      options: [
+        { key: 'A', text: '沙场秋点兵，收复大好河山', sub: '热血 · 武将' },
+        { key: 'B', text: '写出千古绝唱，才华惊艳世人', sub: '浪漫 · 才子' },
+        { key: 'C', text: '江边独钓，看透世事，逍遥一生', sub: '禅意 · 隐士' },
+        { key: 'D', text: '著书立说，或留下治国安邦的政绩', sub: '博学 · 实干' }
+      ]
+    }
+  ];
+
+  /* 匹配评语（按姓名） */
+  var MATCH_COMMENTS = {
+    '屈原': '你与屈原，是极致的纯粹与坚守。',
+    '庄子': '你与庄子，是灵魂深处的随性与逍遥。',
+    '谢道韫': '你与谢道韫，是跨越千年的林下风气与聪慧。',
+    '嵇康': '你与嵇康，是不屈于世俗的孤傲与风骨。',
+    '阮籍': '你与阮籍，是看透世事后的狂放与避世。',
+    '李白': '你与李白，是跨越千年的狂放不羁与浪漫。',
+    '杜甫': '你与杜甫，是感同身受的悲悯与深情。',
+    '王维': '你与王维，是行到水穷处的禅意与空灵。',
+    '苏轼': '你与苏轼，是无论顺境逆境都能笑对的豁达。',
+    '李清照': '你与李清照，是心思细腻的婉约与刚烈。',
+    '辛弃疾': '你与辛弃疾，是醉里挑灯看剑的热血与豪情。',
+    '陆游': '你与陆游，是至死不渝的赤诚与执着。',
+    '王安石': '你与王安石，是不畏浮云遮望眼的坚定与实干。',
+    '关汉卿': '你与关汉卿，是蒸不烂煮不熟的市井烟火气。',
+    '马致远': '你与马致远，是古道西风里的诗意与孤独。',
+    '杨慎': '你与杨慎，是滚滚长江东逝水后的沧桑与通透。',
+    '唐寅': '你与唐寅，是别人笑我太疯癫的洒脱与风流。',
+    '纳兰性德': '你与纳兰性德，是人生若只如初见的深情与忧郁。'
+  };
+
+  var quizPage = document.getElementById('quizPage');
+  var resultPage = document.getElementById('resultPage');
+  var quizTag = document.getElementById('quizTag');
+  var quizCount = document.getElementById('quizCount');
+  var quizBarFill = document.getElementById('quizBarFill');
+  var quizQuestion = document.getElementById('quizQuestion');
+  var quizOptions = document.getElementById('quizOptions');
+  var quizPrev = document.getElementById('quizPrev');
+  var quizNext = document.getElementById('quizNext');
+  var quizBack = document.getElementById('quizBack');
+  var resultAvatar = document.getElementById('resultAvatar');
+  var resultName = document.getElementById('resultName');
+  var resultDynasty = document.getElementById('resultDynasty');
+  var resultComment = document.getElementById('resultComment');
+  var resultQuote = document.getElementById('resultQuote');
+  var resultChatBtn = document.getElementById('resultChatBtn');
+  var resultRetry = document.getElementById('resultRetry');
+
+  var quizIndex = 0;          // 当前题号（0-based）
+  var quizAnswers = [];       // 每题选中的选项 key（A/B/C/D）
+  var matchedPoet = null;     // 最终匹配的人物
+
+  /* ==========================================================================
+     雅号（userYaHao）管理 —— localStorage 持久化，全局可读
+     ========================================================================== */
+  var YAHAO_KEY = 'userYaHao';
+  var yahaoPage = document.getElementById('yahaoPage');
+  var yahaoInput = document.getElementById('yahaoInput');
+  var yahaoCount = document.getElementById('yahaoCount');
+  var yahaoConfirm = document.getElementById('yahaoConfirm');
+  var yahaoSkip = document.getElementById('yahaoSkip');
+
+  /* 读取雅号（无则返回空字符串） */
+  function getYaHao() {
+    try {
+      var v = localStorage.getItem(YAHAO_KEY) || '';
+      console.log('[跨时空知己] 读取雅号 userYaHao =', v || '(空)');
+      return v;
+    }
+    catch (e) { console.warn('[跨时空知己] 读取雅号失败:', e); return ''; }
+  }
+
+  /* 写入雅号 */
+  function saveYaHao(name) {
+    try {
+      localStorage.setItem(YAHAO_KEY, name);
+      console.log('[跨时空知己] 已保存雅号 userYaHao =', name);
+    }
+    catch (e) { console.warn('[跨时空知己] 保存雅号失败:', e); }
+  }
+
+  /* ==========================================================================
+     匹配结果持久化
+     - 主键 matchedPoet：存匹配人物的「ID」（即姓名，如「苏轼」，兼容 findPoet）
+     - 兼容旧键 userMatch：历史上曾用 JSON 对象存储，读取时一并兼容
+     ========================================================================== */
+  var MATCH_KEY = 'matchedPoet';      // 主键：存匹配人物姓名（ID）
+  var MATCH_KEY_LEGACY = 'userMatch'; // 旧键：兼容历史数据
+
+  /* 读取匹配结果：返回 { hasMatched, poetName, avatarKey } */
+  function getMatch() {
+    try {
+      // 优先读主键 matchedPoet（存人物姓名）
+      var name = localStorage.getItem(MATCH_KEY);
+      if (name) {
+        var poet = findPoet(name);
+        console.log('[跨时空知己] 读取匹配结果 (matchedPoet) =', name, '→ 命中人物:', poet ? poet.name : '未命中');
+        return {
+          hasMatched: true,
+          poetName: name,
+          avatarKey: poet ? (poet.avatar || '') : ''
+        };
+      }
+      // 回退读旧键 userMatch（历史 JSON 结构）
+      var raw = localStorage.getItem(MATCH_KEY_LEGACY);
+      if (raw) {
+        var obj = JSON.parse(raw);
+        var legacyName = (obj && obj.poetName) || '';
+        if (legacyName) {
+          console.log('[跨时空知己] 读取匹配结果 (旧键 userMatch) =', legacyName);
+          return {
+            hasMatched: !!(obj && obj.hasMatched),
+            poetName: legacyName,
+            avatarKey: (obj && obj.avatarKey) || ''
+          };
+        }
+      }
+      console.log('[跨时空知己] 读取匹配结果 = 无（尚未匹配）');
+      return { hasMatched: false, poetName: '', avatarKey: '' };
+    } catch (e) {
+      console.warn('[跨时空知己] 读取匹配结果失败:', e);
+      return { hasMatched: false, poetName: '', avatarKey: '' };
+    }
+  }
+
+  /* 写入匹配结果（双写：主键 matchedPoet + 旧键 userMatch，确保兼容） */
+  function saveMatch(poet) {
+    try {
+      var name = poet && poet.name ? poet.name : '';
+      if (!name) { console.warn('[跨时空知己] saveMatch 收到空人物，跳过'); return; }
+      localStorage.setItem(MATCH_KEY, name);            // 主键：存姓名
+      localStorage.setItem(MATCH_KEY_LEGACY, JSON.stringify({
+        hasMatched: true,
+        poetName: name,
+        avatarKey: (poet.avatar || '')
+      }));                                              // 旧键：保留 JSON 兼容
+      console.log('[跨时空知己] 已保存匹配结果 → matchedPoet =', name, '| avatarKey =', poet.avatar || '');
+    } catch (e) {
+      console.warn('[跨时空知己] 保存匹配结果失败（可能为隐私模式/localStorage 被禁）:', e);
+    }
+  }
+
+  /* 清空匹配结果（用于「重新测试」） */
+  function clearMatch() {
+    try {
+      localStorage.removeItem(MATCH_KEY);
+      localStorage.removeItem(MATCH_KEY_LEGACY);
+      console.log('[跨时空知己] 已清空匹配结果');
+    }
+    catch (e) { /* 忽略 */ }
+  }
+
+  /* 打开雅号遮罩：若已存则带出，确认后继续进入问卷 */
+  function openYahao() {
+    yahaoInput.value = getYaHao();
+    updateYahaoCount();
+    yahaoPage.classList.add('open');
+    document.body.classList.add('lock');
+    if (yahaoInput.value) {
+      yahaoConfirm.disabled = false;
+    } else {
+      yahaoConfirm.disabled = true;
+    }
+    setTimeout(function () { yahaoInput.focus(); }, 80);
+  }
+
+  function closeYahao() {
+    yahaoPage.classList.remove('open');
+    document.body.classList.remove('lock');
+  }
+
+  function updateYahaoCount() {
+    var len = yahaoInput.value.length;
+    yahaoCount.textContent = len + ' / 10';
+    yahaoCount.classList.toggle('over', len >= 10);
+    yahaoConfirm.disabled = len === 0;
+  }
+
+  function proceedToQuiz() {
+    var name = yahaoInput.value.trim();
+    if (name) saveYaHao(name);
+    closeYahao();
+    openQuiz();
+  }
+
+  yahaoInput.addEventListener('input', updateYahaoCount);
+  yahaoInput.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter' || e.keyCode === 13) {
+      e.preventDefault();
+      if (yahaoInput.value.trim()) proceedToQuiz();
+    }
+  });
+  yahaoConfirm.addEventListener('click', proceedToQuiz);
+  yahaoSkip.addEventListener('click', function () {
+    closeYahao();
+    openQuiz();
+  });
+
+  function openQuiz() {
+    quizIndex = 0;
+    quizAnswers = [];
+    matchedPoet = null;
+    quizPage.classList.add('open');
+    document.body.classList.add('lock');
+    renderQuiz();
+  }
+
+  function closeQuiz() {
+    quizPage.classList.remove('open');
+    resultPage.classList.remove('open');
+    document.body.classList.remove('lock');
+  }
+
+  function renderQuiz() {
+    var q = QUIZ[quizIndex];
+    quizTag.textContent = q.tag;
+    quizCount.textContent = (quizIndex + 1) + ' / ' + QUIZ.length;
+    quizBarFill.style.width = ((quizIndex + 1) / QUIZ.length * 100) + '%';
+    quizQuestion.textContent = q.question;
+
+    var selected = quizAnswers[quizIndex] || null;
+    var html = '';
+    q.options.forEach(function (o) {
+      var cls = 'quiz-option' + (o.key === selected ? ' selected' : '');
+      html += '<button class="' + cls + '" data-key="' + o.key + '" type="button">';
+      html += '<span class="opt-key">' + o.key + '</span>';
+      html += '<span class="opt-text"><b>' + esc(o.text) + '</b><span>' + esc(o.sub) + '</span></span>';
+      html += '</button>';
+    });
+    quizOptions.innerHTML = html;
+
+    quizPrev.disabled = quizIndex === 0;
+    quizNext.disabled = !selected;
+    quizNext.textContent = quizIndex === QUIZ.length - 1 ? '查看匹配结果' : '下一题';
+  }
+
+  /* 匹配算法：按选项组合判定 */
+  function matchPoet() {
+    // 统计各选项出现次数
+    var counts = { A: 0, B: 0, C: 0, D: 0 };
+    quizAnswers.forEach(function (k) { counts[k]++; });
+
+    // 找出出现次数最多的选项（并列时按优先级 A > B > C > D）
+    var maxKey = 'A';
+    ['B', 'C', 'D'].forEach(function (k) {
+      if (counts[k] > counts[maxKey]) maxKey = k;
+    });
+
+    var q1 = quizAnswers[0]; // Q1（初入时空）
+    var q3 = quizAnswers[2]; // Q3（朝堂风云）
+    var q4 = quizAnswers[3]; // Q4（共赴酒局）
+    var q5 = quizAnswers[4]; // Q5（家国情怀）
+
+    var name = '';
+
+    // 特殊情况（组合判定，优先于大类）
+    if (q1 === 'B' && q5 === 'C') name = '阮籍';
+    else if (q1 === 'A' && q5 === 'D') name = '杨慎';
+    else if (q4 === 'D' && q5 === 'C') name = '马致远';
+    else if (q3 === 'A' && q5 === 'D') name = '屈原';
+    else if (maxKey === 'D') name = '苏轼';
+    else if (maxKey === 'A') name = '李白';
+    else if (maxKey === 'B') name = '李清照';
+    else if (maxKey === 'C') name = '王维';
+
+    return findPoet(name) || findPoet('苏轼');
+  }
+
+  function showResult(poet) {
+    matchedPoet = poet;
+
+    // 头像：优先本地图片 / SVG key / 首字兜底
+    var av = avatarHtml(poet.avatar, poet.name);
+    resultAvatar.innerHTML = av;
+
+    resultName.textContent = poet.name;
+    resultDynasty.textContent = poet.dynasty;
+    resultComment.innerHTML = '<b>「</b>' + esc(MATCH_COMMENTS[poet.name] || ('你与' + poet.name + '，是一段跨越千年的默契。')) + '<b>」</b>';
+    resultQuote.textContent = poet.quote || '';
+
+    // 雅号称呼：有则显示「[雅号]，你的灵魂知己是」
+    var yh = getYaHao();
+    var kicker = document.querySelector('#resultPage .result-kicker');
+    if (kicker) {
+      kicker.textContent = yh ? (yh + '，你的灵魂知己是') : '你的灵魂知己是';
+    }
+
+    resultPage.classList.add('open');
+  }
+
+  function finishQuiz() {
+    var poet = matchPoet();
+    // 确保雅号已持久化（若用户跳过雅号，此处兜底存「旅人」）
+    if (!getYaHao()) saveYaHao('旅人');
+    saveMatch(poet);          // 持久化匹配结果（matchedPoet = 人物姓名）
+    console.log('[跨时空知己] 问卷完成，匹配到:', poet.name, '| 雅号:', getYaHao());
+    showResult(poet);
+  }
+
+  quizOptions.addEventListener('click', function (e) {
+    var btn = e.target && e.target.closest ? e.target.closest('.quiz-option') : null;
+    if (!btn) return;
+    quizAnswers[quizIndex] = btn.getAttribute('data-key');
+    renderQuiz();
+  });
+
+  quizNext.addEventListener('click', function () {
+    if (!quizAnswers[quizIndex]) return;
+    if (quizIndex < QUIZ.length - 1) {
+      quizIndex++;
+      renderQuiz();
+    } else {
+      finishQuiz();
+    }
+  });
+
+  quizPrev.addEventListener('click', function () {
+    if (quizIndex > 0) {
+      quizIndex--;
+      renderQuiz();
+    }
+  });
+
+  quizBack.addEventListener('click', closeQuiz);
+
+  resultChatBtn.addEventListener('click', function () {
+    if (!matchedPoet) return;
+    resultPage.classList.remove('open');
+    quizPage.classList.remove('open');
+    openChat(matchedPoet);
+  });
+
+  resultRetry.addEventListener('click', function () {
+    resultPage.classList.remove('open');
+    quizIndex = 0;
+    quizAnswers = [];
+    renderQuiz();
+  });
+
+  /* ---------- 找他聊聊：事件委托 ---------- */
+  galleryList.addEventListener('click', function (e) {
+    var btn = e.target && e.target.closest ? e.target.closest('.poet-chat-btn') : null;
+    if (!btn) return;
+    var name = btn.getAttribute('data-chat-name');
+    openChat(findPoet(name));
+  });
+
+  /* ---------- 主按钮：开启跨时空奇遇 ---------- */
+  var cta = document.getElementById('cta');
+  cta.addEventListener('click', function (e) {
+    var rect = cta.getBoundingClientRect();
+    var ripple = document.createElement('span');
+    ripple.className = 'ripple';
+    var d = Math.max(rect.width, rect.height);
+    ripple.style.width = ripple.style.height = d + 'px';
+    ripple.style.left = (e.clientX - rect.left - d / 2) + 'px';
+    ripple.style.top = (e.clientY - rect.top - d / 2) + 'px';
+    cta.appendChild(ripple);
+    setTimeout(function () { ripple.remove(); }, 650);
+
+    setTimeout(function () {
+      // 已存雅号则直接进问卷，否则先弹出雅号设置
+      if (getYaHao()) openQuiz();
+      else openYahao();
+    }, 180);
+  });
+
+  /* ---------- 今日名士：找他聊聊 ---------- */
+  var chatBtn = document.getElementById('chatBtn');
+  chatBtn.addEventListener('click', function () {
+    openChat(findPoet('苏轼'));
+  });
+
+  /* ---------- 初始化图鉴与知己阁 ---------- */
+  renderGallery();
+  renderMates();
+  renderGalleryPin();
+})();
+</script>
+</body>
+</html>
