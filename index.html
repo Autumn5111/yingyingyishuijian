@@ -155,6 +155,7 @@ body {
 
 /* ============================= 首页 ============================= */
 .site-header {
+  position: relative;
   text-align: center;
   padding-top: clamp(30px, 7vh, 64px);
   animation: rise-in 0.9s var(--ease-out-expo) both;
@@ -182,6 +183,55 @@ body {
 .tagline { margin-top: 12px; font-size: 15px; letter-spacing: 0.12em; color: var(--moon-dim); }
 .tagline b { font-weight: 500; color: var(--gold-soft); }
 .tagline .dot { color: var(--cinnabar); margin: 0 2px; }
+
+/* 登录入口（首页右上角） */
+.login-entry {
+  position: absolute; top: 18px; right: 18px; z-index: 5;
+  appearance: none; border: 1px solid var(--line); cursor: pointer;
+  color: var(--gold-soft); font-size: 12px; letter-spacing: 0.08em;
+  padding: 6px 14px; border-radius: 20px; background: rgba(212, 176, 106, 0.06);
+  transition: border-color 0.2s, background 0.2s;
+}
+.login-entry:hover { border-color: var(--gold); background: rgba(212, 176, 106, 0.12); }
+.login-entry.on { color: #2a2018; background: var(--gold-soft); border-color: var(--gold-soft); }
+
+/* 灵魂知己人像（已匹配时替换 hero 剪影） */
+.soulmate {
+  position: relative; text-align: center; margin: 10px auto 0;
+  max-width: 520px; animation: rise-in 0.9s var(--ease-out-expo) 0.12s both;
+}
+.soulmate-halo {
+  position: relative; width: 180px; height: 180px; margin: 0 auto;
+  border-radius: 50%; padding: 6px;
+  background: conic-gradient(from 0deg, rgba(212,176,106,0.1), rgba(212,176,106,0.7), rgba(194,64,47,0.5), rgba(212,176,106,0.1));
+  animation: halo 6s ease-in-out infinite;
+}
+.soulmate-avatar {
+  width: 100%; height: 100%; border-radius: 50%; overflow: hidden;
+  background: radial-gradient(circle at 50% 35%, #2a2230, #141019);
+  border: 3px solid #0a080c; box-shadow: inset 0 0 40px rgba(0,0,0,0.5);
+  display: flex; align-items: center; justify-content: center;
+}
+.soulmate-avatar img { width: 100%; height: 100%; object-fit: cover; }
+.soulmate-avatar svg { width: 78%; height: 78%; }
+.soulmate-avatar .avatar-fallback { font-size: 72px; color: var(--gold-soft); font-family: var(--font-title); }
+.soulmate-kicker { margin-top: 22px; font-size: 12px; letter-spacing: 0.32em; color: var(--moon-faint); }
+.soulmate-name {
+  margin-top: 8px; font-family: var(--font-title); font-size: 30px; font-weight: 400;
+  color: var(--gold-soft); letter-spacing: 0.08em; text-shadow: 0 0 24px var(--gold-glow);
+}
+.soulmate-dynasty { margin-top: 4px; font-size: 13px; color: var(--cinnabar); letter-spacing: 0.2em; }
+.soulmate-quote { margin-top: 12px; font-size: 14px; color: var(--moon-dim); line-height: 1.7; letter-spacing: 0.04em; padding: 0 20px; }
+.soulmate-invite {
+  margin-top: 20px; appearance: none; border: 0; cursor: pointer;
+  font-family: var(--font-title); font-size: 18px; letter-spacing: 0.1em;
+  color: #1a1308; padding: 13px 40px; border-radius: 50px;
+  background: radial-gradient(120% 140% at 30% 0%, #f0d69b 0%, var(--gold) 45%, #b88f4e 100%);
+  box-shadow: 0 8px 24px rgba(212, 176, 106, 0.32);
+  transition: transform 0.16s var(--ease-out-quart), box-shadow 0.2s;
+}
+.soulmate-invite:hover { transform: translateY(-2px); box-shadow: 0 12px 30px rgba(212, 176, 106, 0.45); }
+.soulmate-invite:active { transform: scale(0.97); }
 
 .hero { position: relative; text-align: center; animation: rise-in 0.9s var(--ease-out-expo) 0.12s both; }
 .hero-visual { position: relative; aspect-ratio: 4 / 3; max-width: 520px; margin: 0 auto; }
@@ -291,6 +341,9 @@ body {
   box-shadow: 0 0 26px rgba(212, 176, 106, 0.25);
 }
 .daily-avatar svg { width: 100%; height: 100%; border-radius: 50%; display: block; }
+.daily-avatar-inner { width: 100%; height: 100%; border-radius: 50%; overflow: hidden; display: flex; align-items: center; justify-content: center; background: linear-gradient(160deg, #241d2e, #0f0c13); }
+.daily-avatar-inner img.msg-avatar-img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; display: block; }
+.daily-avatar-inner .avatar-fallback { font-size: 40px; }
 
 .daily-info { flex: 1; min-width: 0; }
 .daily-tags { display: flex; gap: 8px; margin-bottom: 8px; }
@@ -320,7 +373,15 @@ body {
 .footnote { text-align: center; font-size: 11px; letter-spacing: 0.22em; color: var(--moon-faint); opacity: 0.7; margin-top: 6px; }
 
 /* ============================= 图鉴页 ============================= */
-.page-head { text-align: center; padding-top: 26px; animation: rise-in 0.7s var(--ease-out-expo) both; }
+.page-head { text-align: center; padding-top: 26px; animation: rise-in 0.7s var(--ease-out-expo) both; position: relative; }
+.page-back {
+  position: absolute; left: 0; top: 26px;
+  appearance: none; border: 1px solid var(--line); background: rgba(28, 22, 16, 0.6);
+  color: var(--gold-soft); font-family: var(--font-body); font-size: 13px; letter-spacing: 0.06em;
+  padding: 7px 12px; border-radius: 30px; cursor: pointer; white-space: nowrap; transition: border-color 0.2s;
+}
+.page-back:hover { border-color: var(--gold); }
+.page-back:active { transform: scale(0.95); }
 .page-title { font-family: var(--font-title); font-size: 32px; font-weight: 400; color: var(--gold-soft); letter-spacing: 0.08em; }
 .page-sub { margin-top: 10px; font-size: 13px; color: var(--moon-faint); letter-spacing: 0.08em; }
 .page-sub b { color: var(--gold-soft); font-weight: 500; }
@@ -361,8 +422,51 @@ body {
 
 .gallery { display: flex; flex-direction: column; }
 
-/* ============================= 知己阁 ============================= */
+/* ============================= 时空行馆 ============================= */
 .mates { padding: 24px 18px 30px; }
+
+.mates-hall-head { text-align: center; padding: 6px 0 20px; }
+.mates-hall-kicker { font-size: 12px; letter-spacing: 0.42em; color: var(--gold-dim); }
+.mates-hall-title { margin-top: 8px; font-family: var(--font-title); font-size: 30px; font-weight: 400; color: var(--gold-soft); letter-spacing: 0.1em; }
+.mates-hall-sub { margin-top: 8px; font-size: 13px; color: var(--moon-dim); letter-spacing: 0.18em; }
+
+.mates-hall-list { display: flex; flex-direction: column; gap: 14px; }
+
+.hall-card {
+  appearance: none; border: 1px solid var(--line); cursor: pointer;
+  width: 100%; text-align: left;
+  background: linear-gradient(160deg, rgba(28, 22, 34, 0.8), rgba(19, 16, 23, 0.85));
+  border-radius: 16px; padding: 20px 18px;
+  display: flex; align-items: center; gap: 16px;
+  color: var(--gold-soft);
+  transition: transform 0.18s var(--ease-out-quart), border-color 0.22s, box-shadow 0.22s, background 0.22s;
+  position: relative; overflow: hidden;
+}
+.hall-card::before {
+  content: ""; position: absolute; top: 0; left: 0; width: 3px; height: 100%;
+  background: linear-gradient(180deg, var(--gold), var(--cinnabar), transparent);
+  opacity: 0; transition: opacity 0.22s;
+}
+.hall-card:hover { border-color: var(--gold); transform: translateY(-3px); box-shadow: 0 10px 26px rgba(212, 176, 106, 0.18); }
+.hall-card:hover::before { opacity: 1; }
+.hall-card:active { transform: scale(0.98); }
+
+.hall-icon {
+  flex: 0 0 auto; width: 52px; height: 52px; border-radius: 14px;
+  display: flex; align-items: center; justify-content: center;
+  background: radial-gradient(120% 120% at 30% 20%, rgba(212, 176, 106, 0.16), rgba(19, 16, 23, 0.9));
+  border: 1px solid rgba(212, 176, 106, 0.28);
+  color: var(--gold);
+}
+.hall-icon svg { width: 26px; height: 26px; }
+
+.hall-info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+.hall-name { font-family: var(--font-title); font-size: 20px; font-weight: 400; letter-spacing: 0.08em; color: var(--gold-soft); }
+.hall-desc { font-size: 12.5px; color: var(--moon-dim); letter-spacing: 0.04em; line-height: 1.5; }
+
+.hall-arrow { flex: 0 0 auto; color: var(--gold-dim); opacity: 0.7; transition: transform 0.22s, opacity 0.22s; }
+.hall-arrow svg { width: 20px; height: 20px; }
+.hall-card:hover .hall-arrow { transform: translateX(3px); opacity: 1; color: var(--gold); }
 
 .mates-hero {
   text-align: center;
@@ -803,6 +907,17 @@ body.lock { overflow: hidden; }
   border-radius: 14px 4px 14px 14px;
   box-shadow: 0 4px 14px rgba(212, 176, 106, 0.25);
 }
+/* 我的消息：右侧容器 + 雅号标签 */
+.msg-row.user .msg-side {
+  display: flex; flex-direction: column; align-items: flex-end; gap: 4px;
+  max-width: 74%;
+}
+.msg-row.user .msg-side .msg-bubble { max-width: 100%; }
+.msg-yahao {
+  font-family: var(--font-title);
+  font-size: 12px; letter-spacing: 0.1em; color: var(--gold-soft);
+  padding: 0 6px; text-shadow: 0 0 10px var(--gold-glow);
+}
 
 /* 正在输入指示 */
 .msg-bubble .tdot {
@@ -1106,6 +1221,17 @@ body.lock { overflow: hidden; }
   letter-spacing: 0.04em; margin-top: 14px; opacity: 0.9;
 }
 .result-actions { margin-top: 26px; display: flex; flex-direction: column; gap: 12px; }
+.result-cross-btn {
+  appearance: none; border: 1px solid rgba(212, 176, 106, 0.55); cursor: pointer;
+  font-family: var(--font-title); font-size: 15px; letter-spacing: 0.08em;
+  color: var(--gold-soft); padding: 12px 0; border-radius: 40px;
+  background: rgba(212, 176, 106, 0.08);
+  transition: all 0.2s;
+}
+.result-cross-btn:hover { border-color: var(--gold); background: rgba(212, 176, 106, 0.16); transform: translateY(-1px); }
+.result-cross-btn:active { transform: scale(0.97); }
+.result-cross-btn.secondary { border-style: dashed; color: var(--moon-dim); border-color: var(--line); background: transparent; }
+.result-cross-btn.secondary:hover { border-color: var(--gold); color: var(--gold-soft); }
 .result-chat-btn {
   appearance: none; border: 0; cursor: pointer;
   font-family: var(--font-title); font-size: 18px; letter-spacing: 0.12em;
@@ -1123,6 +1249,13 @@ body.lock { overflow: hidden; }
   transition: all 0.2s;
 }
 .result-retry:hover { border-color: var(--gold); color: var(--gold-soft); }
+.result-back {
+  appearance: none; border: 0; background: transparent;
+  color: var(--moon-faint); font-family: var(--font-body); font-size: 13px;
+  padding: 6px 0; cursor: pointer; letter-spacing: 0.1em;
+  transition: color 0.2s;
+}
+.result-back:hover { color: var(--gold-soft); }
 .result-foot {
   margin-top: 18px;
   font-size: 12px;
@@ -1215,6 +1348,97 @@ body.lock { overflow: hidden; }
 }
 .yahao-skip:hover { color: var(--gold-soft); }
 
+/* ============================= 手机号登录遮罩 ============================= */
+#loginPage {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(6, 5, 8, 0.88);
+  backdrop-filter: blur(8px);
+}
+#loginPage.open { display: flex; }
+.login-card {
+  position: relative;
+  width: 100%;
+  max-width: 400px;
+  padding: 40px 30px 34px;
+  border-radius: 22px;
+  text-align: center;
+  background:
+    radial-gradient(120% 80% at 50% -10%, #241d2e 0%, transparent 55%),
+    linear-gradient(160deg, rgba(28, 22, 34, 0.98), rgba(15, 12, 19, 0.99));
+  border: 1px solid var(--line);
+  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.6), 0 0 50px rgba(212, 176, 106, 0.12);
+  overflow: hidden;
+  animation: result-pop 0.5s var(--ease-out-expo) both;
+}
+.login-close {
+  position: absolute; top: 14px; right: 16px;
+  appearance: none; border: 0; background: transparent;
+  color: var(--moon-faint); font-size: 26px; line-height: 1; cursor: pointer;
+  transition: color 0.2s;
+}
+.login-close:hover { color: var(--gold-soft); }
+.login-seal {
+  position: absolute; top: 18px; left: 20px;
+  font-family: var(--font-title); font-size: 11px; letter-spacing: 0.1em;
+  color: var(--cinnabar); padding: 4px 8px;
+  border: 1px solid rgba(194, 64, 47, 0.5); border-radius: 3px;
+}
+.login-title {
+  font-family: var(--font-title); font-size: 26px; font-weight: 400;
+  color: var(--gold-soft); letter-spacing: 0.08em; margin-bottom: 10px;
+}
+.login-sub { font-size: 13px; color: var(--moon-faint); letter-spacing: 0.04em; margin-bottom: 26px; }
+.login-form { text-align: left; }
+.login-field { display: block; margin-bottom: 18px; }
+.login-label { display: block; font-size: 13px; color: var(--moon-dim); letter-spacing: 0.08em; margin-bottom: 8px; }
+.login-input {
+  width: 100%; box-sizing: border-box;
+  background: rgba(13, 10, 17, 0.6);
+  border: 1px solid var(--line); border-radius: 12px;
+  color: var(--moon); font-size: 16px; letter-spacing: 0.04em;
+  padding: 13px 16px; outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.login-input:focus { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(212, 176, 106, 0.1); }
+.login-input::placeholder { color: var(--moon-faint); }
+.login-code-row { display: flex; gap: 10px; }
+.login-code-input { flex: 1; }
+.login-code-btn {
+  flex-shrink: 0; appearance: none; border: 1px solid var(--line); cursor: pointer;
+  color: var(--gold-soft); font-size: 14px; letter-spacing: 0.04em;
+  padding: 0 16px; border-radius: 12px; background: rgba(212, 176, 106, 0.06);
+  transition: border-color 0.2s, color 0.2s, background 0.2s;
+}
+.login-code-btn:hover:not(:disabled) { border-color: var(--gold); background: rgba(212, 176, 106, 0.12); }
+.login-code-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+.login-error { display: block; margin-top: 6px; font-size: 12px; color: var(--cinnabar-bright); min-height: 16px; }
+.login-submit {
+  width: 100%; appearance: none; border: 0; cursor: pointer;
+  font-family: var(--font-title); font-size: 17px; letter-spacing: 0.1em;
+  color: #1a1308; padding: 14px 0; border-radius: 40px;
+  background: radial-gradient(120% 140% at 30% 0%, #f0d69b, var(--gold) 55%, #b88f4e);
+  box-shadow: 0 6px 20px rgba(212, 176, 106, 0.35);
+  transition: transform 0.16s var(--ease-out-quart), opacity 0.2s;
+}
+.login-submit:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 10px 26px rgba(212, 176, 106, 0.45); }
+.login-submit:active { transform: scale(0.97); }
+.login-submit:disabled { opacity: 0.5; cursor: not-allowed; transform: none; box-shadow: none; }
+.login-user { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line-soft); text-align: center; }
+.login-user-text { font-size: 14px; color: var(--gold-soft); letter-spacing: 0.05em; }
+.login-logout {
+  margin-top: 10px; appearance: none; border: 1px solid var(--line); cursor: pointer;
+  color: var(--moon-faint); font-size: 13px; letter-spacing: 0.05em;
+  padding: 8px 20px; border-radius: 20px; background: transparent;
+  transition: color 0.2s, border-color 0.2s;
+}
+.login-logout:hover { color: var(--cinnabar-bright); border-color: rgba(194, 64, 47, 0.5); }
+
 /* ============================= 酒局玩法 ============================= */
 #feastPage {
   position: fixed;
@@ -1275,6 +1499,198 @@ body.lock { overflow: hidden; }
   flex-direction: column;
 }
 
+/* ============================= 朝代选择 ============================= */
+#dynastyPage {
+  position: fixed;
+  inset: 0;
+  z-index: 36;
+  display: none;
+  flex-direction: column;
+  background:
+    radial-gradient(120% 80% at 50% -10%, #241c24 0%, transparent 55%),
+    radial-gradient(90% 60% at 80% 110%, #1e1a14 0%, transparent 60%),
+    linear-gradient(180deg, #100c10 0%, #0a080c 100%);
+}
+#dynastyPage.open { display: flex; }
+
+.dynasty-inner {
+  width: 100%;
+  max-width: 620px;
+  height: 100%;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.dynasty-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 22px 22px 30px;
+  display: flex;
+  flex-direction: column;
+}
+.dynasty-subtitle {
+  font-size: 13px;
+  color: var(--moon-faint);
+  letter-spacing: 0.06em;
+  line-height: 1.6;
+  margin-bottom: 18px;
+  text-align: center;
+}
+.dynasty-list { display: flex; flex-direction: column; gap: 14px; }
+.dynasty-card {
+  appearance: none; border: 1px solid var(--line); cursor: pointer;
+  width: 100%; text-align: left;
+  background: linear-gradient(160deg, rgba(28, 22, 34, 0.8), rgba(19, 16, 23, 0.85));
+  border-radius: 16px; padding: 18px 18px;
+  display: flex; align-items: center; gap: 16px;
+  color: var(--gold-soft);
+  transition: transform 0.18s var(--ease-out-quart), border-color 0.22s, box-shadow 0.22s;
+  position: relative; overflow: hidden;
+}
+.dynasty-card::before {
+  content: ""; position: absolute; top: 0; left: 0; width: 3px; height: 100%;
+  background: linear-gradient(180deg, var(--gold), var(--cinnabar), transparent);
+  opacity: 0; transition: opacity 0.22s;
+}
+.dynasty-card:hover { border-color: var(--gold); transform: translateY(-3px); box-shadow: 0 10px 26px rgba(212, 176, 106, 0.18); }
+.dynasty-card:hover::before { opacity: 1; }
+.dynasty-card:active { transform: scale(0.98); }
+
+.dynasty-era {
+  flex: 0 0 auto; min-width: 64px; text-align: center;
+  font-family: var(--font-title); font-size: 22px; color: var(--gold);
+  letter-spacing: 0.1em; line-height: 1.2;
+}
+.dynasty-info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+.dynasty-years { font-size: 11px; letter-spacing: 0.16em; color: var(--cinnabar-bright); }
+.dynasty-capitals { font-size: 12.5px; color: var(--moon-dim); letter-spacing: 0.04em; line-height: 1.5; }
+.dynasty-lock { flex: 0 0 auto; color: var(--gold-dim); opacity: 0.7; }
+.dynasty-lock svg { width: 20px; height: 20px; }
+
+/* ============================= 城市点选 ============================= */
+#cityPage {
+  position: fixed;
+  inset: 0;
+  z-index: 36;
+  display: none;
+  flex-direction: column;
+  background:
+    radial-gradient(120% 80% at 50% -10%, #241c24 0%, transparent 55%),
+    linear-gradient(180deg, #100c10 0%, #0a080c 100%);
+}
+#cityPage.open { display: flex; }
+.city-inner {
+  width: 100%;
+  max-width: 620px;
+  height: 100%;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.city-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 20px 18px 30px;
+  display: flex;
+  flex-direction: column;
+}
+.city-mission {
+  text-align: center;
+  margin-bottom: 14px;
+}
+.city-mission-tag {
+  display: inline-block;
+  font-size: 11px; letter-spacing: 0.24em; color: var(--cinnabar-bright);
+  padding: 4px 12px; border: 1px solid rgba(194, 64, 47, 0.4); border-radius: 4px;
+  margin-bottom: 10px;
+}
+.city-mission p { font-size: 14px; color: var(--moon-dim); letter-spacing: 0.04em; line-height: 1.7; }
+.city-mission em { font-style: normal; color: var(--gold-soft); }
+.city-progress { font-size: 12px; color: var(--gold-dim); letter-spacing: 0.1em; text-align: center; margin-bottom: 14px; }
+.city-progress b { color: var(--gold); font-weight: 500; }
+
+.city-map-wrap {
+  position: relative;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  overflow: hidden;
+  background: #efe3c6;
+}
+.city-map-wrap svg { display: block; width: 100%; height: auto; }
+.city-map-caption {
+  position: absolute; left: 0; right: 0; bottom: 0;
+  padding: 6px 12px; text-align: center;
+  font-size: 12px; letter-spacing: 0.14em;
+  color: #f3e9d2; background: rgba(28, 20, 26, 0.72);
+  pointer-events: none;
+}
+
+.city-point {
+  cursor: default;
+  transition: filter 0.2s;
+}
+.city-point circle.point-ring { fill: rgba(194, 64, 47, 0.16); stroke: #a3271b; stroke-width: 2; }
+.city-point circle.point-dot { fill: #c2402f; }
+.city-point text {
+  fill: #ffffff; font-size: 13px; font-weight: 700; letter-spacing: 0.04em;
+  paint-order: stroke; stroke: rgba(90, 22, 16, 0.92); stroke-width: 3px; stroke-linejoin: round;
+}
+.city-point.done circle.point-dot { fill: #7a1a10; }
+.city-point.done circle.point-ring { stroke: #7a1a10; fill: rgba(122, 26, 16, 0.28); }
+.city-point.done text { fill: #fff6e6; stroke: #5a160e; }
+
+.city-options { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 18px; }
+.city-opt {
+  appearance: none; border: 1px solid var(--line); cursor: pointer;
+  background: rgba(28, 22, 34, 0.7); color: var(--gold-soft);
+  font-family: var(--font-body); font-size: 14px; letter-spacing: 0.08em;
+  padding: 10px 18px; border-radius: 30px;
+  transition: border-color 0.2s, background 0.2s, transform 0.15s;
+}
+.city-opt:hover { border-color: var(--gold); }
+.city-opt:active { transform: scale(0.95); }
+.city-opt.used { opacity: 0.35; pointer-events: none; }
+.city-opt.correct { border-color: var(--cinnabar-bright); color: var(--cinnabar-bright); }
+
+.city-feedback {
+  text-align: center; font-size: 14px; letter-spacing: 0.04em;
+  min-height: 22px; margin-top: 14px; line-height: 1.6;
+}
+.city-feedback.good { color: var(--cinnabar-bright); }
+.city-feedback.bad { color: var(--moon-faint); }
+
+.city-actions { display: flex; gap: 12px; justify-content: center; margin-top: 16px; }
+.city-btn {
+  appearance: none; border: 1px solid var(--line); cursor: pointer;
+  background: rgba(28, 22, 34, 0.7); color: var(--gold-soft);
+  font-family: var(--font-body); font-size: 15px; letter-spacing: 0.1em;
+  padding: 12px 26px; border-radius: 30px;
+  transition: border-color 0.2s, background 0.2s;
+}
+.city-btn:hover { border-color: var(--gold); }
+.city-btn.primary {
+  background: linear-gradient(135deg, var(--gold), var(--gold-dim));
+  color: #1a1408; font-weight: 500; border: none;
+}
+.city-btn.primary:disabled { opacity: 0.4; cursor: not-allowed; }
+
+/* 名士录内灵魂测试入口 */
+.gallery-quiz-entry {
+  appearance: none; border: 1px dashed rgba(212, 176, 106, 0.35); cursor: pointer;
+  width: 100%; margin: 14px 0 6px;
+  background: linear-gradient(160deg, rgba(28, 22, 34, 0.6), rgba(19, 16, 23, 0.7));
+  border-radius: 14px; padding: 14px 16px;
+  display: flex; align-items: center; gap: 12px;
+  color: var(--gold-soft); text-align: left;
+  transition: border-color 0.2s, transform 0.15s;
+}
+.gallery-quiz-entry:hover { border-color: var(--gold); border-style: solid; }
+.gallery-quiz-entry:active { transform: scale(0.98); }
+.gallery-quiz-entry-icon { flex: 0 0 auto; color: var(--cinnabar-bright); font-size: 16px; }
+.gallery-quiz-entry-text { flex: 1; min-width: 0; font-size: 13.5px; letter-spacing: 0.06em; }
+
 .feast-step-label {
   display: inline-block;
   align-self: flex-start;
@@ -1286,6 +1702,12 @@ body.lock { overflow: hidden; }
 
 /* 场景/玩法选择卡片 */
 .feast-cards { display: flex; flex-direction: column; gap: 14px; }
+/* 飞花令对手选择：20 位名士用紧凑双列网格 */
+.feast-poet-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; max-height: 46vh; overflow-y: auto; padding-right: 4px; }
+.feast-poet-grid .feast-card { gap: 10px; padding: 12px 14px; border-radius: 12px; }
+.feast-poet-grid .feast-card-icon { width: 42px; height: 42px; border-radius: 50%; }
+.feast-poet-grid .feast-card-name { font-size: 16px; }
+.feast-poet-grid .feast-card-desc { font-size: 11px; }
 .feast-card {
   position: relative;
   display: flex; align-items: center; gap: 16px;
@@ -1363,19 +1785,36 @@ body.lock { overflow: hidden; }
   background: rgba(194, 64, 47, 0.06);
 }
 .feast-duel-log {
-  flex: 1; overflow-y: auto; padding: 16px;
-  display: flex; flex-direction: column; gap: 12px;
-  max-height: 340px; min-height: 180px;
+  flex: 1;
+  overflow-x: auto; overflow-y: hidden;
+  padding: 18px 16px;
+  /* 从右往左的卷轴：最早在右、最新在左，新列 prepend 到最前 */
+  display: flex; flex-direction: row; align-items: flex-start; gap: 26px;
+  max-height: 360px; min-height: 220px;
+  scrollbar-width: thin;
 }
-.duel-turn { display: flex; flex-direction: column; gap: 4px; }
-.duel-turn .duel-who { font-size: 11px; letter-spacing: 0.1em; color: var(--moon-faint); }
-.duel-turn.opponent .duel-who { color: var(--gold-soft); }
-.duel-turn .duel-verse {
-  font-family: var(--font-title); font-size: 19px; color: var(--moon); letter-spacing: 0.05em; line-height: 1.5;
+.duel-col {
+  flex: 0 0 auto;
+  display: flex; flex-direction: column; align-items: center; gap: 10px;
 }
-.duel-turn.me { align-items: flex-end; }
-.duel-turn.me .duel-verse { color: var(--gold-soft); }
-.duel-penalty { font-size: 13px; color: var(--cinnabar-bright); letter-spacing: 0.04em; }
+.duel-col .duel-who {
+  writing-mode: horizontal-tb;
+  font-size: 11px; letter-spacing: 0.12em; color: var(--moon-faint);
+  padding-bottom: 8px; border-bottom: 1px dashed var(--line-soft);
+}
+.duel-col.opponent .duel-who { color: var(--gold-soft); }
+.duel-col .duel-verse {
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  font-family: var(--font-title); font-size: 19px; color: var(--moon);
+  letter-spacing: 0.08em; line-height: 1.5;
+  max-height: 260px;
+}
+.duel-col.me .duel-verse { color: var(--gold-soft); }
+.duel-col .duel-penalty {
+  writing-mode: vertical-rl; text-orientation: mixed;
+  font-size: 12px; color: var(--cinnabar-bright); letter-spacing: 0.04em;
+}
 
 .feast-input-bar { display: flex; gap: 10px; padding: 12px 14px; border-top: 1px solid var(--line-soft); }
 .feast-input {
@@ -1416,6 +1855,45 @@ body.lock { overflow: hidden; }
 .feast-poem-textarea:focus { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(212, 176, 106, 0.1); }
 .feast-poem-textarea::placeholder { color: var(--moon-faint); }
 .feast-poem-count { margin-top: 8px; font-size: 12px; color: var(--moon-faint); text-align: right; letter-spacing: 0.05em; }
+
+/* 百花宴 · 识百草（看图辨花选择题） */
+.know-board { margin-top: 4px; }
+.know-score {
+  text-align: center; font-size: 13px; letter-spacing: 0.08em; color: var(--gold-soft);
+  margin-bottom: 14px;
+}
+.know-stage { display: flex; flex-direction: column; gap: 14px; }
+.know-img {
+  width: 100%; border-radius: 16px; overflow: hidden; border: 1px solid var(--line);
+  background: var(--bg-deep);
+}
+.know-img img { width: 100%; max-height: 250px; object-fit: cover; display: block; }
+.know-ask {
+  text-align: center; font-family: var(--font-title); font-size: 18px; color: var(--moon);
+  letter-spacing: 0.1em;
+}
+.know-opts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.know-opt {
+  padding: 13px 8px; font-family: var(--font-title); font-size: 16px; letter-spacing: 0.06em;
+  color: var(--moon); background: var(--bg-2); border: 1px solid var(--line); border-radius: 12px;
+  cursor: pointer; transition: border-color .18s, background .18s, color .18s, transform .12s;
+}
+.know-opt:hover:not(:disabled) { border-color: var(--gold); color: var(--gold-soft); transform: translateY(-1px); }
+.know-opt:disabled { cursor: default; opacity: .85; }
+.know-opt.right { border-color: #3f9a5f; color: #7fd9a0; background: rgba(63, 154, 95, 0.12); }
+.know-opt.wrong { border-color: var(--cinnabar); color: var(--cinnabar); background: rgba(196, 66, 54, 0.12); }
+.know-feedback {
+  border-radius: 12px; padding: 12px 14px; font-size: 13px; line-height: 1.7; letter-spacing: 0.03em;
+}
+.know-feedback.ok { background: rgba(63, 154, 95, 0.08); border: 1px solid rgba(63, 154, 95, 0.3); }
+.know-feedback.no { background: rgba(196, 66, 54, 0.08); border: 1px solid rgba(196, 66, 54, 0.3); }
+.know-fb-title { font-family: var(--font-title); font-size: 16px; letter-spacing: 0.06em; margin-bottom: 6px; }
+.know-feedback.ok .know-fb-title { color: #7fd9a0; }
+.know-feedback.no .know-fb-title { color: var(--cinnabar); }
+.know-fb-ancient { color: var(--gold-soft); margin-bottom: 4px; }
+.know-fb-source { color: var(--moon-faint); }
+.know-foot { display: flex; gap: 10px; margin-top: 16px; }
+.know-foot .feast-next { flex: 1; margin: 0; }
 
 /* 挂诗墙 */
 .feast-wall {
@@ -1484,6 +1962,160 @@ body.lock { overflow: hidden; }
 }
 .feast-paper-author { margin-top: 10px; text-align: right; font-size: 12px; color: #8a6d3f; letter-spacing: 0.08em; }
 
+/* 三轮对诗（自主作诗新版） */
+.poem-bg {
+  position: relative;
+  flex: 1;
+  min-height: 100%;
+  border-radius: 16px;
+  overflow: hidden;
+  background-image: url('./images/feast-scene.jpg');
+  background-size: cover;
+  background-position: center;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.poem-bg::before {
+  content: "";
+  position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgba(10, 8, 12, 0.35) 0%, rgba(10, 8, 12, 0.15) 40%, rgba(10, 8, 12, 0.55) 100%);
+  pointer-events: none;
+}
+.poem-bg > .poem-duel { position: relative; z-index: 1; display: flex; flex-direction: column; gap: 12px; min-height: 100%; justify-content: space-between; }
+.poem-duel { display: flex; flex-direction: column; gap: 14px; }
+.poem-head {
+  display: flex; align-items: baseline; justify-content: space-between;
+  padding: 0 2px;
+}
+.poem-round { font-size: 13px; color: var(--moon-faint); letter-spacing: 0.06em; }
+.poem-round b { font-family: var(--font-title); font-size: 20px; font-weight: 400; color: var(--gold-soft); margin: 0 2px; }
+.poem-scene { font-size: 13px; color: var(--moon-faint); letter-spacing: 0.06em; }
+
+.poem-opp-area, .poem-mine-area {
+  border: 1px solid rgba(212, 176, 106, 0.3); border-radius: 14px;
+  padding: 14px 16px; background: rgba(24, 19, 29, 0.55);
+  backdrop-filter: blur(6px);
+}
+.poem-area-label {
+  display: block; font-size: 11px; letter-spacing: 0.18em; color: var(--gold-dim);
+  margin-bottom: 10px;
+}
+.poem-opp-verse {
+  font-family: var(--font-script); font-size: 22px; line-height: 1.8;
+  color: var(--gold-soft); letter-spacing: 0.06em; min-height: 40px;
+}
+.poem-couplet-up { color: var(--moon); }
+.poem-couplet-blank { color: var(--moon-faint); letter-spacing: 0.2em; }
+.poem-theme-char {
+  color: var(--cinnabar-bright); font-size: 26px; margin: 0 4px;
+}
+.poem-mine-verse {
+  font-family: var(--font-script); font-size: 21px; line-height: 1.8;
+  color: var(--moon); letter-spacing: 0.06em; min-height: 40px;
+  white-space: pre-wrap; word-break: break-word;
+}
+.poem-mine-verse:empty::before, .poem-mine-verse[data-empty]::before { content: "尚未落笔"; color: var(--moon-faint); }
+
+.poem-input-area { margin-top: 4px; }
+.poem-input-foot {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-top: 8px; gap: 12px;
+}
+.poem-input-foot .feast-next { margin: 0; flex: 1; }
+
+/* 挂墙结果界面 */
+.poem-wall-bg {
+  position: relative;
+  flex: 1;
+  min-height: 100%;
+  border-radius: 16px;
+  overflow: hidden;
+  background-image: url('./images/feast-wall-bg.jpg');
+  background-size: cover;
+  background-position: center;
+  padding: 16px;
+}
+.poem-wall-bg::before {
+  content: "";
+  position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgba(10, 8, 12, 0.25) 0%, rgba(10, 8, 12, 0.1) 50%, rgba(10, 8, 12, 0.5) 100%);
+  pointer-events: none;
+}
+.poem-wall-bg > .poem-wall { position: relative; z-index: 1; }
+.poem-wall { display: flex; flex-direction: column; }
+.poem-wall-papers {
+  display: flex; flex-direction: column; gap: 18px;
+  padding: 12px 4px 20px;
+  max-height: 56vh;
+  overflow-y: auto;
+  scroll-snap-type: y mandatory;
+}
+.poem-wall-paper {
+  position: relative;
+  background: linear-gradient(180deg, #f3ead2, #ece0c0);
+  color: #2a2018;
+  border-radius: 3px;
+  padding: 22px 16px 16px;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);
+  display: flex; flex-direction: column;
+  scroll-snap-align: start;
+  animation: paper-hang 0.9s var(--ease-out-expo) both;
+}
+.poem-wall-round-tag {
+  align-self: center; font-size: 11px; color: #a0783c;
+  letter-spacing: 0.3em; margin-bottom: 12px;
+  border: 1px solid rgba(160, 120, 60, 0.35);
+  padding: 2px 12px; border-radius: 999px;
+}
+.poem-wall-cols {
+  display: flex; justify-content: center; gap: 28px;
+}
+.poem-wall-col {
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+  max-width: 44%;
+}
+.poem-wall-paper::before {
+  content: ""; position: absolute; top: -8px; left: 50%; transform: translateX(-50%);
+  width: 14px; height: 14px; border-radius: 50%;
+  background: var(--gold-dim); box-shadow: 0 0 0 3px rgba(212, 176, 106, 0.2);
+}
+.poem-wall-paper::after {
+  content: ""; position: absolute; top: -26px; left: 50%;
+  width: 2px; height: 26px;
+  background: linear-gradient(180deg, transparent, rgba(212, 176, 106, 0.7));
+}
+.poem-wall-who {
+  font-size: 11px; color: #8a6d3f;
+  letter-spacing: 0.12em;
+}
+.poem-wall-col.mine .poem-wall-who { color: #7a4a2a; }
+/* 竖排：行楷、从右往左 */
+.poem-wall-verse {
+  font-family: var(--font-script); font-size: 24px; line-height: 1.9;
+  letter-spacing: 0.08em; color: #2a2018;
+  writing-mode: vertical-rl;
+  text-orientation: upright;
+  max-height: 300px;
+  white-space: pre-wrap; word-break: break-all;
+}
+.poem-wall-col.mine .poem-wall-verse { color: #3a2a18; }
+
+.poem-wall-actions {
+  display: flex; gap: 10px; padding-top: 8px;
+  border-top: 1px solid var(--line);
+}
+.poem-action {
+  flex: 1; display: flex; flex-direction: column; align-items: center; gap: 6px;
+  padding: 12px 6px; border-radius: 12px; cursor: pointer;
+  background: rgba(24, 19, 29, 0.6); border: 1px solid var(--line);
+  color: var(--gold-soft); font-size: 12px; letter-spacing: 0.06em;
+  transition: border-color .2s, background .2s;
+}
+.poem-action svg { width: 20px; height: 20px; }
+.poem-action:hover { border-color: var(--gold); background: rgba(212, 176, 106, 0.08); }
+
 /* 文人对诗的赞语气泡 */
 .feast-compliment {
   display: flex; gap: 10px; align-items: flex-start;
@@ -1517,7 +2149,185 @@ body.lock { overflow: hidden; }
     transition-duration: 0.001s !important;
   }
 }
+
+/* ============================= 复式记账 · 丰乐楼账房 ============================= */
+#ledgerPage {
+  position: fixed; inset: 0; z-index: 38; display: none; flex-direction: column;
+  background:
+    radial-gradient(120% 80% at 50% -10%, #2b231a 0%, transparent 55%),
+    radial-gradient(90% 60% at 82% 112%, #241a12 0%, transparent 60%),
+    linear-gradient(180deg, #120e0b 0%, #0a0807 100%);
+}
+#ledgerPage.open { display: flex; }
+.ledger-inner { width: 100%; max-width: 620px; height: 100%; margin: 0 auto; display: flex; flex-direction: column; overflow: hidden; position: relative; }
+.ledger-header {
+  display: flex; align-items: center; gap: 12px;
+  padding: calc(12px + env(safe-area-inset-top, 0px)) 16px 12px;
+  border-bottom: 1px solid var(--line);
+  background: rgba(16, 12, 9, 0.6); backdrop-filter: blur(8px);
+  position: relative; z-index: 2;
+}
+.ledger-back {
+  appearance: none; border: 1px solid var(--line); background: rgba(28, 22, 16, 0.6);
+  color: var(--gold-soft); font-family: var(--font-body); font-size: 14px;
+  letter-spacing: 0.06em; padding: 7px 14px; border-radius: 30px; cursor: pointer; white-space: nowrap;
+  transition: border-color 0.2s;
+}
+.ledger-back:hover { border-color: var(--gold); }
+.ledger-back:active { transform: scale(0.95); }
+.ledger-title { flex: 1; text-align: center; font-family: var(--font-title); font-size: 22px; font-weight: 400; color: var(--gold-soft); letter-spacing: 0.1em; }
+.ledger-help-btn {
+  flex: 0 0 auto; width: 34px; height: 34px; border-radius: 10px; cursor: pointer;
+  border: 1px solid var(--line); background: rgba(28, 22, 16, 0.6); color: var(--gold);
+  font-family: var(--font-title); font-size: 18px; line-height: 1;
+  display: flex; align-items: center; justify-content: center; transition: border-color 0.2s, background 0.2s;
+}
+.ledger-help-btn:hover, .ledger-help-btn.on { border-color: var(--gold); background: rgba(212, 176, 106, 0.12); }
+.ledger-body { flex: 1; overflow-y: auto; padding: 24px 22px 34px; display: flex; flex-direction: column; }
+
+/* 账房须知浮层 */
+.ledger-help-pop {
+  position: absolute; top: calc(56px + env(safe-area-inset-top, 0px)); right: 16px; z-index: 3;
+  width: min(88vw, 360px); max-height: 66vh; overflow-y: auto;
+  background: linear-gradient(160deg, rgba(30, 24, 17, 0.98), rgba(18, 14, 10, 0.99));
+  border: 1px solid var(--gold-dim); border-radius: 14px; padding: 18px 18px 20px;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55);
+  display: none;
+}
+.ledger-help-pop.open { display: block; animation: rise-in 0.28s var(--ease-out-expo) both; }
+.ledger-help-pop h4 { font-family: var(--font-title); font-size: 18px; font-weight: 400; color: var(--gold-soft); letter-spacing: 0.1em; margin: 0 0 4px; }
+.ledger-help-pop .lhp-sub { font-size: 12px; color: var(--moon-faint); margin-bottom: 14px; letter-spacing: 0.04em; }
+.ledger-help-pop .lhp-sec { font-size: 13px; color: var(--gold); letter-spacing: 0.08em; margin: 16px 0 8px; padding-left: 8px; border-left: 2px solid var(--cinnabar); }
+.ledger-help-pop .lhp-note { font-size: 12.5px; color: var(--moon-dim); line-height: 1.75; }
+.ledger-help-pop .lhp-note em { color: var(--gold-soft); font-style: normal; }
+.lhp-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+.lhp-table th, .lhp-table td { text-align: left; padding: 6px 6px; border-bottom: 1px solid var(--line-soft); line-height: 1.4; }
+.lhp-table th { color: var(--gold-dim); font-weight: 500; letter-spacing: 0.06em; }
+.lhp-table td { color: var(--moon-dim); }
+.lhp-table td.acc { color: var(--gold-soft); white-space: nowrap; }
+.lhp-table td.cat { color: var(--cinnabar-bright); }
+
+/* 引子页 */
+.ledger-intro { animation: rise-in 0.7s var(--ease-out-expo) both; }
+.ledger-intro .li-kicker { text-align: center; font-size: 12px; letter-spacing: 0.4em; color: var(--gold-dim); }
+.ledger-intro .li-title { text-align: center; font-family: var(--font-title); font-size: 32px; font-weight: 400; color: var(--gold-soft); letter-spacing: 0.12em; margin: 10px 0 2px; }
+.ledger-intro .li-place { text-align: center; font-size: 12.5px; color: var(--cinnabar-bright); letter-spacing: 0.16em; margin-bottom: 22px; }
+.ledger-intro .li-scroll {
+  background: linear-gradient(160deg, rgba(40, 31, 20, 0.55), rgba(20, 16, 11, 0.55));
+  border: 1px solid var(--line); border-radius: 14px; padding: 20px 20px 8px; position: relative;
+}
+.ledger-intro .li-scroll p { font-size: 14px; line-height: 2; color: var(--moon); letter-spacing: 0.03em; margin: 0 0 14px; text-indent: 2em; }
+.ledger-intro .li-scroll p em { color: var(--gold-soft); font-style: normal; }
+.ledger-intro .li-seal {
+  display: inline-block; margin: 4px 0 14px 2em; padding: 4px 9px; border: 1.5px solid var(--cinnabar);
+  color: var(--cinnabar-bright); font-family: var(--font-title); font-size: 13px; letter-spacing: 0.14em;
+  border-radius: 4px; transform: rotate(-4deg); opacity: 0.9;
+}
+.ledger-enter {
+  display: block; width: 100%; margin-top: 22px; padding: 15px; border-radius: 14px; cursor: pointer;
+  border: 1px solid var(--gold-dim);
+  background: linear-gradient(160deg, rgba(212, 176, 106, 0.16), rgba(194, 64, 47, 0.12));
+  color: var(--gold-soft); font-family: var(--font-title); font-size: 19px; letter-spacing: 0.14em;
+  transition: transform 0.16s var(--ease-out-quart), border-color 0.2s, box-shadow 0.2s;
+}
+.ledger-enter:hover { border-color: var(--gold); box-shadow: 0 10px 26px rgba(212, 176, 106, 0.18); }
+.ledger-enter:active { transform: scale(0.98); }
+
+/* 答题页 */
+.ledger-quiz { animation: rise-in 0.45s var(--ease-out-expo) both; }
+.lq-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+.lq-count { font-size: 13px; color: var(--gold-dim); letter-spacing: 0.1em; }
+.lq-count b { color: var(--gold-soft); font-size: 16px; font-family: var(--font-title); }
+.lq-correct { font-size: 12.5px; color: var(--moon-faint); letter-spacing: 0.06em; }
+.lq-bar { height: 5px; border-radius: 4px; background: rgba(212, 176, 106, 0.12); overflow: hidden; margin-bottom: 22px; }
+.lq-bar-fill { height: 100%; width: 0; border-radius: 4px; background: linear-gradient(90deg, var(--gold-dim), var(--gold)); transition: width 0.4s var(--ease-out-quart); }
+.lq-step { font-size: 12px; letter-spacing: 0.3em; color: var(--cinnabar-bright); }
+.lq-biz {
+  background: linear-gradient(160deg, rgba(40, 31, 20, 0.5), rgba(20, 16, 11, 0.5));
+  border: 1px solid var(--line); border-radius: 14px; padding: 20px 20px 22px; margin: 12px 0 22px;
+}
+.lq-biz-title { font-family: var(--font-title); font-size: 19px; color: var(--gold-soft); letter-spacing: 0.08em; margin-bottom: 10px; }
+.lq-biz-desc { font-size: 14.5px; line-height: 1.95; color: var(--moon); letter-spacing: 0.02em; }
+.lq-hint { margin-top: 12px; font-size: 12.5px; color: var(--moon-faint); line-height: 1.7; }
+.lq-hint em { color: var(--gold-dim); font-style: normal; }
+.lq-entry-label { font-size: 13px; color: var(--gold-dim); letter-spacing: 0.08em; margin: 0 0 14px; }
+.lq-row { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+.lq-side {
+  flex: 0 0 auto; width: 44px; height: 44px; border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-title); font-size: 22px; letter-spacing: 0.05em;
+  border: 1px solid var(--line);
+}
+.lq-side.debit { color: var(--gold-soft); background: rgba(212, 176, 106, 0.08); }
+.lq-side.credit { color: var(--cinnabar-bright); background: rgba(194, 64, 47, 0.08); }
+.lq-input {
+  flex: 1; min-width: 0; height: 44px; border-radius: 10px; padding: 0 14px;
+  border: 1px solid var(--line); background: rgba(12, 9, 7, 0.6);
+  color: var(--moon); font-family: var(--font-body); font-size: 14px; letter-spacing: 0.02em;
+  outline: none; transition: border-color 0.2s, box-shadow 0.2s;
+}
+.lq-input:focus { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(212, 176, 106, 0.1); }
+.lq-input::placeholder { color: var(--moon-faint); font-size: 12.5px; }
+.lq-submit {
+  width: 100%; margin-top: 8px; padding: 14px; border-radius: 12px; cursor: pointer;
+  border: 1px solid var(--gold-dim); color: #1a130c; letter-spacing: 0.14em; font-size: 15px;
+  background: linear-gradient(160deg, var(--gold-soft), var(--gold-dim));
+  transition: transform 0.16s var(--ease-out-quart), box-shadow 0.2s;
+}
+.lq-submit:hover { box-shadow: 0 10px 24px rgba(212, 176, 106, 0.22); }
+.lq-submit:active { transform: scale(0.98); }
+.lq-feedback { margin-top: 18px; border-radius: 12px; padding: 16px 18px; display: none; }
+.lq-feedback.show { display: block; animation: rise-in 0.35s var(--ease-out-expo) both; }
+.lq-feedback.ok { background: rgba(90, 130, 74, 0.14); border: 1px solid rgba(140, 190, 110, 0.4); }
+.lq-feedback.no { background: rgba(194, 64, 47, 0.12); border: 1px solid rgba(194, 64, 47, 0.42); }
+.lq-fb-title { font-family: var(--font-title); font-size: 18px; letter-spacing: 0.08em; margin-bottom: 8px; }
+.lq-feedback.ok .lq-fb-title { color: #b9d69a; }
+.lq-feedback.no .lq-fb-title { color: var(--cinnabar-bright); }
+.lq-fb-ans { font-size: 13.5px; line-height: 1.9; color: var(--moon); }
+.lq-fb-ans .j-line { display: block; padding-left: 10px; border-left: 2px solid var(--line); margin: 4px 0; }
+.lq-fb-ans b.d { color: var(--gold-soft); font-weight: 500; }
+.lq-fb-ans b.c { color: var(--cinnabar-bright); font-weight: 500; }
+.lq-next {
+  display: block; width: 100%; margin-top: 16px; padding: 13px; border-radius: 12px; cursor: pointer;
+  border: 1px solid var(--gold); color: var(--gold-soft); letter-spacing: 0.12em; font-size: 15px;
+  background: rgba(212, 176, 106, 0.08); transition: background 0.2s;
+}
+.lq-next:hover { background: rgba(212, 176, 106, 0.16); }
+
+/* 完成页 */
+.ledger-done { text-align: center; animation: rise-in 0.6s var(--ease-out-expo) both; padding-top: 20px; }
+.ledger-done .ld-seal {
+  width: 84px; height: 84px; margin: 0 auto 22px; border: 2px solid var(--cinnabar); border-radius: 12px;
+  display: flex; align-items: center; justify-content: center; transform: rotate(-5deg);
+  color: var(--cinnabar-bright); font-family: var(--font-title); font-size: 30px; letter-spacing: 0.05em;
+  background: rgba(194, 64, 47, 0.08);
+}
+.ledger-done .ld-title { font-family: var(--font-title); font-size: 28px; color: var(--gold-soft); letter-spacing: 0.12em; }
+.ledger-done .ld-score { font-size: 15px; color: var(--moon-dim); margin: 14px 0 6px; }
+.ledger-done .ld-score b { color: var(--gold); font-size: 26px; font-family: var(--font-title); }
+.ledger-done .ld-comment { font-size: 14px; color: var(--moon-dim); line-height: 1.9; margin: 6px auto 26px; max-width: 420px; }
+.ld-btns { display: flex; gap: 12px; }
+.ld-btns button { flex: 1; padding: 13px; border-radius: 12px; cursor: pointer; font-size: 14px; letter-spacing: 0.1em; }
+.ld-again { border: 1px solid var(--gold); color: var(--gold-soft); background: rgba(212, 176, 106, 0.08); }
+.ld-back { border: 1px solid var(--line); color: var(--moon-dim); background: rgba(28, 22, 16, 0.5); }
+/* 东家谢意 · 剧情收尾 */
+.ledger-done .ld-kicker { font-size: 12px; letter-spacing: 0.32em; color: var(--gold-dim); margin-bottom: 6px; }
+.ledger-done .ld-narration { font-size: 13.5px; color: var(--moon-dim); line-height: 1.95; text-indent: 2em; margin: 8px auto 16px; max-width: 460px; text-align: left; }
+.ld-speech {
+  position: relative; text-align: left; max-width: 460px; margin: 0 auto;
+  padding: 20px 20px 18px 24px; border: 1px solid var(--line); border-radius: 14px;
+  background: linear-gradient(160deg, rgba(40, 31, 20, 0.55), rgba(20, 16, 11, 0.5));
+}
+.ld-speech::before { content: ""; position: absolute; left: 0; top: 16px; bottom: 16px; width: 3px; border-radius: 3px; background: linear-gradient(180deg, var(--gold), var(--cinnabar)); }
+.ld-speech p { font-size: 14px; color: var(--moon); line-height: 2; letter-spacing: 0.02em; margin: 0 0 12px; text-indent: 2em; }
+.ld-speech p:last-of-type { margin-bottom: 0; }
+.ld-speech p em { color: var(--gold-soft); font-style: normal; }
+.ld-sign { text-align: right; font-family: var(--font-title); font-size: 15px; color: var(--gold-dim); letter-spacing: 0.1em; margin-top: 14px; }
+.ledger-done .ld-comment { margin-top: 14px; margin-bottom: 24px; }
 </style>
+
+<!-- 云服务 SDK（CDN 形式，纯静态单页无构建步骤） -->
+<script src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-cloud-sdk@dev/lib/index.global.js"></script>
 </head>
 <body>
 
@@ -1536,12 +2346,23 @@ body.lock { overflow: hidden; }
   <section class="page active" id="view-home" aria-label="首页">
 
     <header class="site-header">
+      <button class="login-entry" id="loginEntry" type="button">登录</button>
       <h1 class="brand">跨越时空的知己</h1>
       <span class="brand-seal">跨时空知己</span>
       <p class="tagline">盈盈一水间，以 AI 破无言</p>
     </header>
 
-    <section class="hero" aria-label="时空漩涡中的古人剪影">
+    <!-- 灵魂知己人像（已完成测试后显示，替换下方 hero 剪影） -->
+    <section class="soulmate" id="soulmateHome" style="display:none;" aria-label="我的灵魂知己">
+      <div class="soulmate-halo"><div class="soulmate-avatar" id="soulmateHomeAvatar"></div></div>
+      <p class="soulmate-kicker" id="soulmateHomeKicker">你的灵魂知己是</p>
+      <h3 class="soulmate-name" id="soulmateHomeName"></h3>
+      <div class="soulmate-dynasty" id="soulmateHomeDynasty"></div>
+      <p class="soulmate-quote" id="soulmateHomeQuote"></p>
+      <button class="soulmate-invite" id="soulmateHomeInvite" type="button">时空若比邻 · 与知己谈心</button>
+    </section>
+
+    <section class="hero" id="heroSection" aria-label="时空漩涡中的古人剪影">
       <div class="hero-visual">
         <svg viewBox="0 0 720 520" role="img" aria-label="不同朝代的文人剪影在时空漩涡中交错">
           <defs>
@@ -1648,47 +2469,23 @@ body.lock { overflow: hidden; }
       </div>
     </section>
 
-    <section class="cta-wrap">
-      <button class="cta" id="cta" type="button">开启跨时空奇遇</button>
-      <p class="cta-hint">完成性格测试，寻找你的古代 <em>知己 / 恋人 / 死党 / 师徒</em> / ……</p>
+    <section class="cta-wrap" id="ctaWrap">
+      <button class="cta" id="cta" type="button">寻找灵魂知己</button>
+      <p class="cta-hint" id="ctaHint">答几问 · 寻一位跨越千古、与你灵魂相契的古人</p>
     </section>
 
     <section class="daily" aria-label="今日推荐名士">
       <div class="daily-head">
         <h2 class="daily-title">今日名士</h2>
-        <span class="daily-badge">每日一遇 · 苏轼</span>
+        <span class="daily-badge" id="dailyBadge">每日一遇</span>
       </div>
       <article class="daily-card">
-        <div class="daily-avatar">
-          <svg viewBox="0 0 120 120" role="img" aria-label="苏轼半身像">
-            <defs>
-              <radialGradient id="ava-bg" cx="50%" cy="40%" r="65%">
-                <stop offset="0%" stop-color="#241d2e" />
-                <stop offset="100%" stop-color="#0f0c13" />
-              </radialGradient>
-            </defs>
-            <rect width="120" height="120" fill="url(#ava-bg)" />
-            <circle cx="60" cy="44" r="26" fill="#efece2" opacity="0.07" />
-            <g fill="#1a141d">
-              <circle cx="60" cy="40" r="15" />
-              <path d="M60 24 L54 26 L54 30 L60 28 L66 30 L66 26 Z" fill="#1a141d" />
-              <path d="M34 96 C32 82 38 70 48 62 L60 58 C72 64 80 76 84 90 L86 96 Z" fill="#1a141d" />
-              <path d="M40 52 C46 48 52 48 58 52 L58 62 C52 58 46 58 40 62 Z" fill="#1a141d" />
-            </g>
-            <g fill="none" stroke="#d4b06a" stroke-opacity="0.7" stroke-width="1.2">
-              <circle cx="60" cy="40" r="15" />
-              <path d="M34 96 C32 82 38 70 48 62 L60 58 C72 64 80 76 84 90 L86 96" />
-            </g>
-          </svg>
-        </div>
+        <div class="daily-avatar" id="dailyAvatar"></div>
         <div class="daily-info">
-          <div class="daily-tags">
-            <span>北宋</span>
-            <span class="gold">豪放派</span>
-          </div>
-          <h3 class="daily-name">苏 轼</h3>
-          <p class="daily-quote">竹杖芒鞋轻胜马，谁怕？</p>
-          <p class="daily-sub">一蓑烟雨任平生 · 东坡居士</p>
+          <div class="daily-tags" id="dailyTags"></div>
+          <h3 class="daily-name" id="dailyName"></h3>
+          <p class="daily-quote" id="dailyQuote"></p>
+          <p class="daily-sub" id="dailySub"></p>
           <button class="chat-btn" id="chatBtn" type="button">找他聊聊</button>
         </div>
       </article>
@@ -1700,7 +2497,67 @@ body.lock { overflow: hidden; }
   <!-- ======================= 时空行馆 ======================= -->
   <section class="page" id="view-mates" aria-label="时空行馆">
     <div class="mates" id="matesContent">
-      <!-- 由 JS 动态渲染：未匹配引导 / 已匹配知己主页 -->
+      <header class="mates-hall-head">
+        <span class="mates-hall-kicker">时 空 行 馆</span>
+        <h2 class="mates-hall-title">行馆雅集</h2>
+        <p class="mates-hall-sub">雅事琳琅 · 随君所好</p>
+      </header>
+
+      <div class="mates-hall-list">
+        <button class="hall-card" data-act="ledger" type="button">
+          <span class="hall-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4 H20 V20 H4 Z"/><path d="M4 9 H20 M4 15 H20"/><circle cx="8" cy="6.5" r="1"/><circle cx="12" cy="6.5" r="1"/><circle cx="16" cy="6.5" r="1"/><circle cx="8" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="16" cy="12" r="1"/><circle cx="8" cy="17.5" r="1"/><circle cx="12" cy="17.5" r="1"/><circle cx="16" cy="17.5" r="1"/></svg></span>
+          <span class="hall-info">
+            <span class="hall-name">复式记账</span>
+            <span class="hall-desc">穿越账房 · 借借贷贷，替赵掌柜理清糊涂账</span>
+          </span>
+          <span class="hall-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6 L15 12 L9 18"/></svg></span>
+        </button>
+
+        <button class="hall-card" data-act="gallery" type="button">
+          <span class="hall-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5 C4 4.5 5 4 6 4 L12 5 L18 4 C19 4 20 4.5 20 5 L20 18 C20 18.5 19 19 18 19 L12 20 L6 19 C5 19 4 18.5 4 18 Z"/><path d="M12 5 L12 20"/><path d="M8.5 9 L8.5 14 M11.5 9 L11.5 14 M14.5 9 L14.5 14"/></svg></span>
+          <span class="hall-info">
+            <span class="hall-name">名士录</span>
+            <span class="hall-desc">群贤毕至 · 一览千古风流人物</span>
+          </span>
+          <span class="hall-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6 L15 12 L9 18"/></svg></span>
+        </button>
+
+        <button class="hall-card" data-act="feihua" type="button">
+          <span class="hall-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5 H20 V19 H4 Z M8 9 H16 M8 13 H13"/><path d="M12 19 L12 21 M9 21 H15"/></svg></span>
+          <span class="hall-info">
+            <span class="hall-name">飞花令</span>
+            <span class="hall-desc">曲水流觞 · 以字为令，对诗接招</span>
+          </span>
+          <span class="hall-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6 L15 12 L9 18"/></svg></span>
+        </button>
+
+        <button class="hall-card" data-act="feast" type="button">
+          <span class="hall-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3 C6 3 5 5 5 7 C5 8 6 9 7 9 L8 9 C8 9 8 12 7 14 L5 21 L13 21 L11 14 C10 12 10 9 10 9 L11 9 C12 9 13 8 13 7 C13 5 12 3 9 3 Z"/><path d="M12.5 7 L17 7 C18 7 19 8 19 9 C19 10 18 10.5 17 10.5"/></svg></span>
+          <span class="hall-info">
+            <span class="hall-name">赴酒局</span>
+            <span class="hall-desc">把酒言欢 · 择景共饮，谈古论今</span>
+          </span>
+          <span class="hall-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6 L15 12 L9 18"/></svg></span>
+        </button>
+
+        <button class="hall-card" data-act="baihua" type="button">
+          <span class="hall-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 8.8 C12 5 8 5 8 8.8 C8 11 10 12 12 12 C14 12 16 11 16 8.8 C16 5 12 5 12 8.8 Z"/><path d="M12 15.2 C12 19 16 19 16 15.2 C16 13 14 12 12 12 C10 12 8 13 8 15.2 C8 19 12 19 12 15.2 Z"/></svg></span>
+          <span class="hall-info">
+            <span class="hall-name">百花宴</span>
+            <span class="hall-desc">葳蕤生光 · 斗百草对名，如切如磋</span>
+          </span>
+          <span class="hall-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6 L15 12 L9 18"/></svg></span>
+        </button>
+
+        <button class="hall-card" data-act="dynasty" type="button">
+          <span class="hall-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6 C6 4.5 8 4.5 10 6 C12 7.5 14 7.5 16 6 C17.5 5 19 5 20 5.5 L20 18 C19 17.5 17.5 17.5 16 18.5 C14 20 12 20 10 18.5 C8 17 6 17 4 18.5 Z"/><path d="M4 6 L4 18.5 M10 6 L10 18.5 M20 5.5 L20 18"/></svg></span>
+          <span class="hall-info">
+            <span class="hall-name">穿越朝代</span>
+            <span class="hall-desc">山河舆图 · 择一朝一代，认都城要津</span>
+          </span>
+          <span class="hall-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6 L15 12 L9 18"/></svg></span>
+        </button>
+      </div>
     </div>
   </section>
 
@@ -1726,6 +2583,9 @@ body.lock { overflow: hidden; }
         </div>
         <div class="guide-tech">
           <p>古诗云：<em>“盈盈一水间，脉脉不得语”</em>，那是牛郎织女隔着星河的无奈。本项目试图用 AI 技术填平这条星河，让你不再单向仰望，而是能与千年前的文人跨越时空，把酒言欢、有言有语。</p>
+          <p><em>作者手记</em>　我总觉得，现代人离自然太远了——网上所谓的「亲近大自然」，到头来不过清一色地拍照、野餐，鲜有人真正去认识脚下的一草一木。反观古人，<em>《红楼梦》</em>里斗百草、结海棠诗社，电视剧<em>《兰香如故》</em>中许兰香玩草卜，那乐趣原是与自然融为一体的，不浮躁，乐中自有一份清净闲适。这也是我设下<em>「百花宴」</em>与<em>「飞花令」</em>的由头。</p>
+          <p>我于是想搭一座跨越时空的所在，还原几处古人的光景，让今人也能一窥古人打发时光的小游戏——一来，愿借此传播中国优秀传统文化，让你亲身体验一回<em>中式美学</em>；二来，「传承」二字，先要连接代际、有所沟通，因而有了与你心心相契的<em>「古代知己」</em>；三来，又赶上当下「穿越」之风，便设了<em>「朝代穿越」</em>，择一朝代、认其都城要津；末了，作为现代人，总该给古人带些现代的方法当「见面礼」，于是凭着我会计的本行，添了一栏<em>「复式记账」</em>，替古人的账房厘清糊涂账。</p>
+          <p>其余种种，仍在一笔一画地添着。愿你常来，看它枝繁叶茂。</p>
         </div>
       </section>
 
@@ -1743,22 +2603,29 @@ body.lock { overflow: hidden; }
           <div class="guide-step">
             <span class="guide-step-node">壹</span>
             <div class="guide-step-body">
-              <p class="guide-step-title">踏入时空之门</p>
-              <p class="guide-step-desc">在首页点击 <em>『开启跨时空奇遇』</em>，命运之轮开始转动。</p>
+              <p class="guide-step-title">寻找灵魂知己</p>
+              <p class="guide-step-desc">在首页点击 <em>『寻找灵魂知己』</em>，先留下一个雅号，再答几问（甲乙丙丁任择其一），让千年之前的知己听见你的心弦。</p>
             </div>
           </div>
           <div class="guide-step">
             <span class="guide-step-node">贰</span>
             <div class="guide-step-body">
-              <p class="guide-step-title">完成灵魂契合度测试</p>
-              <p class="guide-step-desc">完成 <em>5 道</em> 基于 MBTI 与大五人格改良的 <em>『灵魂契合度测试』</em>，让千年之前的知己听见你的心弦。</p>
+              <p class="guide-step-title">命中注定的相逢</p>
+              <p class="guide-step-desc">系统为你匹配 <em>性格最契合的古代名士</em>，你便可在首页与他相见，随时 <em>跨越时空谈心</em>。</p>
             </div>
           </div>
           <div class="guide-step">
             <span class="guide-step-node">叁</span>
             <div class="guide-step-body">
-              <p class="guide-step-title">命中注定的相逢</p>
-              <p class="guide-step-desc">系统将通过大语言模型（LLM）的语义分析，为你匹配 <em>性格最契合的古代名士</em>。</p>
+              <p class="guide-step-title">携手穿越</p>
+              <p class="guide-step-desc">相逢之后，你可 <em>穿越到知己所在的朝代</em>、认其都城要津；亦可 <em>携知己穿越到你想去的朝代</em>，择一朝代，闯关识城。</p>
+            </div>
+          </div>
+          <div class="guide-step">
+            <span class="guide-step-node">肆</span>
+            <div class="guide-step-body">
+              <p class="guide-step-title">入时空行馆</p>
+              <p class="guide-step-desc">还可直入 <em>时空行馆</em>：穿越朝代、飞花令、赴酒局、百花宴、名士录、复式记账，雅事琳琅任君所好。</p>
             </div>
           </div>
         </div>
@@ -1801,18 +2668,6 @@ body.lock { overflow: hidden; }
               <p class="guide-rule-desc">试着在聊天框里对他们说 <em>“我们去喝酒吧”</em>，或许会触发隐藏的 <em>飞花令</em> 玩法。</p>
             </div>
           </div>
-          <div class="guide-rule">
-            <span class="guide-rule-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="4" y="3" width="16" height="18" rx="2" />
-                <path d="M8 8 H16 M8 12 H16 M8 16 H12" />
-              </svg>
-            </span>
-            <div class="guide-step-body">
-              <p class="guide-rule-title">财会跨服</p>
-              <p class="guide-rule-desc">作为现代财会学子，若遇到古人抱怨算账难，不妨向他们科普一下 <em>「复式记账法」</em>。</p>
-            </div>
-          </div>
         </div>
       </section>
 
@@ -1846,6 +2701,7 @@ body.lock { overflow: hidden; }
   <!-- ======================= 名士录 ======================= -->
   <section class="page" id="view-gallery" aria-label="名士录">
     <header class="page-head">
+      <button class="page-back" data-goto="mates" type="button" aria-label="返回时空行馆">‹ 返回行馆</button>
       <h2 class="page-title">名士录</h2>
       <p class="page-sub">共 <b id="galleryCount">0</b> 位古代知己 · 按朝代分组</p>
     </header>
@@ -1862,6 +2718,12 @@ body.lock { overflow: hidden; }
       <button type="button" class="search-clear" id="searchClear" aria-label="清除搜索">×</button>
     </div>
 
+    <button class="gallery-quiz-entry" id="galleryQuizEntry" type="button">
+      <span class="gallery-quiz-entry-icon">✦</span>
+      <span class="gallery-quiz-entry-text">灵魂契合度测试 · 测测谁是你的灵魂知己</span>
+      <span class="hall-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6 L15 12 L9 18"/></svg></span>
+    </button>
+
     <div class="gallery" id="galleryList"></div>
 
     <div class="empty" id="galleryEmpty" hidden>
@@ -1875,6 +2737,35 @@ body.lock { overflow: hidden; }
     </div>
   </section>
 
+</div>
+
+<!-- ======================= 朝代选择（全屏覆盖） ======================= -->
+<div id="dynastyPage" aria-label="选择朝代">
+  <div class="dynasty-inner">
+    <header class="feast-header">
+      <button class="feast-back" id="dynastyBack" type="button" aria-label="返回">‹ 返回</button>
+      <h2 class="feast-title">选择朝代</h2>
+      <div class="feast-header-spacer" aria-hidden="true"></div>
+    </header>
+    <div class="dynasty-body">
+      <p class="dynasty-subtitle">欲往何处穿越？择一朝代，答对其都会要津，方可踏入行馆。</p>
+      <div class="dynasty-list" id="dynastyList"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ======================= 城市点选闯关（全屏覆盖） ======================= -->
+<div id="cityPage" aria-label="认都城">
+  <div class="city-inner">
+    <header class="feast-header">
+      <button class="feast-back" id="cityBack" type="button" aria-label="返回">‹ 返回</button>
+      <h2 class="feast-title" id="cityTitle">认都城</h2>
+      <div class="feast-header-spacer" aria-hidden="true"></div>
+    </header>
+    <div class="city-body" id="cityBody">
+      <!-- 由 JS 渲染：SVG 舆图 + 城市点位 + 提示 -->
+    </div>
+  </div>
 </div>
 
 <!-- 底部导航栏 -->
@@ -1895,14 +2786,6 @@ body.lock { overflow: hidden; }
       <path d="M16 13.6 C18.8 13.9 20.5 15.8 20.5 19" />
     </svg>
     <span>时空行馆</span>
-  </a>
-  <a class="tab" data-tab="gallery" href="#" role="button">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M4 5 C4 4.5 5 4 6 4 L12 5 L18 4 C19 4 20 4.5 20 5 L20 18 C20 18.5 19 19 18 19 L12 20 L6 19 C5 19 4 18.5 4 18 Z" />
-      <path d="M12 5 L12 20" />
-      <path d="M8.5 9 L8.5 14 M11.5 9 L11.5 14 M14.5 9 L14.5 14" />
-    </svg>
-    <span>名士录</span>
   </a>
   <a class="tab" data-tab="about" href="#" role="button">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
@@ -1947,6 +2830,48 @@ body.lock { overflow: hidden; }
     </header>
     <div class="feast-body" id="feastBody">
       <!-- 由 JS 渲染：第一层场景 / 第二层玩法 / 飞花令 / 自主作诗 -->
+    </div>
+  </div>
+</div>
+
+<!-- 复式记账 · 丰乐楼账房（全屏覆盖） -->
+<div id="ledgerPage" aria-label="复式记账·丰乐楼账房">
+  <div class="ledger-inner">
+    <header class="ledger-header">
+      <button class="ledger-back" id="ledgerBack" type="button" aria-label="返回">‹ 返回</button>
+      <h2 class="ledger-title" id="ledgerTitle">丰乐楼账房</h2>
+      <button class="ledger-help-btn" id="ledgerHelpBtn" type="button" aria-label="账房须知">?</button>
+    </header>
+    <!-- 右上角小方框：货币单位 + 古今科目对照 -->
+    <div class="ledger-help-pop" id="ledgerHelpPop">
+      <h4>账房须知</h4>
+      <div class="lhp-sub">入账之前，先明钱制与科目</div>
+      <div class="lhp-sec">货 币</div>
+      <p class="lhp-note">为便于做账，统一以 <em>「贯」</em> 为单位：<br />1 贯 = 1000 文；白银 1 两 ≈ 1 贯。</p>
+      <div class="lhp-sec">古今科目对照</div>
+      <table class="lhp-table">
+        <thead><tr><th>账房叫法</th><th>会计科目</th><th>类别</th></tr></thead>
+        <tbody>
+          <tr><td>钱柜现钱</td><td class="acc">库存现金</td><td class="cat">资产</td></tr>
+          <tr><td>钱庄寄存</td><td class="acc">银行存款</td><td class="cat">资产</td></tr>
+          <tr><td>客人挂账</td><td class="acc">应收账款</td><td class="cat">资产</td></tr>
+          <tr><td>先付的订钱</td><td class="acc">预收账款</td><td class="cat">负债</td></tr>
+          <tr><td>米面鱼肉酒水</td><td class="acc">原材料</td><td class="cat">资产</td></tr>
+          <tr><td>桌椅灶具店面</td><td class="acc">固定资产</td><td class="cat">资产</td></tr>
+          <tr><td>欠货主货款</td><td class="acc">应付账款</td><td class="cat">负债</td></tr>
+          <tr><td>欠钱庄债款</td><td class="acc">短期借款</td><td class="cat">负债</td></tr>
+          <tr><td>东家本钱</td><td class="acc">实收资本</td><td class="cat">权益</td></tr>
+          <tr><td>酒菜收入</td><td class="acc">主营业务收入</td><td class="cat">收入</td></tr>
+          <tr><td>售出食材本钱</td><td class="acc">主营业务成本</td><td class="cat">费用</td></tr>
+          <tr><td>房租工钱柴火</td><td class="acc">管理费用</td><td class="cat">费用</td></tr>
+          <tr><td>借款利息</td><td class="acc">财务费用</td><td class="cat">费用</td></tr>
+          <tr><td>本年盈亏</td><td class="acc">本年利润</td><td class="cat">权益</td></tr>
+        </tbody>
+      </table>
+      <p class="lhp-note" style="margin-top:12px;">记账口诀：<em>有借必有贷，借贷必相等。</em></p>
+    </div>
+    <div class="ledger-body" id="ledgerBody">
+      <!-- 由 JS 渲染：引子页 / 答题页 / 完成页 -->
     </div>
   </div>
 </div>
@@ -2003,10 +2928,47 @@ body.lock { overflow: hidden; }
     <p class="result-comment" id="resultComment"></p>
     <p class="result-quote" id="resultQuote"></p>
     <div class="result-actions">
+      <button class="result-cross-btn" id="resultCrossDynastyBtn" type="button">穿越到 TA 的朝代 · 识都城</button>
+      <button class="result-cross-btn secondary" id="resultCrossChooseBtn" type="button">携知己穿越到我想去的朝代</button>
       <button class="result-chat-btn" id="resultChatBtn" type="button">立刻去找 TA 聊天</button>
       <button class="result-retry" id="resultRetry" type="button">重新测试</button>
+      <button class="result-back" id="resultBack" type="button">返回首页</button>
     </div>
     <p class="result-foot">盈盈一水间，今夕已得语。跨越千年，TA 终于听见了你的声音。</p>
+  </div>
+</div>
+
+<!-- 手机号登录遮罩 -->
+<div id="loginPage" aria-label="手机号登录">
+  <div class="login-card">
+    <button class="login-close" id="loginClose" type="button" aria-label="关闭">×</button>
+    <span class="login-seal">跨时空知己</span>
+    <h2 class="login-title">缘起 · 以号入世</h2>
+    <p class="login-sub">用手机号登录，把你的知己与心事都妥善安放</p>
+
+    <div class="login-form">
+      <label class="login-field">
+        <span class="login-label">手机号</span>
+        <input type="tel" id="loginPhone" class="login-input" placeholder="请输入 11 位手机号" maxlength="11" autocomplete="tel" />
+        <span class="login-error" id="loginPhoneError"></span>
+      </label>
+
+      <label class="login-field">
+        <span class="login-label">验证码</span>
+        <div class="login-code-row">
+          <input type="text" id="loginCode" class="login-input login-code-input" placeholder="6 位验证码" maxlength="6" inputmode="numeric" autocomplete="one-time-code" />
+          <button class="login-code-btn" id="loginSendCode" type="button">获取验证码</button>
+        </div>
+        <span class="login-error" id="loginCodeError"></span>
+      </label>
+
+      <button class="login-submit" id="loginSubmit" type="button">登录 / 注册</button>
+
+      <div class="login-user" id="loginUserBar" style="display:none;">
+        <span class="login-user-text" id="loginUserText"></span>
+        <button class="login-logout" id="loginLogout" type="button">退出登录</button>
+      </div>
+    </div>
   </div>
 </div>
 
@@ -2025,6 +2987,269 @@ body.lock { overflow: hidden; }
 
 (function () {
   'use strict';
+
+  /* ==========================================================================
+     云服务：手机号登录 + 云端数据（灵魂知己 / 聊天记录）
+     用 publicConfig 初始化 cloud 客户端（endpoint / oauthRelayBaseUrl / publishableKey）
+     ========================================================================== */
+  var cloud = null;
+  var CLOUD_READY = false;
+  try {
+    if (window.WorkBuddyCloud && window.WorkBuddyCloud.createWorkBuddyCloud) {
+      cloud = window.WorkBuddyCloud.createWorkBuddyCloud({
+        endpoint: 'https://kuashikong-zhiji.app.workbuddy.host',
+        oauthRelayBaseUrl: 'https://www.workbuddy.cn/v2/as/genie-baas/oauth',
+        publishableKey: 'wbpk_m9J6jogEC0TBkM0zCRcHCr_zokis273lwlJe1q3298rjzwtYrJ5KYQP'
+      });
+      CLOUD_READY = true;
+    } else {
+      console.warn('[跨时空知己] 云服务 SDK 未加载，登录与云端保存不可用');
+    }
+  } catch (e) {
+    console.warn('[跨时空知己] 云服务初始化失败:', e);
+  }
+
+  /* 当前登录用户（内存缓存） */
+  var cloudUser = null;
+  var pendingOtp = null;   // { phone, verificationId, isExistingUser }
+
+  /* ==========================================================================
+     登录界面 + 云端会话
+     ========================================================================== */
+  var loginPage = document.getElementById('loginPage');
+  var loginPhone = document.getElementById('loginPhone');
+  var loginCode = document.getElementById('loginCode');
+  var loginSendCode = document.getElementById('loginSendCode');
+  var loginSubmit = document.getElementById('loginSubmit');
+  var loginClose = document.getElementById('loginClose');
+  var loginPhoneError = document.getElementById('loginPhoneError');
+  var loginCodeError = document.getElementById('loginCodeError');
+  var loginUserBar = document.getElementById('loginUserBar');
+  var loginUserText = document.getElementById('loginUserText');
+  var loginLogout = document.getElementById('loginLogout');
+  var loginEntry = document.getElementById('loginEntry');
+
+  var codeTimer = null;
+
+  function openLogin() {
+    loginPage.classList.add('open');
+    document.body.classList.add('lock');
+    renderLoginUserBar();
+    if (cloudUser) { loginSubmit.style.display = 'none'; loginUserBar.style.display = 'block'; }
+    else { loginSubmit.style.display = ''; loginUserBar.style.display = 'none'; }
+    setTimeout(function () { if (!cloudUser) loginPhone.focus(); }, 80);
+  }
+  function closeLogin() {
+    loginPage.classList.remove('open');
+    document.body.classList.remove('lock');
+  }
+
+  /* 登录后刷新登录态 UI（右上角入口 + 登录框内用户栏） */
+  function renderLoginUserBar() {
+    if (cloudUser) {
+      loginEntry.textContent = getYaHao() || '已登录';
+      loginEntry.classList.add('on');
+      loginUserText.textContent = '已以 ' + maskPhone(cloudUser.phone || '') + ' 登录';
+    } else {
+      loginEntry.textContent = '登录';
+      loginEntry.classList.remove('on');
+    }
+  }
+
+  function maskPhone(p) {
+    if (!p || p.length < 7) return p || '';
+    return p.slice(0, 3) + '****' + p.slice(-4);
+  }
+
+  /* 获取验证码 */
+  function sendLoginCode() {
+    var phone = loginPhone.value.trim();
+    loginPhoneError.textContent = '';
+    loginCodeError.textContent = '';
+    if (!/^1\d{10}$/.test(phone)) {
+      loginPhoneError.textContent = '请输入正确的 11 位手机号';
+      return;
+    }
+    if (!CLOUD_READY || !cloud) {
+      loginPhoneError.textContent = '云服务未就绪，请稍后再试';
+      return;
+    }
+    loginSendCode.disabled = true;
+    cloud.auth.sendOtp({ phone: phone }).then(function (res) {
+      if (res.error) {
+        loginPhoneError.textContent = res.error.message || '发送失败，请重试';
+        loginSendCode.disabled = false;
+        return;
+      }
+      pendingOtp = { phone: phone, verificationId: res.data.verificationId, isExistingUser: res.data.isExistingUser };
+      // 60 秒倒计时
+      var left = 60;
+      loginSendCode.textContent = left + 's 后重发';
+      codeTimer = setInterval(function () {
+        left--;
+        if (left <= 0) {
+          clearInterval(codeTimer);
+          loginSendCode.textContent = '获取验证码';
+          loginSendCode.disabled = false;
+        } else {
+          loginSendCode.textContent = left + 's 后重发';
+        }
+      }, 1000);
+      showToast('验证码已发送，请查收短信');
+    });
+  }
+
+  /* 提交登录/注册 */
+  function submitLogin() {
+    var phone = loginPhone.value.trim();
+    var code = loginCode.value.trim();
+    loginCodeError.textContent = '';
+    if (!pendingOtp || pendingOtp.phone !== phone) {
+      loginCodeError.textContent = '请先获取当前手机号的验证码';
+      return;
+    }
+    if (!/^\d{4,6}$/.test(code)) {
+      loginCodeError.textContent = '请输入正确的验证码';
+      return;
+    }
+    if (!CLOUD_READY || !cloud) {
+      loginCodeError.textContent = '云服务未就绪，请稍后再试';
+      return;
+    }
+    loginSubmit.disabled = true;
+    cloud.auth.verifyOtp({
+      phone: pendingOtp.phone,
+      verificationId: pendingOtp.verificationId,
+      isExistingUser: pendingOtp.isExistingUser,
+      token: code
+    }).then(function (res) {
+      loginSubmit.disabled = false;
+      if (res.error) {
+        loginCodeError.textContent = res.error.message || '验证失败，请重试';
+        return;
+      }
+      pendingOtp = null;
+      cloudUser = res.data.user || null;
+      renderLoginUserBar();
+      showToast('登录成功');
+      // 登录后拉取云端灵魂知己，刷新首页
+      onLoggedIn();
+    });
+  }
+
+  /* 检查并恢复会话（页面加载时调用） */
+  function restoreCloudSession() {
+    if (!CLOUD_READY || !cloud) return;
+    cloud.auth.getSession().then(function (res) {
+      if (!res.error && res.data && res.data.user) {
+        cloudUser = res.data.user;
+        renderLoginUserBar();
+        onLoggedIn();
+      }
+    });
+  }
+
+  /* 登录成功后的收尾：从云端拉取灵魂知己，刷新首页/名士录 */
+  function onLoggedIn() {
+    loadProfileFromCloud().then(function (profile) {
+      if (profile && profile.soulmate_name) {
+        // 云端有灵魂知己：同步到本地并刷新界面
+        var poet = findPoet(profile.soulmate_name);
+        if (poet) {
+          saveMatch(poet);
+          if (profile.yahao) saveYaHao(profile.yahao);
+        }
+      } else if (getMatch().hasMatched) {
+        // 本地有但云端没有：回填云端
+        saveProfileToCloud();
+      }
+      renderHomeSoulmate();
+      renderGalleryPin();
+    });
+  }
+
+  /* 退出登录 */
+  function logout() {
+    if (cloud && cloud.auth && cloud.auth.signOut) {
+      cloud.auth.signOut().then(function () {
+        cloudUser = null;
+        renderLoginUserBar();
+        renderHomeSoulmate();
+        renderGalleryPin();
+        showToast('已退出登录');
+      });
+    }
+  }
+
+  loginEntry.addEventListener('click', openLogin);
+  loginClose.addEventListener('click', closeLogin);
+  loginSendCode.addEventListener('click', sendLoginCode);
+  loginSubmit.addEventListener('click', submitLogin);
+  loginLogout.addEventListener('click', logout);
+  loginPhone.addEventListener('input', function () { loginPhoneError.textContent = ''; });
+  loginCode.addEventListener('input', function () { loginCodeError.textContent = ''; });
+
+  /* ==========================================================================
+     云端数据层：灵魂知己（user_profiles） + 聊天记录（chat_messages）
+     ========================================================================== */
+  /* 保存灵魂知己 / 雅号到云端（登录后调用） */
+  function saveProfileToCloud() {
+    if (!CLOUD_READY || !cloud || !cloudUser) return Promise.resolve(null);
+    var match = getMatch();
+    var yh = getYaHao();
+    var soulmateName = match.hasMatched ? match.poetName : null;
+    var soulmateAvatar = match.hasMatched ? (match.avatarKey || '') : null;
+
+    // 先查是否已有记录
+    return cloud.database.from('user_profiles').select('id').maybeSingle().then(function (r) {
+      if (r.error) { console.warn('[跨时空知己] 查询云端资料失败:', r.error.message); return null; }
+      if (r.data) {
+        // 已存在 → 更新
+        return cloud.database.from('user_profiles')
+          .update({ yahao: yh, soulmate_name: soulmateName, soulmate_avatar: soulmateAvatar })
+          .eq('id', r.data.id)
+          .then(function (u) { return u.error ? null : r.data.id; });
+      } else {
+        // 不存在 → 插入
+        return cloud.database.from('user_profiles')
+          .insert({ yahao: yh, soulmate_name: soulmateName, soulmate_avatar: soulmateAvatar })
+          .select()
+          .then(function (ins) { return ins.error ? null : (ins.data && ins.data[0] ? ins.data[0].id : null); });
+      }
+    });
+  }
+
+  /* 从云端读取灵魂知己 */
+  function loadProfileFromCloud() {
+    if (!CLOUD_READY || !cloud || !cloudUser) return Promise.resolve(null);
+    return cloud.database.from('user_profiles').select('*').maybeSingle().then(function (r) {
+      if (r.error) { console.warn('[跨时空知己] 读取云端资料失败:', r.error.message); return null; }
+      return r.data || null;
+    });
+  }
+
+  /* 保存一条聊天记录到云端 */
+  function saveChatToCloud(poetName, role, content) {
+    if (!CLOUD_READY || !cloud || !cloudUser) return;
+    cloud.database.from('chat_messages')
+      .insert({ poet_name: poetName, role: role, content: content })
+      .then(function (r) {
+        if (r.error) console.warn('[跨时空知己] 保存聊天记录失败:', r.error.message);
+      });
+  }
+
+  /* 读取某位知己的云端聊天记录（按时间正序） */
+  function loadChatFromCloud(poetName) {
+    if (!CLOUD_READY || !cloud || !cloudUser) return Promise.resolve([]);
+    return cloud.database.from('chat_messages')
+      .select('role, content')
+      .eq('poet_name', poetName)
+      .order('id', { ascending: true })
+      .then(function (r) {
+        if (r.error) { console.warn('[跨时空知己] 读取聊天记录失败:', r.error.message); return []; }
+        return r.data || [];
+      });
+  }
 
   /* ---------- 星空生成 ---------- */
   var starsWrap = document.getElementById('stars');
@@ -2079,6 +3304,10 @@ body.lock { overflow: hidden; }
     Object.keys(pageEls).forEach(function (k) {
       pageEls[k].classList.toggle('active', k === key);
     });
+    // 切回首页时刷新灵魂知己人像（确保完成测试后能立即看到知己）
+    if (key === 'home') {
+      renderHomeSoulmate();
+    }
     // 切换到时空行馆/名士录时刷新动态内容（读取 localStorage 并更新 DOM）
     if (key === 'mates') {
       var m = getMatch();
@@ -2149,72 +3378,38 @@ body.lock { overflow: hidden; }
     return yh + '，' + msg;
   }
 
-  /* 渲染知己阁：未匹配 → 引导；已匹配 → 知己主页 */
+  /* 渲染时空行馆：绑定三个功能入口的点击事件（HTML 已静态写好） */
   function renderMates() {
     if (!matesContent) return;
-    var match = getMatch();
+    var cards = matesContent.querySelectorAll('.hall-card');
+    if (!cards.length) return;
 
-    if (!match.hasMatched || !match.poetName) {
-      matesContent.innerHTML =
-        '<div class="mates-empty">' +
-          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">' +
-            '<circle cx="9" cy="8" r="3.2" />' +
-            '<path d="M3.5 19 C3.5 15.5 5.8 13.5 9 13.5 C12.2 13.5 14.5 15.5 14.5 19" />' +
-            '<circle cx="17" cy="9" r="2.4" />' +
-            '<path d="M16 13.6 C18.8 13.9 20.5 15.8 20.5 19" />' +
-          '</svg>' +
-          '<h3>时空行馆</h3>' +
-          '<p>你尚未寻得知己，点击下方按钮去完成灵魂测试吧</p>' +
-          '<button class="chat-btn" id="matesGoQuiz" type="button">去完成灵魂测试</button>' +
-        '</div>';
-      var goBtn = matesContent.querySelector('#matesGoQuiz');
-      if (goBtn) goBtn.addEventListener('click', function () {
-        if (getYaHao()) openQuiz();
-        else openYahao();
-      });
-      return;
-    }
+    // 已绑定标记，避免重复绑定事件
+    if (matesContent.getAttribute('data-bound') === '1') return;
+    matesContent.setAttribute('data-bound', '1');
 
-    var poet = findPoet(match.poetName);
-    if (!poet) poet = findPoet('苏轼');
-    var av = avatarHtml(poet.avatar, poet.name);
-    var greeting = makeGreeting(poet);
-
-    matesContent.innerHTML =
-      '<div class="mates-hero">' +
-        '<div class="mates-avatar"><div class="mates-avatar-inner">' + av + '</div></div>' +
-        '<h2 class="mates-name">' + esc(poet.name) + '</h2>' +
-        '<span class="mates-dynasty">' + esc(poet.dynasty) + '</span>' +
-        '<p class="mates-greeting">' + esc(greeting) + '</p>' +
-      '</div>' +
-      '<div class="mates-actions">' +
-        '<button class="mates-action" data-act="feast" type="button">' +
-          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3 C6 3 5 5 5 7 C5 8 6 9 7 9 L8 9 C8 9 8 12 7 14 L5 21 L13 21 L11 14 C10 12 10 9 10 9 L11 9 C12 9 13 8 13 7 C13 5 12 3 9 3 Z"/><path d="M12.5 7 L17 7 C18 7 19 8 19 9 C19 10 18 10.5 17 10.5"/></svg>' +
-          '<span>赴酒局</span>' +
-        '</button>' +
-        '<button class="mates-action" data-act="account" type="button">' +
-          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8 H16 M8 12 H16 M8 16 H12"/></svg>' +
-          '<span>帮古人做账</span>' +
-        '</button>' +
-        '<button class="mates-action" data-act="gift" type="button">' +
-          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M12 10 V20 M4 10 H20 M12 10 C11 7 9.5 5 8 5 C6.5 5 6 6.5 6.8 7.8 C7.6 9.1 10 10 12 10 Z M12 10 C13 7 14.5 5 16 5 C17.5 5 18 6.5 17.2 7.8 C16.4 9.1 14 10 12 10 Z"/></svg>' +
-          '<span>赠送信物</span>' +
-        '</button>' +
-        '<button class="mates-action" data-act="chat" type="button">' +
-          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 10 H16 M8 14 H13"/><path d="M21 12 C21 16.5 17.5 19 12 19 C10.6 19 9.3 18.7 8.2 18.2 L4 20 L5.3 16.2 C3.6 15 2.5 13.6 2.5 12 C2.5 7.5 6 5 12 5 C17.5 5 21 7.5 21 12 Z"/></svg>' +
-          '<span>闲谈</span>' +
-        '</button>' +
-      '</div>';
-
-    matesContent.querySelectorAll('.mates-action').forEach(function (btn) {
+    cards.forEach(function (btn) {
       btn.addEventListener('click', function () {
         var act = btn.getAttribute('data-act');
-        if (act === 'chat') { openChat(poet); }
+        var poet = getCurrentPoet();
+        if (act === 'feihua') { openFeihua(poet); }
         else if (act === 'feast') { openFeast(poet); }
-        else if (act === 'account') { showToast('财会副本开发中，敬请期待！'); }
-        else if (act === 'gift') { showToast('信物系统开发中'); }
+        else if (act === 'baihua') { openBaihua(poet); }
+        else if (act === 'gallery') { switchPage('gallery'); }
+        else if (act === 'ledger') { openLedger(); }
+        else if (act === 'dynasty') { openDynasty(); }
       });
     });
+  }
+
+  /* 获取当前知己（未匹配则回退苏轼） */
+  function getCurrentPoet() {
+    var match = getMatch();
+    if (match.hasMatched && match.poetName) {
+      var p = findPoet(match.poetName);
+      if (p) return p;
+    }
+    return findPoet('苏轼');
   }
 
   /* 渲染名士录置顶知己卡片 */
@@ -2245,6 +3440,57 @@ body.lock { overflow: hidden; }
     galleryPin.querySelector('#pinCard').addEventListener('click', function () {
       openChat(poet);
     });
+  }
+
+  /* 渲染首页灵魂知己人像：已匹配则替换 hero 剪影，邀请聊天 */
+  /* 首页 CTA 模式：是否已匹配（决定按钮是「开启测试」还是「去找 TA 聊天」） */
+  var homeChatMode = false;
+  var homeChatPoet = null;
+
+  function renderHomeSoulmate() {
+    var soulmateHome = document.getElementById('soulmateHome');
+    var heroSection = document.getElementById('heroSection');
+    if (!soulmateHome || !heroSection) return;
+
+    var ctaWrap = document.getElementById('ctaWrap');
+
+    var match = getMatch();
+    if (!match.hasMatched || !match.poetName) {
+      soulmateHome.style.display = 'none';
+      heroSection.style.display = '';
+      // 未匹配：恢复「开启跨时空奇遇」测试入口
+      homeChatMode = false;
+      homeChatPoet = null;
+      if (ctaWrap) ctaWrap.style.display = '';
+      return;
+    }
+    var poet = findPoet(match.poetName);
+    if (!poet) {
+      soulmateHome.style.display = 'none';
+      heroSection.style.display = '';
+      homeChatMode = false;
+      homeChatPoet = null;
+      if (ctaWrap) ctaWrap.style.display = '';
+      return;
+    }
+
+    var yh = getYaHao();
+    document.getElementById('soulmateHomeKicker').textContent = (yh ? yh + '，' : '') + '你的灵魂知己是';
+    document.getElementById('soulmateHomeAvatar').innerHTML = avatarHtml(poet.avatar, poet.name);
+    document.getElementById('soulmateHomeName').textContent = poet.name;
+    document.getElementById('soulmateHomeDynasty').textContent = poet.dynasty;
+    document.getElementById('soulmateHomeQuote').textContent = poet.quote || '';
+
+    soulmateHome.style.display = '';
+    heroSection.style.display = 'none';
+
+    // 已匹配：隐藏「开启测试」CTA，灵魂知己人像区自带的「去找 TA 聊天」按钮承担进入聊天职责
+    homeChatMode = true;
+    homeChatPoet = poet;
+    if (ctaWrap) ctaWrap.style.display = 'none';
+
+    var invite = document.getElementById('soulmateHomeInvite');
+    invite.onclick = function () { openChat(poet); };
   }
 
   function renderGallery() {
@@ -2452,7 +3698,9 @@ body.lock { overflow: hidden; }
     if (role === 'bot') {
       row.innerHTML = '<div class="msg-avatar">' + avatarHtml(currentAvatar, currentName) + '</div><div class="msg-bubble">' + esc(text) + '</div>';
     } else {
-      row.innerHTML = '<div class="msg-bubble">' + esc(text) + '</div>';
+      var yh = getYaHao();
+      var yahaoTag = yh ? '<span class="msg-yahao">' + esc(yh) + '</span>' : '';
+      row.innerHTML = '<div class="msg-side">' + yahaoTag + '<div class="msg-bubble">' + esc(text) + '</div></div>';
     }
     chatMessages.appendChild(row);
     scrollChatBottom();
@@ -2485,14 +3733,38 @@ body.lock { overflow: hidden; }
     if (yh && welcome.indexOf(yh) === -1) {
       welcome = yh + ' 兄，' + welcome;
     }
-    addMessage('bot', welcome);
-    // 初始化上下文：system 人设 + 开场白（让 AI 知道“自己刚才说过什么”）
-    chatHistory = [
-      { role: 'system', content: getPersona(poet) },
-      { role: 'assistant', content: welcome }
-    ];
+
     chatPage.classList.add('open');
     document.body.classList.add('lock');
+
+    // 初始化上下文：system 人设 + 开场白
+    chatHistory = [
+      { role: 'system', content: getPersona(poet) }
+    ];
+
+    // 已登录则尝试恢复该知己的云端历史记录
+    if (cloudUser) {
+      loadChatFromCloud(poet.name).then(function (history) {
+        if (history && history.length) {
+          // 有历史：逐条渲染，并重建上下文（不含开场白重复）
+          chatMessages.innerHTML = '';
+          chatHistory = [{ role: 'system', content: getPersona(poet) }];
+          history.forEach(function (m) {
+            addMessage(m.role === 'user' ? 'user' : 'bot', m.content);
+            chatHistory.push({ role: m.role === 'user' ? 'user' : 'assistant', content: m.content });
+          });
+        } else {
+          // 无历史：展示开场白
+          addMessage('bot', welcome);
+          chatHistory.push({ role: 'assistant', content: welcome });
+        }
+      });
+    } else {
+      // 未登录：仅展示开场白
+      addMessage('bot', welcome);
+      chatHistory.push({ role: 'assistant', content: welcome });
+    }
+
     setTimeout(function () { chatInput.focus(); }, 60);
   }
 
@@ -2510,37 +3782,92 @@ body.lock { overflow: hidden; }
     chatInput.value = '';
     chatHistory.push({ role: 'user', content: text });
 
+    // 1.5 已登录则保存用户消息到云端
+    if (cloudUser) saveChatToCloud(currentName, 'user', text);
+
     // 2. 显示「对方正在输入...」动画
     var typing = showTyping();
 
-    // 3. 请求本地代理 → DeepSeek（persona 作为 system 角色、聊天历史一起带上）
-    fetch('http://localhost:8787', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        model: 'deepseek-chat',       // 若报「模型不存在」，改成 deepseek-v4-flash
-        messages: chatHistory,        // 含 system 人设 + 完整上下文
-        temperature: 1.1,
-        max_tokens: 512,
-        stream: false
-      })
-    })
-      .then(function (res) {
-        if (!res.ok) throw new Error('HTTP ' + res.status);
-        return res.json();
-      })
-      .then(function (data) {
-        typing.remove();
-        var reply = (data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content) || '';
-        reply = reply.trim();
-        if (!reply) reply = '（对方沉默了片刻……）';
-        chatHistory.push({ role: 'assistant', content: reply });
-        addMessage('bot', reply);
-      })
-      .catch(function (err) {
-        typing.remove();
-        addMessage('bot', '（连接失败：' + err.message + '。请确认已用 node server.js 启动了代理，且 API Key 已填对。）');
+    // 3. 未登录则提示登录（云服务 LLM 需登录后才能调用）
+    if (!CLOUD_READY || !cloud) {
+      typing.remove();
+      addMessage('bot', '（云服务暂未就绪，请稍后刷新页面重试。）');
+      return;
+    }
+    if (!cloudUser) {
+      typing.remove();
+      addMessage('bot', '（若要与我谈心，请先点击右上角登录——登录后我们的对话也会被妥善保存。）');
+      return;
+    }
+
+    // 4. 调用云服务大模型（免密钥、流式输出；persona 作 system 角色、聊天历史一起带上）
+    var reply = '';
+    var modelId = 'deepseek-v4-pro';
+    callCloudLLM(chatHistory, modelId).then(function (fullText) {
+      typing.remove();
+      reply = (fullText || '').trim();
+      if (!reply) reply = '（对方沉默了片刻……）';
+      chatHistory.push({ role: 'assistant', content: reply });
+      addMessage('bot', reply);
+      // 已登录则保存 AI 回复到云端
+      if (cloudUser) saveChatToCloud(currentName, 'assistant', reply);
+    }).catch(function (err) {
+      typing.remove();
+      var msg = '（连接失败：' + (err && err.message ? err.message : '未知错误') + '。请稍后重试。）';
+      addMessage('bot', msg);
+      if (cloudUser) saveChatToCloud(currentName, 'assistant', msg);
+    });
+  }
+
+  /* 云服务大模型调用：流式聚合返回完整文本（免密钥，GitHub Pages 部署后任何人登录即可对话） */
+  function callCloudLLM(messages, modelId) {
+    var full = '';
+    var settled = false;
+    return new Promise(function (resolve, reject) {
+      var stream;
+      try {
+        stream = cloud.llm.chat.completions.create({
+          model: modelId || 'deepseek-v4-pro',
+          messages: messages,
+          stream: true,
+          temperature: 1.1
+        });
+      } catch (e) {
+        reject(e);
+        return;
+      }
+      // 优先用异步迭代器（for await）；若返回的是 ReadableStream 则退化为 getReader()
+      Promise.resolve().then(function () {
+        if (stream && typeof stream[Symbol.asyncIterator] === 'function') {
+          return (async function () {
+            for await (var chunk of stream) {
+              var delta = chunk && chunk.choices && chunk.choices[0] && chunk.choices[0].delta;
+              if (delta && delta.content) full += delta.content;
+            }
+            return full;
+          })();
+        }
+        if (stream && typeof stream.getReader === 'function') {
+          var reader = stream.getReader();
+          var pump = function () {
+            return reader.read().then(function (res) {
+              if (res.done) return full;
+              var chunk = res.value;
+              var delta = chunk && chunk.choices && chunk.choices[0] && chunk.choices[0].delta;
+              if (delta && delta.content) full += delta.content;
+              return pump();
+            });
+          };
+          return pump();
+        }
+        // 未知流形态：直接当完整结果
+        return Promise.resolve(full);
+      }).then(function (result) {
+        if (!settled) { settled = true; resolve(result || full); }
+      }).catch(function (err) {
+        if (!settled) { settled = true; reject(err); }
       });
+    });
   }
 
   chatBack.addEventListener('click', closeChat);
@@ -2561,13 +3888,13 @@ body.lock { overflow: hidden; }
   var feastBack = document.getElementById('feastBack');
   var feastPoet = null;        // 当前共饮的文人
   var feastScene = '';         // 'indoor' | 'outdoor'
-  var feastSceneName = '';     // '长安酒馆' | '亭台花园'
+  var feastSceneName = '';     // '孙楚楼' | '湖心亭'
   var feastMode = '';          // 'feihua' | 'poem'
-  var feastOpponent = '';      // 'poet' | 'netizen'
+  var feastOpponent = '';      // 飞花令对手（恒为 'poet'，已移除网友分支）
   var feastChar = '';          // 飞花令的字
   var feastRound = 0;          // 对诗轮次
 
-  var FEAST_CHARS = ['月', '酒', '花', '风', '雪', '山'];
+  var FEAST_CHARS = ['月', '酒', '花', '风', '雪', '山', '水', '云', '雨', '星', '柳', '梅', '竹', '江', '春', '秋', '梦', '人'];
   /* 预置古诗（每句含对应关键字） */
   var FEAST_VERSES = {
     '月': ['床前明月光，疑是地上霜。', '海上生明月，天涯共此时。', '举杯邀明月，对影成三人。', '月落乌啼霜满天，江枫渔火对愁眠。', '春江潮水连海平，海上明月共潮生。'],
@@ -2575,8 +3902,161 @@ body.lock { overflow: hidden; }
     '花': ['忽如一夜春风来，千树万树梨花开。', '感时花溅泪，恨别鸟惊心。', '人闲桂花落，夜静春山空。', '乱花渐欲迷人眼，浅草才能没马蹄。', '落花人独立，微雨燕双飞。'],
     '风': ['春风又绿江南岸，明月何时照我还。', '随风潜入夜，润物细无声。', '长风破浪会有时，直挂云帆济沧海。', '昨夜西风凋碧树，独上高楼，望尽天涯路。', '北风卷地白草折，胡天八月即飞雪。'],
     '雪': ['忽如一夜春风来，千树万树梨花开。', '孤舟蓑笠翁，独钓寒江雪。', '梅须逊雪三分白，雪却输梅一段香。', '窗含西岭千秋雪，门泊东吴万里船。', '北风卷地白草折，胡天八月即飞雪。'],
-    '山': ['会当凌绝顶，一览众山小。', '国破山河在，城春草木深。', '山重水复疑无路，柳暗花明又一村。', '会当凌绝顶，一览众山小。', '横看成岭侧成峰，远近高低各不同。']
+    '山': ['会当凌绝顶，一览众山小。', '国破山河在，城春草木深。', '山重水复疑无路，柳暗花明又一村。', '横看成岭侧成峰，远近高低各不同。', '白日依山尽，黄河入海流。'],
+    '水': ['抽刀断水水更流，举杯销愁愁更愁。', '问君能有几多愁，恰似一江春水向东流。', '桃花潭水深千尺，不及汪伦送我情。', '竹外桃花三两枝，春江水暖鸭先知。', '天门中断楚江开，碧水东流至此回。'],
+    '云': ['行到水穷处，坐看云起时。', '黑云翻墨未遮山，白雨跳珠乱入船。', '黄河远上白云间，一片孤城万仞山。', '众鸟高飞尽，孤云独去闲。', '朝辞白帝彩云间，千里江陵一日还。'],
+    '雨': ['好雨知时节，当春乃发生。', '渭城朝雨浥轻尘，客舍青青柳色新。', '清明时节雨纷纷，路上行人欲断魂。', '夜来风雨声，花落知多少。', '天街小雨润如酥，草色遥看近却无。'],
+    '星': ['危楼高百尺，手可摘星辰。', '昨夜星辰昨夜风，画楼西畔桂堂东。', '天阶夜色凉如水，卧看牵牛织女星。', '七八个星天外，两三点雨山前。', '微微风簇浪，散作满河星。'],
+    '柳': ['碧玉妆成一树高，万条垂下绿丝绦。', '渭城朝雨浥轻尘，客舍青青柳色新。', '羌笛何须怨杨柳，春风不度玉门关。', '两个黄鹂鸣翠柳，一行白鹭上青天。', '沾衣欲湿杏花雨，吹面不寒杨柳风。'],
+    '梅': ['墙角数枝梅，凌寒独自开。', '梅须逊雪三分白，雪却输梅一段香。', '遥知不是雪，为有暗香来。', '疏影横斜水清浅，暗香浮动月黄昏。', '零落成泥碾作尘，只有香如故。'],
+    '竹': ['咬定青山不放松，立根原在破岩中。', '竹外桃花三两枝，春江水暖鸭先知。', '独坐幽篁里，弹琴复长啸。', '绿竹入幽径，青萝拂行衣。', '新竹高于旧竹枝，全凭老干为扶持。'],
+    '江': ['孤帆远影碧空尽，唯见长江天际流。', '日出江花红胜火，春来江水绿如蓝。', '问君能有几多愁，恰似一江春水向东流。', '大江东去，浪淘尽，千古风流人物。', '江南好，风景旧曾谙。'],
+    '春': ['春眠不觉晓，处处闻啼鸟。', '好雨知时节，当春乃发生。', '春色满园关不住，一枝红杏出墙来。', '等闲识得东风面，万紫千红总是春。', '春风又绿江南岸，明月何时照我还。'],
+    '秋': ['自古逢秋悲寂寥，我言秋日胜春朝。', '落霞与孤鹜齐飞，秋水共长天一色。', '空山新雨后，天气晚来秋。', '停车坐爱枫林晚，霜叶红于二月花。', '银烛秋光冷画屏，轻罗小扇扑流萤。'],
+    '梦': ['夜阑卧听风吹雨，铁马冰河入梦来。', '醉里挑灯看剑，梦回吹角连营。', '庄生晓梦迷蝴蝶，望帝春心托杜鹃。', '人生如梦，一尊还酹江月。', '夜来幽梦忽还乡，小轩窗，正梳妆。'],
+    '人': ['人生自古谁无死，留取丹心照汗青。', '人有悲欢离合，月有阴晴圆缺。', '莫愁前路无知己，天下谁人不识君。', '故人西辞黄鹤楼，烟花三月下扬州。', '前不见古人，后不见来者。']
   };
+
+  /* 朝代顺序（早 → 晚），用于飞花令「不可穿越」校验 */
+  var ERA_ORDER = ['先秦', '汉', '魏晋', '南北朝', '唐', '五代', '宋', '元', '明', '清'];
+  /* 通用诗库每句的朝代（名人 verses 的朝代=该文人自身朝代，无需在此标注） */
+  var VERSE_ERA = {
+    '床前明月光，疑是地上霜。': '唐',
+    '海上生明月，天涯共此时。': '唐',
+    '举杯邀明月，对影成三人。': '唐',
+    '月落乌啼霜满天，江枫渔火对愁眠。': '唐',
+    '春江潮水连海平，海上明月共潮生。': '唐',
+    '葡萄美酒夜光杯，欲饮琵琶马上催。': '唐',
+    '对酒当歌，人生几何。': '魏晋',
+    '花间一壶酒，独酌无相亲。': '唐',
+    '劝君更尽一杯酒，西出阳关无故人。': '唐',
+    '绿蚁新醅酒，红泥小火炉。': '唐',
+    '忽如一夜春风来，千树万树梨花开。': '唐',
+    '感时花溅泪，恨别鸟惊心。': '唐',
+    '人闲桂花落，夜静春山空。': '唐',
+    '乱花渐欲迷人眼，浅草才能没马蹄。': '唐',
+    '落花人独立，微雨燕双飞。': '宋',
+    '春风又绿江南岸，明月何时照我还。': '宋',
+    '随风潜入夜，润物细无声。': '唐',
+    '长风破浪会有时，直挂云帆济沧海。': '唐',
+    '昨夜西风凋碧树，独上高楼，望尽天涯路。': '宋',
+    '北风卷地白草折，胡天八月即飞雪。': '唐',
+    '孤舟蓑笠翁，独钓寒江雪。': '唐',
+    '梅须逊雪三分白，雪却输梅一段香。': '宋',
+    '窗含西岭千秋雪，门泊东吴万里船。': '唐',
+    '会当凌绝顶，一览众山小。': '唐',
+    '国破山河在，城春草木深。': '唐',
+    '山重水复疑无路，柳暗花明又一村。': '宋',
+    '横看成岭侧成峰，远近高低各不同。': '宋',
+    '白日依山尽，黄河入海流。': '唐',
+    '抽刀断水水更流，举杯销愁愁更愁。': '唐',
+    '问君能有几多愁，恰似一江春水向东流。': '五代',
+    '桃花潭水深千尺，不及汪伦送我情。': '唐',
+    '竹外桃花三两枝，春江水暖鸭先知。': '宋',
+    '天门中断楚江开，碧水东流至此回。': '唐',
+    '行到水穷处，坐看云起时。': '唐',
+    '黑云翻墨未遮山，白雨跳珠乱入船。': '宋',
+    '黄河远上白云间，一片孤城万仞山。': '唐',
+    '众鸟高飞尽，孤云独去闲。': '唐',
+    '朝辞白帝彩云间，千里江陵一日还。': '唐',
+    '好雨知时节，当春乃发生。': '唐',
+    '渭城朝雨浥轻尘，客舍青青柳色新。': '唐',
+    '清明时节雨纷纷，路上行人欲断魂。': '唐',
+    '夜来风雨声，花落知多少。': '唐',
+    '天街小雨润如酥，草色遥看近却无。': '唐',
+    '危楼高百尺，手可摘星辰。': '唐',
+    '昨夜星辰昨夜风，画楼西畔桂堂东。': '唐',
+    '天阶夜色凉如水，卧看牵牛织女星。': '唐',
+    '七八个星天外，两三点雨山前。': '宋',
+    '微微风簇浪，散作满河星。': '清',
+    '碧玉妆成一树高，万条垂下绿丝绦。': '唐',
+    '羌笛何须怨杨柳，春风不度玉门关。': '唐',
+    '两个黄鹂鸣翠柳，一行白鹭上青天。': '唐',
+    '沾衣欲湿杏花雨，吹面不寒杨柳风。': '宋',
+    '墙角数枝梅，凌寒独自开。': '宋',
+    '遥知不是雪，为有暗香来。': '宋',
+    '疏影横斜水清浅，暗香浮动月黄昏。': '宋',
+    '零落成泥碾作尘，只有香如故。': '宋',
+    '咬定青山不放松，立根原在破岩中。': '清',
+    '独坐幽篁里，弹琴复长啸。': '唐',
+    '绿竹入幽径，青萝拂行衣。': '唐',
+    '新竹高于旧竹枝，全凭老干为扶持。': '清',
+    '孤帆远影碧空尽，唯见长江天际流。': '唐',
+    '日出江花红胜火，春来江水绿如蓝。': '唐',
+    '大江东去，浪淘尽，千古风流人物。': '宋',
+    '江南好，风景旧曾谙。': '唐',
+    '春眠不觉晓，处处闻啼鸟。': '唐',
+    '春色满园关不住，一枝红杏出墙来。': '宋',
+    '等闲识得东风面，万紫千红总是春。': '宋',
+    '自古逢秋悲寂寥，我言秋日胜春朝。': '唐',
+    '落霞与孤鹜齐飞，秋水共长天一色。': '唐',
+    '空山新雨后，天气晚来秋。': '唐',
+    '停车坐爱枫林晚，霜叶红于二月花。': '唐',
+    '银烛秋光冷画屏，轻罗小扇扑流萤。': '唐',
+    '夜阑卧听风吹雨，铁马冰河入梦来。': '宋',
+    '醉里挑灯看剑，梦回吹角连营。': '宋',
+    '庄生晓梦迷蝴蝶，望帝春心托杜鹃。': '唐',
+    '人生如梦，一尊还酹江月。': '宋',
+    '夜来幽梦忽还乡，小轩窗，正梳妆。': '宋',
+    '人生自古谁无死，留取丹心照汗青。': '宋',
+    '人有悲欢离合，月有阴晴圆缺。': '宋',
+    '莫愁前路无知己，天下谁人不识君。': '唐',
+    '故人西辞黄鹤楼，烟花三月下扬州。': '唐',
+    '前不见古人，后不见来者。': '唐'
+  };
+
+  /* 查一句诗的朝代：先查通用诗库，再遍历名人的个人诗句库；找不到返回 null（未知） */
+  function getVerseEra(text) {
+    if (VERSE_ERA[text]) return VERSE_ERA[text];
+    for (var i = 0; i < POETS.length; i++) {
+      var vs = POETS[i].verses || [];
+      for (var j = 0; j < vs.length; j++) {
+        if (vs[j] === text) return POETS[i].dynasty;
+      }
+    }
+    return null;
+  }
+
+  /* 朝代 → ERA_ORDER 下标（找不到返回 -1） */
+  function eraIndex(era) {
+    var idx = ERA_ORDER.indexOf(era);
+    if (idx !== -1) return idx;
+    // 兼容部分文人用的更粗朝代标签
+    if (era === '南北朝') return ERA_ORDER.indexOf('南北朝');
+    return -1;
+  }
+
+  /* 「没听过」台词：按对手气质各说各话（豪放/婉约/庄重/旷达/沉稳/深情/狂放等） */
+  function notHeardReply(poet, text, laterEra) {
+    var name = poet ? poet.name : '';
+    var quote = text;
+    // 个人定制台词（按姓名）
+    var CUSTOM = {
+      '李白': '（一愣，随即大笑）哈哈，' + quote + '？好句是好句，可我李白纵横天下，怎从未听过？莫不是后人托我之名胡诌的？',
+      '苏轼': '（抚须而笑）有趣有趣，' + quote + '——此句我却陌生得紧，莫非是我身后哪个小辈写的？',
+      '屈原': '（神色庄重）此语……非我楚国先贤所作，亦非我所知。君既来自后世，莫要拿后世之诗来欺我。',
+      '李清照': '（掩袖轻笑）' + quote + '？这句倒是清丽，只是我翻遍词集，也不曾见过，怕是妹妹从哪个后世才子那里听来的？',
+      '辛弃疾': '（拍案）' + quote + '？我稼轩北伐半生，读遍天下雄词，此句竟不识得——休要拿后世酸文诓我！',
+      '杜甫': '（敛容）老朽颠沛半生，诗书略有所窥，' + quote + '——此句恐非我朝之作，君且再思量。',
+      '王维': '（淡然一笑）' + quote + '，此语禅意颇深，然我诗佛门中，未见此句。',
+      '庄子': '（悠然）' + quote + '？我梦蝶半生，阅尽人间，此语非我所知，怕是后来之人所云。'
+    };
+    if (CUSTOM[name]) return CUSTOM[name];
+    // 按气质兜底（朝代风格）
+    var style = {
+      '先秦': '（正色）' + quote + '……此语非我辈先贤所作，君莫要以后世之诗相诳。',
+      '魏晋': '（抚琴而叹）' + quote + '？此句我竹林中人亦未听闻，怕是我身后才有。',
+      '唐': '（朗声）' + quote + '？我大唐诗家如云，却未闻此句，怕是' + laterEra + '之后方有。',
+      '宋': '（摇头）' + quote + '，此句我宋人闻所未闻，莫非是' + laterEra + '以后的新作？',
+      '元': '（把盏）' + quote + '？我元曲唱遍勾栏，未闻此句。',
+      '明': '（折扇轻摇）' + quote + '，此句怕非我大明之诗。',
+      '清': '（搁笔）' + quote + '？我大清诗坛，未闻此句。'
+    };
+    var d = poet ? poet.dynasty : '';
+    if (style[d]) return style[d];
+    return '（茫然）「' + quote + '」……此句我竟闻所未闻，莫不是' + laterEra + '之后方有的诗？';
+  }
+
   var FEAST_PRAISE = [
     '好诗！小友这文采，当浮一大白！',
     '妙哉妙哉！此诗颇有灵气，老夫自愧不如！',
@@ -2584,11 +4064,6 @@ body.lock { overflow: hidden; }
     '善！此等才情，当以金樽满饮相贺！',
     '哈哈，小友出手不凡，这诗挂在墙上，定能流传千古！',
     '好！读来口齿生香，来来来，为你斟满此杯！'
-  ];
-  var NETIZEN_PRAISE = [
-    '醉月书生：好诗！在下也来凑个热闹，兄台这文采，佩服佩服！',
-    '醉月书生：妙啊！读罢此诗，在下酒都醒了三分！',
-    '醉月书生：兄台大才！这诗我抄下来贴在酒馆了，哈哈！'
   ];
 
   function feastAvatar() {
@@ -2609,12 +4084,27 @@ body.lock { overflow: hidden; }
     renderFeastScene();
   }
 
+  /* 直接进入飞花令：第一步先选对手（从现有古人中挑），再选字对诗 */
+  function openFeihua(poet) {
+    feastScene = '';
+    feastSceneName = '曲水流觞';
+    feastMode = 'feihua';
+    feastOpponent = '';
+    feastChar = '';
+    feastRound = 0;
+    // 不预设对手，让用户在选对手列表里自由挑选
+    feastPoet = null;
+    feastPage.classList.add('open');
+    document.body.classList.add('lock');
+    renderFeihuaOpponent();
+  }
+
   function closeFeast() {
     feastPage.classList.remove('open');
     document.body.classList.remove('lock');
   }
 
-  /* 第一层：选择场景 */
+  /* 第一层：选择场景（选完直接进入自主作诗） */
   function renderFeastScene() {
     feastTitle.textContent = '共赴酒局';
     feastBody.innerHTML =
@@ -2622,12 +4112,12 @@ body.lock { overflow: hidden; }
       '<p class="feast-subtitle">与 ' + esc(feastPoet.name) + ' 同游，欲往何处共饮？</p>' +
       '<div class="feast-cards">' +
         '<button class="feast-card indoor" data-scene="indoor" type="button">' +
-          '<span class="feast-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21 H21 M4 21 V10 H20 V21 M8 21 V16 H16 V21 M12 6 L3 10 V7 L12 3 L21 7 V10 Z"/></svg></span>' +
-          '<span class="feast-card-info"><span class="feast-card-name">长安酒馆</span><span class="feast-card-desc">室内 · 灯影摇曳，觥筹交错</span></span>' +
+          '<span class="feast-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5 H20 V17 H4 Z M7 21 H17 M8 17 V21 M16 17 V21"/></svg></span>' +
+          '<span class="feast-card-info"><span class="feast-card-name">孙楚楼</span><span class="feast-card-desc">金陵酒肆 · 太白曾在此沽酒送别</span></span>' +
         '</button>' +
         '<button class="feast-card outdoor" data-scene="outdoor" type="button">' +
-          '<span class="feast-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 21 C8 16 8 11 6 6 C10 8 10 12 10 14 C12 10 16 10 18 8 C18 14 16 18 13 21 M4 21 H20"/></svg></span>' +
-          '<span class="feast-card-info"><span class="feast-card-name">亭台花园</span><span class="feast-card-desc">室外 · 竹影婆娑，临风把盏</span></span>' +
+          '<span class="feast-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6 C5 9 6 11 6 14 L4 14 L6 19 L18 19 L20 14 L18 14 C18 11 19 9 21 6 M6 19 L8 21 M18 19 L16 21 M12 6 V8 M10 8 H14"/></svg></span>' +
+          '<span class="feast-card-info"><span class="feast-card-name">湖心亭</span><span class="feast-card-desc">西湖雪夜 · 张岱于此拥炉看雪</span></span>' +
         '</button>' +
       '</div>' +
       '<button class="feast-next" id="feastSceneNext" type="button" disabled>下一步</button>';
@@ -2639,73 +4129,59 @@ body.lock { overflow: hidden; }
         cards.forEach(function (x) { x.classList.remove('selected'); });
         c.classList.add('selected');
         feastScene = c.getAttribute('data-scene');
-        feastSceneName = c.getAttribute('data-scene') === 'indoor' ? '长安酒馆' : '亭台花园';
+        feastSceneName = c.getAttribute('data-scene') === 'indoor' ? '孙楚楼' : '湖心亭';
         next.disabled = false;
       });
     });
     next.addEventListener('click', function () {
       if (!feastScene) return;
-      renderFeastMode();
+      // 选完场景直接进入自主作诗，不再选择玩法
+      feastMode = 'poem';
+      renderPoem();
     });
   }
 
-  /* 第二层：选择玩法 */
-  function renderFeastMode() {
-    feastTitle.textContent = feastPoet.name + ' · ' + feastSceneName;
-    feastBody.innerHTML =
-      '<span class="feast-step-label">第 贰 步 · 择戏</span>' +
-      '<p class="feast-subtitle">与 ' + esc(feastPoet.name) + ' 共饮于' + esc(feastSceneName) + '，欲行何种乐事？</p>' +
-      '<div class="feast-cards">' +
-        '<button class="feast-card" data-mode="feihua" type="button">' +
-          '<span class="feast-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5 H20 V19 H4 Z M8 9 H16 M8 13 H13"/><path d="M12 19 L12 21 M9 21 H15"/></svg></span>' +
-          '<span class="feast-card-info"><span class="feast-card-name">飞花令</span><span class="feast-card-desc">以字为令，对诗接招</span></span>' +
-        '</button>' +
-        '<button class="feast-card" data-mode="poem" type="button">' +
-          '<span class="feast-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19 C4 15 6 13 9 13 C11 13 12 14 14 14 C17 14 19 16 19 19 M9 13 C9 10 11 8 13 8 C14 8 15 9 16 9 M12 5 H19 M15.5 5 V8"/></svg></span>' +
-          '<span class="feast-card-info"><span class="feast-card-name">自主作诗</span><span class="feast-card-desc">挥毫泼墨，挂诗上墙</span></span>' +
-        '</button>' +
-      '</div>';
-
-    feastBody.querySelectorAll('.feast-card').forEach(function (c) {
-      c.addEventListener('click', function () {
-        feastMode = c.getAttribute('data-mode');
-        if (feastMode === 'feihua') renderFeihuaOpponent();
-        else renderPoem();
-      });
-    });
-  }
-
-  /* 飞花令：选择对手 */
+  /* 飞花令：选择对手（从现有古人中挑一位对诗） */
   function renderFeihuaOpponent() {
-    feastTitle.textContent = '飞花令 · ' + feastSceneName;
+    feastTitle.textContent = '飞花令 · 择对手';
     feastBody.innerHTML =
-      '<span class="feast-step-label">第 叁 步 · 择对手</span>' +
-      '<p class="feast-subtitle">飞花令一局，欲与谁人对诗？</p>' +
-      '<div class="feast-cards">' +
-        '<button class="feast-card" data-opp="poet" type="button">' +
-          '<span class="feast-card-icon"><div style="width:34px;height:34px;border-radius:50%;overflow:hidden;">' + feastAvatar() + '</div></span>' +
-          '<span class="feast-card-info"><span class="feast-card-name">与' + esc(feastPoet.name) + '对诗</span><span class="feast-card-desc">' + esc(feastPoet.name) + ' 出题，你来接招</span></span>' +
-        '</button>' +
-        '<button class="feast-card" data-opp="netizen" type="button">' +
-          '<span class="feast-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19 C3.5 15.5 5.8 13.5 9 13.5 C12.2 13.5 14.5 15.5 14.5 19"/><circle cx="17" cy="9" r="2.4"/><path d="M16 13.6 C18.8 13.9 20.5 15.8 20.5 19"/></svg></span>' +
-          '<span class="feast-card-info"><span class="feast-card-name">匹配同频网友</span><span class="feast-card-desc">随机匹配一位江湖同好</span></span>' +
-        '</button>' +
-      '</div>';
+      '<span class="feast-step-label">第 壹 步 · 择对手</span>' +
+      '<p class="feast-subtitle">飞花令一局，欲与哪位名士对诗？</p>' +
+      '<div class="feast-cards feast-poet-grid">' +
+        POETS.map(function (p) {
+          return '<button class="feast-card feast-poet-card" data-poet="' + esc(p.name) + '" type="button">' +
+            '<span class="feast-card-icon"><div style="width:38px;height:38px;border-radius:50%;overflow:hidden;">' + avatarHtml(p.avatar, p.name) + '</div></span>' +
+            '<span class="feast-card-info"><span class="feast-card-name">' + esc(p.name) + '</span><span class="feast-card-desc">' + esc(p.dynasty) + '</span></span>' +
+          '</button>';
+        }).join('') +
+      '</div>' +
+      '<button class="feast-next" id="feihuaOppNext" type="button" disabled>下一步</button>';
 
-    feastBody.querySelectorAll('.feast-card').forEach(function (c) {
+    var cards = feastBody.querySelectorAll('.feast-poet-card');
+    var next = feastBody.querySelector('#feihuaOppNext');
+
+    cards.forEach(function (c) {
       c.addEventListener('click', function () {
-        feastOpponent = c.getAttribute('data-opp');
-        renderFeihuaChar();
+        cards.forEach(function (x) { x.classList.remove('selected'); });
+        c.classList.add('selected');
+        feastPoet = findPoet(c.getAttribute('data-poet'));
+        feastOpponent = 'poet';
+        next.disabled = false;
       });
+    });
+
+    next.addEventListener('click', function () {
+      if (!feastPoet) return;
+      renderFeihuaChar();
     });
   }
 
   /* 飞花令：选字 */
   function renderFeihuaChar() {
     feastTitle.textContent = '飞花令 · 选字';
-    var oppName = feastOpponent === 'poet' ? feastPoet.name : '醉月书生';
+    var oppName = feastPoet ? feastPoet.name : '名士';
     feastBody.innerHTML =
-      '<span class="feast-step-label">第 肆 步 · 定令</span>' +
+      '<span class="feast-step-label">第 贰 步 · 定令</span>' +
       '<p class="feast-subtitle">对手：' + esc(oppName) + ' · 请选一个飞花令的字</p>' +
       '<div class="feast-chars">' +
         FEAST_CHARS.map(function (ch) {
@@ -2724,7 +4200,7 @@ body.lock { overflow: hidden; }
 
   /* 飞花令：对诗主界面 */
   function renderFeihuaDuel() {
-    var oppName = feastOpponent === 'poet' ? feastPoet.name : '醉月书生';
+    var oppName = feastPoet ? feastPoet.name : '名士';
     feastTitle.textContent = '飞花令 · 字「' + feastChar + '」';
     feastBody.innerHTML =
       '<div class="feast-duel">' +
@@ -2740,46 +4216,100 @@ body.lock { overflow: hidden; }
     var input = feastBody.querySelector('#feastDuelInput');
     var send = feastBody.querySelector('#feastDuelSend');
     var myName = getYaHao() || '你';
-    var isNetizen = feastOpponent === 'netizen';
 
     function addTurn(who, verse, penalty) {
       var div = document.createElement('div');
-      div.className = 'duel-turn ' + (who === 'me' ? 'me' : 'opponent');
+      div.className = 'duel-col ' + (who === 'me' ? 'me' : 'opponent');
       var whoLabel = who === 'me' ? myName : esc(oppName);
       div.innerHTML = '<span class="duel-who">' + whoLabel + '</span>' +
         '<span class="duel-verse">' + esc(verse) + '</span>' +
         (penalty ? '<span class="duel-penalty">' + esc(penalty) + '</span>' : '');
-      log.appendChild(div);
-      log.scrollTop = log.scrollHeight;
+      // 从右往左：新列插到最前（最左侧），保持「最新在左」
+      log.insertBefore(div, log.firstChild);
+      // 滚到最左，看到最新一句
+      log.scrollLeft = 0;
     }
 
-    /* 对手出题（第一句） */
-    function opponentTurn() {
-      var list = FEAST_VERSES[feastChar] || [];
-      var verse = list[feastRound % list.length];
-      // 网友对手带称呼问好
-      if (isNetizen && feastRound === 0) {
-        verse = myName + ' 兄，接招！' + verse;
+    /* 对手出题：只用「对手朝代及以前」的诗（古人不能背出后世的诗） */
+    function opponentVerse(round) {
+      var oppEra = feastPoet ? feastPoet.dynasty : '';
+      var oppIdx = eraIndex(oppEra);
+      // 1. 优先从对手个人诗句库筛含令字的（本人诗句天然不晚于本人朝代）
+      var personal = [];
+      if (feastPoet && feastPoet.verses && feastPoet.verses.length) {
+        personal = feastPoet.verses.filter(function (v) {
+          return v.indexOf(feastChar) !== -1;
+        });
       }
-      addTurn('opponent', verse);
+      if (personal.length) {
+        return personal[round % personal.length];
+      }
+      // 2. 退回通用诗库：筛含令字 且 朝代 ≤ 对手朝代
+      var list = FEAST_VERSES[feastChar] || [];
+      var legal = list.filter(function (v) {
+        var e = getVerseEra(v);
+        if (!e) return true;               // 未知朝代放行
+        var ei = eraIndex(e);
+        return oppIdx === -1 || ei <= oppIdx;
+      });
+      var pool = legal.length ? legal : list;
+      return pool[round % pool.length];
+    }
+
+    function opponentTurn() {
+      addTurn('opponent', opponentVerse(feastRound));
     }
 
     opponentTurn();
+
+    /* 校验：必须是一句完整的诗（含标点、字数成句、含令字），而非只塞一个字 */
+    function isValidVerse(text) {
+      // 1. 必须包含令字
+      if (text.indexOf(feastChar) === -1) return false;
+      // 2. 去掉空白后的长度，需达到诗句的最小字数（4 字以上，如「对酒当歌」四言）
+      var compact = text.replace(/\s/g, '');
+      if (compact.length < 4) return false;
+      // 3. 至少含一个中文句读标点（逗号/句号/问号/叹号等），表明是一句成句
+      if (!/[，。！？；、…——]/.test(text)) return false;
+      return true;
+    }
 
     function handleSend() {
       var text = input.value.trim();
       if (!text) return;
       addTurn('me', text);
       input.value = '';
+
+      // 无令字
       if (text.indexOf(feastChar) === -1) {
         addTurn('opponent', '（笑）这一句，可没有「' + feastChar + '」字呀。', '罚酒一杯！');
         return;
       }
+      // 不是完整诗句（字数不足或未成句）
+      if (text.replace(/\s/g, '').length < 4) {
+        addTurn('opponent', '（摇头）这不过是只言片语，怎算得上一句诗？', '罚酒一杯！');
+        return;
+      }
+      if (!/[，。！？；、…——]/.test(text)) {
+        addTurn('opponent', '（抚须）诗贵成句，须有起承转合，补上句读再来。', '罚酒一杯！');
+        return;
+      }
+      // 朝代校验：我接的诗须是「对手朝代及以前」的，否则古人「没听过」
+      var myEra = getVerseEra(text);
+      var oppIdx = feastPoet ? eraIndex(feastPoet.dynasty) : -1;
+      if (myEra) {
+        var myIdx = eraIndex(myEra);
+        if (myIdx !== -1 && oppIdx !== -1 && myIdx > oppIdx) {
+          var laterEra = myEra;
+          addTurn('opponent', notHeardReply(feastPoet, text, laterEra), '罚酒一杯！');
+          return;
+        }
+      }
+
       // 正确，对手继续接
       feastRound++;
       setTimeout(function () {
-        var list = FEAST_VERSES[feastChar] || [];
-        addTurn('opponent', list[feastRound % list.length]);
+        addTurn('opponent', opponentVerse(feastRound));
       }, 900);
     }
 
@@ -2789,59 +4319,240 @@ body.lock { overflow: hidden; }
     });
   }
 
-  /* 模式B：自主作诗 */
+  /* 模式B：自主作诗（三轮对诗 → 挂墙） */
+  var poemRound = 0;            // 当前第几轮（0~2）
+  var poemTotal = 3;            // 共三轮
+  var poemTurns = [];           // 记录每一轮：{opp, mine, type}
+  var poemCurrent = null;       // 当前轮对方出的题
+
+  /* 对方出题的「题面」库：上句(对下句) 或 主题(自由作诗) */
+  var POEM_PROMPTS = {
+    couplet: [  // 古出上句，你对下句
+      '举杯邀明月',
+      '床前明月光',
+      '春风又绿江南岸',
+      '劝君更尽一杯酒',
+      '海上生明月',
+      '采菊东篱下',
+      '会当凌绝顶',
+      '大江东去浪淘尽'
+    ],
+    theme: [    // 古给主题，你自由作诗
+      '月', '酒', '雪', '梅', '江', '春', '别', '归'
+    ]
+  };
+
+  /* 根据当前月份判断季节：3-5春 / 6-8夏 / 9-11秋 / 12,1,2冬 */
+  function getSeason() {
+    var m = new Date().getMonth() + 1; // 1-12
+    if (m >= 3 && m <= 5) return 'spring';
+    if (m >= 6 && m <= 8) return 'summer';
+    if (m >= 9 && m <= 11) return 'autumn';
+    return 'winter';
+  }
+
+  /* 湖心亭（outdoor）按季节取背景图；孙楚楼（indoor）用弘楚楼插画 */
+  function getPoemBg() {
+    if (feastScene === 'outdoor') {
+      return 'url(\'./images/huxinting-' + getSeason() + '.jpg\')';
+    }
+    return 'url(\'./images/feast-scene.jpg\')';
+  }
+
   function renderPoem() {
+    poemRound = 0;
+    poemTurns = [];
+    poemCurrent = null;
     feastTitle.textContent = '自主作诗 · ' + feastSceneName;
     feastBody.innerHTML =
-      '<span class="feast-step-label">第 叁 步 · 作诗</span>' +
-      '<p class="feast-subtitle">与 ' + esc(feastPoet.name) + ' 共饮于' + esc(feastSceneName) + '，请赋诗一首</p>' +
-      '<textarea class="feast-poem-textarea" id="feastPoemInput" placeholder="写下你的诗作…&#10;（可换行，如五言、七言或任意体裁）"></textarea>' +
-      '<div class="feast-poem-count" id="feastPoemCount">0 字</div>' +
-      '<button class="feast-next" id="feastPoemSubmit" type="button">挥毫泼墨，挂诗上墙</button>' +
-      '<div class="feast-wall ' + (feastScene === 'outdoor' ? 'outdoor' : 'indoor') + '" id="feastWall">' +
-        '<div class="feast-wire"></div>' +
-        '<div class="feast-wall-title">' + (feastScene === 'outdoor' ? '竹林诗墙' : '酒馆诗墙') + '</div>' +
-        '<div class="feast-wall-empty" id="feastWallEmpty">你的诗作将悬挂于此</div>' +
+      '<div class="poem-bg" style="background-image:' + getPoemBg() + ';">' +
+        '<div class="poem-duel">' +
+          '<div class="poem-head">' +
+            '<span class="poem-round">第 <b id="poemRoundNo">1</b> / ' + poemTotal + ' 轮</span>' +
+            '<span class="poem-scene">' + esc(feastSceneName) + ' · 与' + esc(feastPoet.name) + '对诗</span>' +
+          '</div>' +
+          '<div class="poem-opp-area" id="poemOppArea">' +
+            '<span class="poem-area-label">对 方 出 题</span>' +
+            '<div class="poem-opp-verse" id="poemOppVerse">——</div>' +
+          '</div>' +
+          '<div class="poem-mine-area" id="poemMineArea">' +
+            '<span class="poem-area-label">你 的 诗 句</span>' +
+            '<div class="poem-mine-verse" id="poemMineVerse">尚未落笔</div>' +
+          '</div>' +
+          '<div class="poem-input-area">' +
+            '<textarea class="feast-poem-textarea" id="poemInput" placeholder="' + (getYaHao() ? esc(getYaHao()) : '你') + ' 请落笔…&#10;（写下你的诗句）"></textarea>' +
+            '<div class="poem-input-foot">' +
+              '<span class="feast-poem-count" id="poemCount">0 字</span>' +
+              '<button class="feast-next" id="poemSubmit" type="button">挥毫落笔</button>' +
+            '</div>' +
+          '</div>' +
+        '</div>' +
       '</div>';
 
-    var ta = feastBody.querySelector('#feastPoemInput');
-    var count = feastBody.querySelector('#feastPoemCount');
-    var submit = feastBody.querySelector('#feastPoemSubmit');
-    var wall = feastBody.querySelector('#feastWall');
-    var empty = feastBody.querySelector('#feastWallEmpty');
+    var oppVerse = feastBody.querySelector('#poemOppVerse');
+    var mineVerse = feastBody.querySelector('#poemMineVerse');
+    var roundNo = feastBody.querySelector('#poemRoundNo');
+    var ta = feastBody.querySelector('#poemInput');
+    var count = feastBody.querySelector('#poemCount');
+    var submit = feastBody.querySelector('#poemSubmit');
+
+    /* 随机出题形式：couplet(对上句) 或 theme(自由作诗) */
+    function pickPrompt() {
+      var isCouplet = Math.random() < 0.5;
+      if (isCouplet) {
+        // 上句优先取对手本人的诗句（天然符合朝代，且更有个人风格）
+        var personal = [];
+        if (feastPoet && feastPoet.verses && feastPoet.verses.length) {
+          personal = feastPoet.verses.slice();
+        }
+        // 从本人诗句里截取前半句（到第一个逗号/句号为止）作为上句
+        if (personal.length) {
+          var v = personal[Math.floor(Math.random() * personal.length)];
+          var up = v.split(/[，。！？]/)[0];
+          if (up && up.length >= 2) {
+            return { type: 'couplet', text: up };
+          }
+        }
+        // 兜底：通用上句库
+        var pool = POEM_PROMPTS.couplet;
+        return { type: 'couplet', text: pool[Math.floor(Math.random() * pool.length)] };
+      }
+      var themePool = POEM_PROMPTS.theme;
+      return { type: 'theme', text: themePool[Math.floor(Math.random() * themePool.length)] };
+    }
+
+    function showPrompt() {
+      poemCurrent = pickPrompt();
+      if (poemCurrent.type === 'couplet') {
+        oppVerse.innerHTML = '<span class="poem-couplet-up">' + esc(poemCurrent.text) + '，</span>' +
+          '<span class="poem-couplet-blank">＿＿＿＿＿？</span>';
+        submit.textContent = '对下句';
+      } else {
+        oppVerse.innerHTML = '以「<span class="poem-theme-char">' + esc(poemCurrent.text) + '</span>」为题，赋诗一句';
+        submit.textContent = '挥毫落笔';
+      }
+    }
+
+    showPrompt();
 
     ta.addEventListener('input', function () {
       count.textContent = ta.value.replace(/\s/g, '').length + ' 字';
+      mineVerse.textContent = ta.value.trim() || '尚未落笔';
     });
 
     submit.addEventListener('click', function () {
-      var poem = ta.value.trim();
-      if (!poem) { showToast('先写下你的诗作吧'); return; }
-      if (empty) empty.remove();
+      var text = ta.value.trim();
+      if (!text) { showToast('先写下你的诗句吧'); return; }
+      // 基本成句校验：至少 2 字以上，避免只写一个字就过
+      if (text.replace(/\s/g, '').length < 2) { showToast('再斟酌几字，方成诗句'); return; }
 
+      // 记录本轮
+      poemTurns.push({
+        type: poemCurrent.type,
+        opp: poemCurrent.text,
+        mine: text
+      });
+
+      poemRound++;
+      if (poemRound >= poemTotal) {
+        // 三轮结束，转入挂墙
+        renderPoemWall();
+        return;
+      }
+
+      // 下一轮
+      roundNo.textContent = (poemRound + 1);
+      ta.value = '';
+      count.textContent = '0 字';
+      mineVerse.textContent = '尚未落笔';
+      showPrompt();
+    });
+
+    ta.addEventListener('keydown', function (e) {
+      if ((e.key === 'Enter' || e.keyCode === 13) && (e.ctrlKey || e.metaKey)) {
+        e.preventDefault();
+        submit.click();
+      }
+    });
+  }
+
+  /* 三轮结束：挂墙结果界面（双方诗句交替、行楷竖排） */
+  function renderPoemWall() {
+    feastTitle.textContent = '诗成 · ' + feastSceneName;
+    var wallTitle = feastScene === 'outdoor' ? '湖心亭诗墙' : '孙楚楼诗墙';
+    feastBody.innerHTML =
+      '<div class="poem-wall-bg">' +
+        '<div class="poem-wall">' +
+          '<div class="feast-wall-title">' + wallTitle + '</div>' +
+          '<div class="poem-wall-papers" id="poemWallPapers"></div>' +
+          '<div class="poem-wall-actions">' +
+            '<button class="poem-action" id="poemShot" type="button">' +
+              '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="3.5"/><path d="M8 5 L9.5 3 H14.5 L16 5"/></svg>' +
+              '<span>截图保存</span>' +
+            '</button>' +
+            '<button class="poem-action" id="poemShare" type="button">' +
+              '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.7 10.6 L15.3 6.4 M8.7 13.4 L15.3 17.6"/></svg>' +
+              '<span>分享</span>' +
+            '</button>' +
+            '<button class="poem-action" id="poemNext" type="button">' +
+              '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12 H20 M14 6 L20 12 L14 18"/></svg>' +
+              '<span>下一局</span>' +
+            '</button>' +
+          '</div>' +
+        '</div>' +
+      '</div>';
+
+    var papers = feastBody.querySelector('#poemWallPapers');
+    var myName = getYaHao() || '你';
+    var oppName = feastPoet ? feastPoet.name : '名士';
+
+    // 一轮 = 一张纸：对方出题(上句/题面) + 我的答句，两行并排竖写在同张纸上
+    poemTurns.forEach(function (t, i) {
       var paper = document.createElement('div');
-      paper.className = 'feast-paper';
-      // 落款署名：有雅号用「[雅号] 题」，否则用「你」
-      var authorName = getYaHao() || '你';
-      paper.innerHTML = '<div class="feast-paper-poem">' + esc(poem) + '</div>' +
-        '<div class="feast-paper-author">—— ' + esc(authorName) + ' 题 于' + esc(feastSceneName) + '</div>';
-      wall.appendChild(paper);
+      paper.className = 'poem-wall-paper';
+      paper.setAttribute('data-round', i + 1);
 
-      // 文人的随机夸赞
-      setTimeout(function () {
-        var c = document.createElement('div');
-        c.className = 'feast-compliment';
-        var praise = feastOpponent === 'netizen'
-          ? NETIZEN_PRAISE[Math.floor(Math.random() * NETIZEN_PRAISE.length)]
-          : FEAST_PRAISE[Math.floor(Math.random() * FEAST_PRAISE.length)];
-        c.innerHTML = '<div class="msg-avatar">' + feastAvatar() + '</div>' +
-          '<div class="feast-compliment-bubble">' + esc(praise) + '</div>';
-        wall.appendChild(c);
-      }, 700);
+      // 题面（couplet=上句加逗号；theme=题字）
+      var oppLine = t.type === 'couplet' ? esc(t.opp) + '，' : '「' + esc(t.opp) + '」为题';
 
-      submit.disabled = true;
-      submit.textContent = '已挂上墙';
-      showToast('诗作已挂上' + (feastScene === 'outdoor' ? '竹林诗墙' : '酒馆诗墙'));
+      paper.innerHTML =
+        '<div class="poem-wall-round-tag">第' + (i + 1) + '首</div>' +
+        '<div class="poem-wall-cols">' +
+          '<div class="poem-wall-col opp">' +
+            '<div class="poem-wall-who">' + esc(oppName) + '</div>' +
+            '<div class="poem-wall-verse">' + oppLine + '</div>' +
+          '</div>' +
+          '<div class="poem-wall-col mine">' +
+            '<div class="poem-wall-who">' + esc(myName) + '</div>' +
+            '<div class="poem-wall-verse">' + esc(t.mine) + '</div>' +
+          '</div>' +
+        '</div>';
+      papers.appendChild(paper);
+    });
+
+    // 截图保存
+    var shot = feastBody.querySelector('#poemShot');
+    shot.addEventListener('click', function () {
+      showToast('请使用系统截图，或长按保存此墙');
+    });
+
+    // 分享
+    var share = feastBody.querySelector('#poemShare');
+    share.addEventListener('click', function () {
+      if (navigator.share) {
+        navigator.share({
+          title: '跨时空知己 · ' + wallTitle,
+          text: '我在「跨时空知己」与' + oppName + '对诗三首，' + wallTitle + '诗成！'
+        }).catch(function () {});
+      } else {
+        showToast('复制诗句，分享给好友吧');
+      }
+    });
+
+    // 下一局
+    var next = feastBody.querySelector('#poemNext');
+    next.addEventListener('click', function () {
+      renderPoem();
     });
   }
 
@@ -2853,6 +4564,449 @@ body.lock { overflow: hidden; }
   });
 
   feastBack.addEventListener('click', closeFeast);
+
+  /* ==========================================================================
+     百花宴 · 斗百草（文斗）
+     ========================================================================== */
+  var BAIHUA_PAIRS = [
+    ['观音柳', '罗汉松'],
+    ['君子竹', '美人蕉'],
+    ['夫妻花', '姊妹花'],
+    ['忘忧草', '解语花'],
+    ['红娘子', '白头翁'],
+    ['使君子', '覆盆子'],
+    ['金莲花', '玉簪花'],
+    ['龙须草', '凤尾竹'],
+    ['马蹄莲', '鸡冠花'],
+    ['金银花', '珍珠草'],
+    ['迎春花', '送春归'],
+    ['断肠草', '含笑花'],
+    ['满天星', '一点红'],
+    ['春兰', '秋菊'],
+    ['玉兰', '金桂'],
+    ['含羞草', '多情花'],
+    ['石竹', '水仙'],
+    ['合欢', '独活']
+  ];
+  var BAIHUA_PRAISE = [
+    '好对！此对仗工整，葳蕤生光！',
+    '妙！一草一木，皆成文章，当浮一大白！',
+    '善对！字字珠玑，草木也解风情！',
+    '好个巧对！老夫自叹弗如！',
+    '对得工整，名花配良对，赏心悦目！'
+  ];
+
+  /* 30 种植物 · 古代名(含诗词意象/典故) ↔ 现代名（古今对名 + 识百草共用）
+     hint：出题时念的精炼诗句/典故提示；source：答完展示的完整出处 */
+  /* 30 种植物 · 古代名(含诗词意象/典故) ↔ 现代名（古今对名 + 识百草共用）
+     img：识百草出题用的照片（images/plants/plant-NN.jpg，按清单 1~30 顺序） */
+  var PLANTS = [
+    { ancient: '忘忧草', modern: '萱草', hint: '「焉得谖草，言树之背」', source: '《诗经·伯兮》「焉得谖草，言树之背」，谖草即萱草，古人以为可忘忧。', img: './images/plants/plant-01.jpg' },
+    { ancient: '解语花', modern: '海棠', hint: '唐玄宗称杨妃为「解语花」', source: '唐玄宗称杨贵妃为「解语花」，后借指海棠花。', img: './images/plants/plant-02.jpg' },
+    { ancient: '花中君子', modern: '兰花', hint: '「不以无人而不芳」', source: '兰生幽谷，不以无人而不芳，故称「花中君子」。', img: './images/plants/plant-03.jpg' },
+    { ancient: '凌波仙子', modern: '水仙', hint: '「凌波微步，罗袜生尘」', source: '曹植《洛神赋》「凌波微步，罗袜生尘」，后人以此咏水仙。', img: './images/plants/plant-04.jpg' },
+    { ancient: '花王', modern: '牡丹', hint: '「国色天香，花中之王」', source: '牡丹国色天香，世称「花中之王」。', img: './images/plants/plant-05.jpg' },
+    { ancient: '月下美人', modern: '昙花', hint: '「夜半一现，惊鸿一瞥」', source: '昙花夜开即谢，如美人月下惊鸿一现。', img: './images/plants/plant-06.jpg' },
+    { ancient: '彼岸花', modern: '石蒜', hint: '「花开不见叶，叶生不见花」', source: '佛经以「曼珠沙华」称之，花开不见叶，故号彼岸。', img: './images/plants/plant-07.jpg' },
+    { ancient: '断肠草', modern: '钩吻', hint: '「愁肠寸断」之毒草', source: '古诗词多以「断肠」状离愁，此草剧毒，故名断肠。', img: './images/plants/plant-08.jpg' },
+    { ancient: '美人蕉', modern: '美人蕉', hint: '「红蕉当美人」', source: '白居易《东亭闲望》「绿桂为佳客，红蕉当美人」，美人蕉古称「红蕉」。', img: './images/plants/plant-09.jpg' },
+    { ancient: '红蕉', modern: '美人蕉', hint: '「红蕉当美人」', source: '美人蕉花色殷红如蕉，白居易「绿桂为佳客，红蕉当美人」即咏此花。', img: './images/plants/plant-10.jpg' },
+    { ancient: '玉簪', modern: '玉簪花', hint: '「嫩琼飞上紫云车」', source: '花形似玉簪，黄庭坚有「宴罢瑶池阿母家，嫩琼飞上紫云车」咏之。', img: './images/plants/plant-11.jpg' },
+    { ancient: '朝开暮落花', modern: '木槿', hint: '「颜如舜华」，朝开暮落', source: '《诗经》「颜如舜华」，木槿朝开暮落，古人叹其荣枯。', img: './images/plants/plant-12.jpg' },
+    { ancient: '满江红', modern: '浮萍', hint: '「浮萍一道开」，铺满江面', source: '浮萍铺满江面，红艳如染，故名满江红。', img: './images/plants/plant-13.jpg' },
+    { ancient: '书带草', modern: '麦冬', hint: '郑玄讲学处之「书带」', source: '东汉郑玄讲学处沿阶草，人称「书带草」，取书香之意。', img: './images/plants/plant-14.jpg' },
+    { ancient: '忍冬', modern: '金银花', hint: '「经冬不凋」，花黄白相间', source: '此藤经冬不凋，故称忍冬；花色黄白相间，又名金银花。', img: './images/plants/plant-15.jpg' },
+    { ancient: '岁寒三友·松', modern: '松树', hint: '「岁寒，然后知松柏之后凋」', source: '《论语》「岁寒，然后知松柏之后凋」，松柏经冬不凋，位列岁寒三友之首。', img: './images/plants/plant-16.jpg' },
+    { ancient: '罗汉松', modern: '罗汉松', hint: '「如罗汉坐禅」之松', source: '种子如披袈裟罗汉坐禅，故名罗汉松。', img: './images/plants/plant-17.jpg' },
+    { ancient: '观音柳', modern: '柽柳', hint: '「观音手中柳枝」', source: '柽柳枝柔色红，古人以为观音手中柳枝所化。', img: './images/plants/plant-18.jpg' },
+    { ancient: '折柳', modern: '柳树', hint: '「客舍青青柳色新」，折柳赠别', source: '古人折柳赠别，「柳」谐「留」，王维「客舍青青柳色新」。', img: './images/plants/plant-19.jpg' },
+    { ancient: '相思子', modern: '红豆', hint: '「此物最相思」', source: '王维「红豆生南国，春来发几枝，愿君多采撷，此物最相思」。', img: './images/plants/plant-20.jpg' },
+    { ancient: '花烛', modern: '红掌', hint: '「红烛高烧」之花', source: '花形如红烛高烧，佛焰苞火红，故称花烛。', img: './images/plants/plant-21.jpg' },
+    { ancient: '蝴蝶花', modern: '鸢尾', hint: '「花似蝴蝶翩跹」', source: '花似蝴蝶翩跹，古书称「蝴蝶花」，即今之鸢尾。', img: './images/plants/plant-22.jpg' },
+    { ancient: '蜀葵', modern: '蜀葵', hint: '「茎高一丈，花开红艳」', source: '蜀葵茎高花红，《本草》称其「一丈红」，亦径称蜀葵。', img: './images/plants/plant-23.jpg' },
+    { ancient: '一丈红', modern: '蜀葵', hint: '「茎高一丈，花开红艳」', source: '蜀葵茎高盈丈、花开红艳，古人雅称「一丈红」。', img: './images/plants/plant-24.jpg' },
+    { ancient: '秋英', modern: '波斯菊', hint: '「秋日成片」之英', source: '秋日成片开放，古书以「秋英」名之。', img: './images/plants/plant-25.jpg' },
+    { ancient: '太阳花', modern: '向日葵', hint: '「花随日转」，古称迎阳花', source: '花盘随日而转，古人称「迎阳花」「丈菊」，今名向日葵。', img: './images/plants/plant-26.jpg' },
+    { ancient: '金钱花', modern: '铜钱草', hint: '「叶圆如钱」', source: '叶圆如铜钱，古人以「金钱」名之，取富贵之兆。', img: './images/plants/plant-27.jpg' },
+    { ancient: '石竹', modern: '石竹', hint: '「生于石间，茎节如竹」', source: '生于石间、茎节如竹，故名石竹。', img: './images/plants/plant-28.jpg' },
+    { ancient: '芙蓉', modern: '荷花', hint: '「出淤泥而不染」', source: '周敦颐「出淤泥而不染」，荷又称水芙蓉、芙蕖。', img: './images/plants/plant-29.jpg' },
+    { ancient: '拒霜', modern: '木芙蓉', hint: '「秋深始开，不畏霜寒」', source: '木芙蓉秋深始开，不畏霜寒，故号「拒霜」。', img: './images/plants/plant-30.jpg' }
+  ];
+  var BAIMING_PRAISE = [
+    '正是此物！古今之名，一脉相承！',
+    '好记性！此花古今同芳，君果然博闻！',
+    '善！名虽两样，草木还是那一株！',
+    '妙哉！古称今名，皆在君胸中了！',
+    '对也！草木有本心，名号分古今！'
+  ];
+  var baihuaPoet = null;       // 对手文人
+  var baihuaRound = 0;         // 回合数
+  var baihuaCurrent = '';      // 对手当前报的花草名
+  var baihuaPairKey = '';      // 当前这对的另一半（正确答案）
+
+  /* 打开百花宴：先进入主菜单（识百草 / 斗百草 二选一） */
+  function openBaihua(poet) {
+    baihuaPoet = null;   // 不预设对手，进入子功能后由用户挑选
+    baihuaRound = 0;
+    baihuaCurrent = '';
+    baihuaPairKey = '';
+    feastPage.classList.add('open');
+    document.body.classList.add('lock');
+    renderBaihuaMenu();
+  }
+
+  /* 百花宴主菜单：古今对名 / 识百草 / 斗百草 */
+  function renderBaihuaMenu() {
+    feastTitle.textContent = '百花宴 · 葳蕤生光';
+    feastBody.innerHTML =
+      '<span class="feast-step-label">百 花 宴</span>' +
+      '<p class="feast-subtitle">草木有灵，请君择一雅事</p>' +
+      '<div class="feast-cards">' +
+        '<button class="feast-card" data-sub="pair" type="button">' +
+          '<span class="feast-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6 H20 M4 12 H14 M4 18 H18"/><circle cx="19" cy="12" r="1.4"/><circle cx="15" cy="18" r="1.4"/></svg></span>' +
+          '<span class="feast-card-info"><span class="feast-card-name">古今对名</span><span class="feast-card-desc">古名今名，一问一答</span></span>' +
+        '</button>' +
+        '<button class="feast-card" data-sub="know" type="button">' +
+          '<span class="feast-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8 V12 L14.5 14 M12 3 V5 M21 12 H19 M5 12 H3 M12 21 V19"/></svg></span>' +
+          '<span class="feast-card-info"><span class="feast-card-name">识百草</span><span class="feast-card-desc">观图辨花，识草木之名</span></span>' +
+        '</button>' +
+        '<button class="feast-card" data-sub="duel" type="button">' +
+          '<span class="feast-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12 C4 8 8 6 12 6 C16 6 20 8 20 12 C20 16 16 18 12 18 M12 6 C12 4 13 3 15 3 M9 21 C9 18 10 17 12 17 C14 17 15 18 15 21"/></svg></span>' +
+          '<span class="feast-card-info"><span class="feast-card-name">斗百草</span><span class="feast-card-desc">对仗花草，与名士斗才</span></span>' +
+        '</button>' +
+      '</div>';
+
+    feastBody.querySelectorAll('.feast-card').forEach(function (c) {
+      c.addEventListener('click', function () {
+        var sub = c.getAttribute('data-sub');
+        if (sub === 'pair') renderBaimingOpponent();
+        else if (sub === 'know') renderBaihuaKnow();
+        else renderBaihuaOpponent();
+      });
+    });
+  }
+
+  /* 百花宴 · 古今对名：择对手 */
+  function renderBaimingOpponent() {
+    feastTitle.textContent = '古今对名 · 择对手';
+    feastBody.innerHTML =
+      '<span class="feast-step-label">第 壹 步 · 择对手</span>' +
+      '<p class="feast-subtitle">欲与哪位名士，对一问古今草木之名？</p>' +
+      '<div class="feast-cards feast-poet-grid">' +
+        POETS.map(function (p) {
+          return '<button class="feast-card feast-poet-card" data-poet="' + esc(p.name) + '" type="button">' +
+            '<span class="feast-card-icon"><div style="width:38px;height:38px;border-radius:50%;overflow:hidden;">' + avatarHtml(p.avatar, p.name) + '</div></span>' +
+            '<span class="feast-card-info"><span class="feast-card-name">' + esc(p.name) + '</span><span class="feast-card-desc">' + esc(p.dynasty) + '</span></span>' +
+          '</button>';
+        }).join('') +
+      '</div>' +
+      '<button class="feast-next" id="baimingOppNext" type="button" disabled>下一步</button>';
+
+    var cards = feastBody.querySelectorAll('.feast-poet-card');
+    var next = feastBody.querySelector('#baimingOppNext');
+    cards.forEach(function (c) {
+      c.addEventListener('click', function () {
+        cards.forEach(function (x) { x.classList.remove('selected'); });
+        c.classList.add('selected');
+        baihuaPoet = findPoet(c.getAttribute('data-poet'));
+        next.disabled = false;
+      });
+    });
+    next.addEventListener('click', function () {
+      if (!baihuaPoet) return;
+      renderBaimingDuel();
+    });
+  }
+
+  /* 百花宴 · 古今对名：回合对答主界面 */
+  function renderBaimingDuel() {
+    feastTitle.textContent = '古今对名';
+    feastBody.innerHTML =
+      '<div class="feast-duel">' +
+        '<div class="feast-duel-char">古今对名 · 草木同名</div>' +
+        '<div class="feast-duel-log" id="baimingLog"></div>' +
+        '<div class="feast-input-bar">' +
+          '<input type="text" class="feast-input" id="baimingInput" placeholder="对上一个现代名…" autocomplete="off" />' +
+          '<button class="feast-send" id="baimingSend" type="button">对名</button>' +
+        '</div>' +
+      '</div>';
+
+    var log = feastBody.querySelector('#baimingLog');
+    var input = feastBody.querySelector('#baimingInput');
+    var send = feastBody.querySelector('#baimingSend');
+    var myName = getYaHao() || '你';
+    var oppName = baihuaPoet ? baihuaPoet.name : '名士';
+
+    function addBaiming(who, name, extra) {
+      var div = document.createElement('div');
+      div.className = 'duel-col ' + (who === 'me' ? 'me' : 'opponent');
+      var whoLabel = who === 'me' ? myName : esc(oppName);
+      div.innerHTML = '<span class="duel-who">' + whoLabel + '</span>' +
+        '<span class="duel-verse">' + esc(name) + '</span>' +
+        (extra ? '<span class="duel-penalty">' + esc(extra) + '</span>' : '');
+      log.insertBefore(div, log.firstChild);
+      log.scrollLeft = 0;
+    }
+
+    /* 用过的植物索引，避免重复 */
+    var usedIdx = {};
+    function pickPlant() {
+      var i;
+      do {
+        i = Math.floor(Math.random() * PLANTS.length);
+      } while (usedIdx[i] && Object.keys(usedIdx).length < PLANTS.length);
+      usedIdx[i] = true;
+      return PLANTS[i];
+    }
+
+    var currentPlant = null;
+
+    /* 对手报古代名（带精炼诗句/典故提示），我来对现代名 */
+    function opponentBaiming() {
+      currentPlant = pickPlant();
+      var hintText = currentPlant.hint ? '——' + currentPlant.hint : '';
+      addBaiming('opponent', '「' + currentPlant.ancient + '」' + hintText + '。此物，今世唤作何名？');
+    }
+
+    opponentBaiming();
+
+    function handleBaiming() {
+      var text = input.value.trim();
+      if (!text) return;
+      addBaiming('me', text);
+      input.value = '';
+
+      // 归一化：去掉空格，做模糊匹配（允许别名差异）
+      var norm = function (s) { return s.replace(/\s+/g, ''); };
+      var answers = currentPlant.modern.split(/[、/]/).map(norm); // 支持一个古代名对应多个现代名
+      if (answers.indexOf(norm(text)) !== -1) {
+        var praise = BAIMING_PRAISE[Math.floor(Math.random() * BAIMING_PRAISE.length)];
+        setTimeout(function () {
+          addBaiming('opponent', praise, '对上了！');
+          addBaiming('opponent', currentPlant.source, '典故');
+          opponentBaiming();
+        }, 700);
+        return;
+      }
+      // 没对上：提示正确今名 + 展示出处
+      setTimeout(function () {
+        addBaiming('opponent', '「' + currentPlant.ancient + '」今名「' + currentPlant.modern + '」。', '罚酒一杯！');
+        addBaiming('opponent', currentPlant.source, '典故');
+        opponentBaiming();
+      }, 700);
+    }
+
+    send.addEventListener('click', handleBaiming);
+    input.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.keyCode === 13) { e.preventDefault(); handleBaiming(); }
+    });
+  }
+
+  /* 百花宴 · 识百草：看图辨花选择题（从 30 种植物图库抽题） */
+  var knowUsed = {};      // 已用题目索引，避免重复
+  var knowScore = 0;      // 答对题数
+  var knowTotal = 0;      // 已答题数
+  var knowCurrent = null; // 当前题目
+
+  function renderBaihuaKnow() {
+    feastTitle.textContent = '百花宴 · 识百草';
+    knowUsed = {};
+    knowScore = 0;
+    knowTotal = 0;
+    feastBody.innerHTML =
+      '<span class="feast-step-label">识 百 草</span>' +
+      '<p class="feast-subtitle">观其形貌，辨其芳名</p>' +
+      '<div class="know-board">' +
+        '<div class="know-score" id="knowScore">已识 0 · 得中 0</div>' +
+        '<div class="know-stage" id="knowStage"></div>' +
+        '<div class="know-foot">' +
+          '<button class="feast-next" id="knowAgain" type="button">换一题</button>' +
+          '<button class="feast-next" id="knowQuit" type="button">重来</button>' +
+        '</div>' +
+      '</div>';
+
+    feastBody.querySelector('#knowAgain').addEventListener('click', function () { knowQuestion(); });
+    feastBody.querySelector('#knowQuit').addEventListener('click', function () { renderBaihuaKnow(); });
+
+    knowQuestion();
+  }
+
+  /* 抽取一题（随机、不重复，用尽则重置） */
+  function knowQuestion() {
+    var stage = feastBody.querySelector('#knowStage');
+    if (!stage) return;
+
+    var avail = [];
+    for (var i = 0; i < PLANTS.length; i++) { if (!knowUsed[i]) avail.push(i); }
+    if (avail.length === 0) { knowUsed = {}; avail = PLANTS.map(function (_, i) { return i; }); }
+
+    var idx = avail[Math.floor(Math.random() * avail.length)];
+    knowUsed[idx] = true;
+    knowCurrent = PLANTS[idx];
+
+    /* 4 个选项：正确答案 + 3 个干扰（现代名去重后随机取） */
+    var others = PLANTS
+      .map(function (p) { return p.modern; })
+      .filter(function (m, i, arr) { return arr.indexOf(m) === i; })   // 去重
+      .filter(function (m) { return m !== knowCurrent.modern; });
+    // 打乱干扰项取前 3 个
+    for (var k = others.length - 1; k > 0; k--) {
+      var j = Math.floor(Math.random() * (k + 1));
+      var t = others[k]; others[k] = others[j]; others[j] = t;
+    }
+    var opts = [knowCurrent.modern].concat(others.slice(0, 3));
+    // 打乱选项顺序
+    for (var m = opts.length - 1; m > 0; m--) {
+      var n = Math.floor(Math.random() * (m + 1));
+      var tt = opts[m]; opts[m] = opts[n]; opts[n] = tt;
+    }
+
+    stage.innerHTML =
+      '<div class="know-img"><img src="' + knowCurrent.img + '" alt="植物" /></div>' +
+      '<div class="know-ask">此是何物？</div>' +
+      '<div class="know-opts">' +
+        opts.map(function (o) {
+          return '<button class="know-opt" type="button" data-opt="' + esc(o) + '">' + esc(o) + '</button>';
+        }).join('') +
+      '</div>' +
+      '<div class="know-feedback" id="knowFeedback"></div>';
+
+    stage.querySelectorAll('.know-opt').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        knowAnswer(btn);
+      });
+    });
+  }
+
+  /* 作答判断 */
+  function knowAnswer(btn) {
+    var stage = feastBody.querySelector('#knowStage');
+    var fb = feastBody.querySelector('#knowFeedback');
+    var opts = stage.querySelectorAll('.know-opt');
+    var pick = btn.getAttribute('data-opt');
+    var right = pick === knowCurrent.modern;
+
+    knowTotal++;
+    if (right) knowScore++;
+
+    opts.forEach(function (o) {
+      o.disabled = true;
+      if (o.getAttribute('data-opt') === knowCurrent.modern) o.classList.add('right');
+      if (o === btn && !right) o.classList.add('wrong');
+    });
+
+    var name = right ? '正是「' + knowCurrent.modern + '」！' : '实为「' + knowCurrent.modern + '」';
+    fb.className = 'know-feedback ' + (right ? 'ok' : 'no');
+    fb.innerHTML =
+      '<div class="know-fb-title">' + name + '</div>' +
+      '<div class="know-fb-ancient">古称「' + esc(knowCurrent.ancient) + '」' + (knowCurrent.hint ? ' · ' + esc(knowCurrent.hint) : '') + '</div>' +
+      '<div class="know-fb-source">' + esc(knowCurrent.source) + '</div>';
+
+    var scoreEl = feastBody.querySelector('#knowScore');
+    if (scoreEl) scoreEl.textContent = '已识 ' + knowTotal + ' · 得中 ' + knowScore;
+  }
+
+  /* 百花宴：择对手（复用飞花令的对手网格样式） */
+  function renderBaihuaOpponent() {
+    feastTitle.textContent = '百花宴 · 择对手';
+    feastBody.innerHTML =
+      '<span class="feast-step-label">第 壹 步 · 择对手</span>' +
+      '<p class="feast-subtitle">百花宴上，欲与哪位名士斗百草？</p>' +
+      '<div class="feast-cards feast-poet-grid">' +
+        POETS.map(function (p) {
+          return '<button class="feast-card feast-poet-card" data-poet="' + esc(p.name) + '" type="button">' +
+            '<span class="feast-card-icon"><div style="width:38px;height:38px;border-radius:50%;overflow:hidden;">' + avatarHtml(p.avatar, p.name) + '</div></span>' +
+            '<span class="feast-card-info"><span class="feast-card-name">' + esc(p.name) + '</span><span class="feast-card-desc">' + esc(p.dynasty) + '</span></span>' +
+          '</button>';
+        }).join('') +
+      '</div>' +
+      '<button class="feast-next" id="baihuaOppNext" type="button" disabled>下一步</button>';
+
+    var cards = feastBody.querySelectorAll('.feast-poet-card');
+    var next = feastBody.querySelector('#baihuaOppNext');
+    cards.forEach(function (c) {
+      c.addEventListener('click', function () {
+        cards.forEach(function (x) { x.classList.remove('selected'); });
+        c.classList.add('selected');
+        baihuaPoet = findPoet(c.getAttribute('data-poet'));
+        next.disabled = false;
+      });
+    });
+    next.addEventListener('click', function () {
+      if (!baihuaPoet) return;
+      renderBaihuaDuel();
+    });
+  }
+
+  /* 百花宴：斗百草对局主界面 */
+  function renderBaihuaDuel() {
+    feastTitle.textContent = '百花宴 · 斗百草';
+    feastBody.innerHTML =
+      '<div class="feast-duel">' +
+        '<div class="feast-duel-char">百花宴 · 葳蕤生光</div>' +
+        '<div class="feast-duel-log" id="baihuaLog"></div>' +
+        '<div class="feast-input-bar">' +
+          '<input type="text" class="feast-input" id="baihuaInput" placeholder="对上一个花草名…" autocomplete="off" />' +
+          '<button class="feast-send" id="baihuaSend" type="button">应名</button>' +
+        '</div>' +
+      '</div>';
+
+    var log = feastBody.querySelector('#baihuaLog');
+    var input = feastBody.querySelector('#baihuaInput');
+    var send = feastBody.querySelector('#baihuaSend');
+    var myName = getYaHao() || '你';
+    var oppName = baihuaPoet ? baihuaPoet.name : '名士';
+
+    function addBaihua(who, name, extra) {
+      var div = document.createElement('div');
+      div.className = 'duel-col ' + (who === 'me' ? 'me' : 'opponent');
+      var whoLabel = who === 'me' ? myName : esc(oppName);
+      div.innerHTML = '<span class="duel-who">' + whoLabel + '</span>' +
+        '<span class="duel-verse">' + esc(name) + '</span>' +
+        (extra ? '<span class="duel-penalty">' + esc(extra) + '</span>' : '');
+      log.insertBefore(div, log.firstChild);
+      log.scrollLeft = 0;
+    }
+
+    /* 对手报一个花草名 */
+    function opponentBaihua() {
+      var pair = BAIHUA_PAIRS[baihuaRound % BAIHUA_PAIRS.length];
+      var pickA = Math.random() < 0.5;
+      baihuaCurrent = pickA ? pair[0] : pair[1];
+      baihuaPairKey = pickA ? pair[1] : pair[0];
+      addBaihua('opponent', baihuaCurrent);
+    }
+
+    opponentBaihua();
+
+    function handleBaihua() {
+      var text = input.value.trim();
+      if (!text) return;
+      addBaihua('me', text);
+      input.value = '';
+
+      // 对上了（正好是这对的另一半）
+      if (text === baihuaPairKey) {
+        baihuaRound++;
+        var praise = BAIHUA_PRAISE[Math.floor(Math.random() * BAIHUA_PRAISE.length)];
+        setTimeout(function () {
+          addBaihua('opponent', praise, '对上了！');
+          opponentBaihua();
+        }, 700);
+        return;
+      }
+      // 没对上：提示
+      var hint = '「' + baihuaCurrent + '」对「' + baihuaPairKey + '」方为工整，再想想？';
+      setTimeout(function () {
+        addBaihua('opponent', hint, '罚酒一杯！');
+      }, 700);
+    }
+
+    send.addEventListener('click', handleBaihua);
+    input.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.keyCode === 13) { e.preventDefault(); handleBaihua(); }
+    });
+  }
 
   /* ==========================================================================
      灵魂匹配测试问卷
@@ -2949,6 +5103,9 @@ body.lock { overflow: hidden; }
   var resultQuote = document.getElementById('resultQuote');
   var resultChatBtn = document.getElementById('resultChatBtn');
   var resultRetry = document.getElementById('resultRetry');
+  var resultBack = document.getElementById('resultBack');
+  var resultCrossDynastyBtn = document.getElementById('resultCrossDynastyBtn');
+  var resultCrossChooseBtn = document.getElementById('resultCrossChooseBtn');
 
   var quizIndex = 0;          // 当前题号（0-based）
   var quizAnswers = [];       // 每题选中的选项 key（A/B/C/D）
@@ -3082,7 +5239,12 @@ body.lock { overflow: hidden; }
 
   function proceedToQuiz() {
     var name = yahaoInput.value.trim();
-    if (name) saveYaHao(name);
+    if (name) {
+      saveYaHao(name);
+      // 已登录则立即把雅号同步到云端（与手机号账号绑定）
+      if (CLOUD_READY && cloud && cloudUser) saveProfileToCloud();
+      renderLoginUserBar();
+    }
     closeYahao();
     openQuiz();
   }
@@ -3123,11 +5285,13 @@ body.lock { overflow: hidden; }
     quizQuestion.textContent = q.question;
 
     var selected = quizAnswers[quizIndex] || null;
+    // 选项序号（甲/乙/丙/丁），内部仍用 A/B/C/D 参与匹配
+    var keyMap = { A: '甲', B: '乙', C: '丙', D: '丁' };
     var html = '';
     q.options.forEach(function (o) {
       var cls = 'quiz-option' + (o.key === selected ? ' selected' : '');
       html += '<button class="' + cls + '" data-key="' + o.key + '" type="button">';
-      html += '<span class="opt-key">' + o.key + '</span>';
+      html += '<span class="opt-key">' + (keyMap[o.key] || o.key) + '</span>';
       html += '<span class="opt-text"><b>' + esc(o.text) + '</b><span>' + esc(o.sub) + '</span></span>';
       html += '</button>';
     });
@@ -3198,6 +5362,18 @@ body.lock { overflow: hidden; }
     if (!getYaHao()) saveYaHao('旅人');
     saveMatch(poet);          // 持久化匹配结果（matchedPoet = 人物姓名）
     console.log('[跨时空知己] 问卷完成，匹配到:', poet.name, '| 雅号:', getYaHao());
+
+    // 立即渲染首页人像 + 名士录置顶（不依赖云端，本地持久化已就绪）
+    renderHomeSoulmate();
+    renderGalleryPin();
+
+    // 已登录则后台同步灵魂知己到云端（异步，不阻塞界面）
+    if (cloudUser) {
+      saveProfileToCloud().catch(function (err) {
+        console.warn('[跨时空知己] 云端同步失败（不影响本地显示）:', err && err.message);
+      });
+    }
+
     showResult(poet);
   }
 
@@ -3241,6 +5417,53 @@ body.lock { overflow: hidden; }
     renderQuiz();
   });
 
+  resultBack.addEventListener('click', function () {
+    resultPage.classList.remove('open');
+    quizPage.classList.remove('open');
+    switchPage('home');
+  });
+
+  /* ---------- 知己朝代 → 朝代关卡映射 ---------- */
+  var POET_DYNASTY_TO_ID = {
+    '先秦': 'xianqin',
+    '魏晋': 'sanguo',
+    '南北朝': 'nanbei',
+    '唐': 'suitang',
+    '宋': 'song',
+    '元': 'yuan',
+    '明': 'ming',
+    '清': 'qing'
+  };
+  function findDynastyByPoet(poet) {
+    if (!poet) return null;
+    var id = POET_DYNASTY_TO_ID[poet.dynasty];
+    if (!id) return null;
+    for (var i = 0; i < DYNASTIES.length; i++) {
+      if (DYNASTIES[i].id === id) return DYNASTIES[i];
+    }
+    return null;
+  }
+
+  /* 选项一：穿越到知己所在的朝代（直接进入该朝代地图识城市） */
+  resultCrossDynastyBtn.addEventListener('click', function () {
+    if (!matchedPoet) return;
+    var dyn = findDynastyByPoet(matchedPoet);
+    if (!dyn) {
+      showToast('该朝代的舆图还在绘制中，先去别处逛逛吧');
+      return;
+    }
+    resultPage.classList.remove('open');
+    quizPage.classList.remove('open');
+    startCityQuiz(dyn);
+  });
+
+  /* 选项二：携知己穿越到用户想去的朝代（先选朝代，再答题） */
+  resultCrossChooseBtn.addEventListener('click', function () {
+    resultPage.classList.remove('open');
+    quizPage.classList.remove('open');
+    openDynasty();
+  });
+
   /* ---------- 找他聊聊：事件委托 ---------- */
   galleryList.addEventListener('click', function (e) {
     var btn = e.target && e.target.closest ? e.target.closest('.poet-chat-btn') : null;
@@ -3249,7 +5472,7 @@ body.lock { overflow: hidden; }
     openChat(findPoet(name));
   });
 
-  /* ---------- 主按钮：开启跨时空奇遇 ---------- */
+  /* ---------- 主按钮：寻找灵魂知己（性格测试）/ 已匹配则进入聊天 ---------- */
   var cta = document.getElementById('cta');
   cta.addEventListener('click', function (e) {
     var rect = cta.getBoundingClientRect();
@@ -3262,23 +5485,691 @@ body.lock { overflow: hidden; }
     cta.appendChild(ripple);
     setTimeout(function () { ripple.remove(); }, 650);
 
+    // 已完成测试：直接进入与灵魂知己的聊天
+    if (homeChatMode && homeChatPoet) {
+      setTimeout(function () { openChat(homeChatPoet); }, 180);
+      return;
+    }
+
+    // 未匹配：进入灵魂契合度测试（先问雅号，再答题）
     setTimeout(function () {
-      // 已存雅号则直接进问卷，否则先弹出雅号设置
       if (getYaHao()) openQuiz();
       else openYahao();
     }, 180);
   });
 
+  /* ==========================================================================
+     朝代穿越 · 山河舆图（选择朝代 → 认都城/要津 → 解锁时空行馆）
+     地图采用 SVG 抽象古风舆图（后续可替换真实地图）
+     城市点位坐标基于 viewBox 0 0 400 520（横向为经度方向，纵向为纬度方向）
+     ========================================================================== */
+  /*
+     城市点位 x/y 采用底图的原始像素坐标；底图见 images/maps/ 目录。
+     每个朝代选用与其最贴合的真实历史舆图（教学地图），城市名与点位严格对应图上的标注。
+     mapW/mapH 为底图原始尺寸，buildCityMapSvg 据此设置 viewBox，使点位与底图一一对齐。
+  */
+  var DYNASTIES = [
+    {
+      id: 'xianqin', name: '先秦', years: '约前 2070 — 前 221', desc: '华夏文明滥觞',
+      map: './images/maps/zhanguo.jpg', mapW: 626, mapH: 595, mapCaption: '战国形势图',
+      cities: [
+        { name: '咸阳', note: '秦国都城', x: 186, y: 342 },
+        { name: '洛阳', note: '东周王都', x: 288, y: 336 },
+        { name: '临淄', note: '齐国都城', x: 447, y: 253 },
+        { name: '邯郸', note: '赵国都城', x: 336, y: 265 },
+        { name: '大梁', note: '魏国都城', x: 342, y: 322 },
+        { name: '郢', note: '楚国都城', x: 292, y: 462 },
+        { name: '蓟', note: '燕国都城', x: 386, y: 152 }
+      ]
+    },
+    {
+      id: 'qin', name: '秦', years: '前 221 — 前 207', desc: '一统六合',
+      map: './images/maps/qin.jpg', mapW: 571, mapH: 618, mapCaption: '秦朝形势图',
+      cities: [
+        { name: '咸阳', note: '秦朝都城', x: 228, y: 218 },
+        { name: '临洮', note: '陇西郡治·秦西陲', x: 112, y: 205 },
+        { name: '琅邪郡', note: '东方大郡', x: 445, y: 240 },
+        { name: '会稽郡', note: '东南大郡', x: 470, y: 335 },
+        { name: '南海郡', note: '岭南大郡', x: 300, y: 472 }
+      ]
+    },
+    {
+      id: 'han', name: '汉', years: '前 202 — 220', desc: '大汉雄风',
+      map: './images/maps/xihan.jpg', mapW: 549, mapH: 451, mapCaption: '西汉疆域图',
+      cities: [
+        { name: '长安', note: '西汉都城', x: 300, y: 270 },
+        { name: '敦煌', note: '河西重镇', x: 92, y: 193 },
+        { name: '武威郡', note: '河西四郡', x: 251, y: 232 },
+        { name: '南海郡', note: '岭南大郡', x: 351, y: 375 },
+        { name: '交趾郡', note: '南方边郡', x: 300, y: 404 }
+      ]
+    },
+    {
+      id: 'sanguo', name: '三国两晋', years: '220 — 420', desc: '鼎立与衣冠南渡',
+      map: './images/maps/sanguo.jpg', mapW: 812, mapH: 645, mapCaption: '三国鼎立形势图',
+      cities: [
+        { name: '洛阳', note: '曹魏都城', x: 492, y: 356 },
+        { name: '成都', note: '蜀汉都城', x: 393, y: 405 },
+        { name: '建业', note: '东吴都城', x: 583, y: 382 },
+        { name: '官渡', note: '官渡之战·中原要冲', x: 516, y: 353 },
+        { name: '荆州', note: '荆襄重镇', x: 490, y: 402 },
+        { name: '汉中', note: '蜀汉北门户', x: 452, y: 388 }
+      ]
+    },
+    {
+      id: 'nanbei', name: '南北朝', years: '420 — 589', desc: '南北对峙',
+      map: './images/maps/nanbeichao.jpg', mapW: 540, mapH: 542, mapCaption: '北齐北周陈对峙图',
+      cities: [
+        { name: '长安', note: '北周都城', x: 268, y: 233 },
+        { name: '邺', note: '北齐都城', x: 345, y: 187 },
+        { name: '建康', note: '南朝陈都城', x: 415, y: 270 }
+      ]
+    },
+    {
+      id: 'suitang', name: '隋唐', years: '581 — 907', desc: '盛世大唐',
+      map: './images/maps/tang.jpg', mapW: 751, mapH: 538, mapCaption: '唐朝前期疆域图',
+      cities: [
+        { name: '长安', note: '唐朝都城', x: 459, y: 293 },
+        { name: '洛阳', note: '唐朝东都', x: 504, y: 295 },
+        { name: '扬州', note: '东南都会', x: 577, y: 305 },
+        { name: '广州', note: '岭南都会', x: 513, y: 417 },
+        { name: '成都', note: '西南都会', x: 443, y: 347 }
+      ]
+    },
+    {
+      id: 'song', name: '宋', years: '960 — 1279', desc: '文治之世',
+      map: './images/maps/nansong.jpg', mapW: 741, mapH: 559, mapCaption: '金南宋西夏对峙图',
+      cities: [
+        { name: '临安', note: '南宋都城', x: 600, y: 370 },
+        { name: '开封', note: '北宋故都', x: 517, y: 304 },
+        { name: '燕京', note: '金国都城', x: 520, y: 236 },
+        { name: '兴庆', note: '西夏都城', x: 412, y: 263 },
+        { name: '上京', note: '金国上京', x: 585, y: 150 }
+      ]
+    },
+    {
+      id: 'yuan', name: '元', years: '1271 — 1368', desc: '蒙古一统',
+      map: './images/maps/yuan.jpg', mapW: 1080, mapH: 830, mapCaption: '元朝形势图（1330年）',
+      cities: [
+        { name: '大都', note: '元朝都城', x: 745, y: 384 },
+        { name: '上都', note: '元朝夏都', x: 742, y: 326 },
+        { name: '和宁', note: '岭北行省驻所', x: 508, y: 220 }
+      ]
+    },
+    {
+      id: 'ming', name: '明', years: '1368 — 1644', desc: '大明江山',
+      map: './images/maps/ming.jpg', mapW: 1647, mapH: 1280, mapCaption: '明朝疆域图（1433年）',
+      cities: [
+        { name: '京师（北京）', note: '明朝都城', x: 1105, y: 610 },
+        { name: '南京', note: '明朝留都·应天府', x: 1198, y: 828 },
+        { name: '嘉峪关', note: '明长城西端雄关', x: 640, y: 570 },
+        { name: '山海关', note: '明长城东端雄关', x: 1112, y: 520 }
+      ]
+    },
+    {
+      id: 'qing', name: '清', years: '1636 — 1912', desc: '帝国余晖',
+      map: './images/maps/qing.jpg', mapW: 481, mapH: 448, mapCaption: '清朝疆域图（1820年）',
+      cities: [
+        { name: '京师（北京）', note: '清朝都城', x: 292, y: 160 },
+        { name: '伊犁', note: '伊犁将军驻所', x: 86, y: 133 },
+        { name: '乌里雅苏台', note: '乌里雅苏台将军驻所', x: 176, y: 101 },
+        { name: '喇萨', note: '西藏驻藏大臣驻地', x: 130, y: 248 }
+      ]
+    }
+  ];
+
+  var dynastyPage = document.getElementById('dynastyPage');
+  var cityPage = document.getElementById('cityPage');
+  var dynastyList = document.getElementById('dynastyList');
+  var cityBody = document.getElementById('cityBody');
+  var cityTitle = document.getElementById('cityTitle');
+
+  var currentDynasty = null;   // 当前选择的朝代对象
+  var currentCityIdx = 0;      // 当前要认的第几个城市（等于已答对数量）
+  var cityWrongFlash = null;   // 答错时的闪烁计时器
+
+  /* 打开朝代选择页 */
+  function openDynasty() {
+    renderDynastyList();
+    dynastyPage.classList.add('open');
+    document.body.classList.add('lock');
+  }
+  function closeDynasty() {
+    dynastyPage.classList.remove('open');
+    document.body.classList.remove('lock');
+  }
+
+  /* 渲染朝代列表 */
+  function renderDynastyList() {
+    var html = '';
+    DYNASTIES.forEach(function (d) {
+      html +=
+        '<button class="dynasty-card" data-dynasty="' + esc(d.id) + '" type="button">' +
+          '<span class="dynasty-era">' + esc(d.name) + '</span>' +
+          '<span class="dynasty-info">' +
+            '<span class="dynasty-years">' + esc(d.years) + '</span>' +
+            '<span class="dynasty-capitals">' + esc(d.desc) + ' · 认其都城要津方可入馆</span>' +
+          '</span>' +
+          '<span class="dynasty-lock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 11 V7 C7 4.5 9.5 2 12 2 C14.5 2 17 4.5 17 7 V11"/><rect x="5" y="11" width="14" height="9" rx="2"/></svg></span>' +
+        '</button>';
+    });
+    dynastyList.innerHTML = html;
+    dynastyList.querySelectorAll('.dynasty-card').forEach(function (card) {
+      card.addEventListener('click', function () {
+        var id = card.getAttribute('data-dynasty');
+        var d = DYNASTIES.filter(function (x) { return x.id === id; })[0];
+        if (d) startCityQuiz(d);
+      });
+    });
+  }
+
+  /* 进入某朝代的城市点选闯关 */
+  function startCityQuiz(dyn) {
+    currentDynasty = dyn;
+    currentCityIdx = 0;
+    closeDynasty();
+    cityPage.classList.add('open');
+    document.body.classList.add('lock');
+    cityTitle.textContent = dyn.name + ' · 认都城';
+    renderCityQuiz();
+  }
+
+  function closeCity() {
+    cityPage.classList.remove('open');
+    document.body.classList.remove('lock');
+    if (cityWrongFlash) { clearTimeout(cityWrongFlash); cityWrongFlash = null; }
+    currentDynasty = null;
+  }
+
+  /* 渲染城市点选：SVG 舆图 + 当前目标城市 + 城市名选项 */
+  function renderCityQuiz() {
+    var dyn = currentDynasty;
+    if (!dyn) return;
+    var city = dyn.cities[currentCityIdx];
+
+    // 已全部答对 → 解锁
+    if (currentCityIdx >= dyn.cities.length) {
+      renderCityUnlocked();
+      return;
+    }
+
+    var doneCount = currentCityIdx; // 已答对数量（等于当前 index）
+
+    // 生成候选城市名（目标城市 + 同朝代其余城市 + 随机别朝城市，去重后取 6 个）
+    var pool = dyn.cities.map(function (c) { return c.name; });
+    DYNASTIES.forEach(function (od) {
+      if (od.id === dyn.id) return;
+      od.cities.forEach(function (c) {
+        if (pool.indexOf(c.name) === -1) pool.push(c.name);
+      });
+    });
+    // 去掉当前目标名本身，洗牌后取 5 个干扰项
+    var distractors = pool.filter(function (n) { return n !== city.name; });
+    shuffleArray(distractors);
+    distractors = distractors.slice(0, 5);
+    var options = [city.name].concat(distractors);
+    shuffleArray(options);
+
+    // 舆图上渲染所有点位（已答对的标红，其余标注占位「？」或城市名？——不直接显示目标名）
+    var svg = buildCityMapSvg(dyn);
+
+    var optHtml = options.map(function (n) {
+      return '<button class="city-opt" data-name="' + esc(n) + '" type="button">' + esc(n) + '</button>';
+    }).join('');
+
+    cityBody.innerHTML =
+      '<div class="city-mission">' +
+        '<span class="city-mission-tag">第 ' + (currentCityIdx + 1) + ' 站 · 共 ' + dyn.cities.length + ' 站</span>' +
+        '<p>请在舆图上找到 <em>' + esc(city.note) + '</em>，并从下方点选它的名字。</p>' +
+      '</div>' +
+      '<div class="city-progress">已点亮 <b>' + doneCount + '</b> / ' + dyn.cities.length + ' 座要津</div>' +
+      '<div class="city-map-wrap">' + svg +
+        '<div class="city-map-caption">舆图底本：' + esc(dyn.mapCaption || '') + '（真实历史舆图）</div>' +
+      '</div>' +
+      '<div class="city-options" id="cityOptions">' + optHtml + '</div>' +
+      '<div class="city-feedback" id="cityFeedback"></div>' +
+      '<div class="city-actions">' +
+        '<button class="city-btn" id="cityReset" type="button">重新来过</button>' +
+        '<button class="city-btn" id="cityExit" type="button">换个朝代</button>' +
+      '</div>';
+
+    bindCityOptions(dyn, city);
+    document.getElementById('cityReset').addEventListener('click', function () { startCityQuiz(dyn); });
+    document.getElementById('cityExit').addEventListener('click', function () { closeCity(); openDynasty(); });
+  }
+
+  /* 构建以真实历史舆图为底图的 SVG：图片铺满 viewBox，城市点位按原图像素坐标叠加 */
+  function buildCityMapSvg(dyn) {
+    var w = dyn.mapW || 626, h = dyn.mapH || 595;
+    var doneCount = currentCityIdx;
+    // 点位尺寸随底图宽度自适应（以 626px 为基准），保证不同尺寸地图上视觉一致
+    var scale = w / 626;
+    var ringR = Math.round(15 * scale);
+    var dotR = Math.max(3, Math.round(4.5 * scale));
+    var textDy = Math.round(-22 * scale);
+
+    var base = '<image href="' + esc(dyn.map || '') + '" x="0" y="0" width="' + w + '" height="' + h + '" preserveAspectRatio="xMidYMid meet"/>';
+
+    var points = dyn.cities.map(function (c, i) {
+      var cls = i < doneCount ? 'done' : '';
+      var label = i < doneCount ? c.name : '？';
+      return '<g class="city-point ' + cls + '" data-idx="' + i + '">' +
+        '<circle class="point-ring" cx="' + c.x + '" cy="' + c.y + '" r="' + ringR + '"/>' +
+        '<circle class="point-dot" cx="' + c.x + '" cy="' + c.y + '" r="' + dotR + '"/>' +
+        '<text x="' + c.x + '" y="' + (c.y + textDy) + '" text-anchor="middle" font-size="' + Math.round(13 * scale) + '">' + esc(label) + '</text>' +
+      '</g>';
+    }).join('');
+
+    return '<svg viewBox="0 0 ' + w + ' ' + h + '" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">' + base + points + '</svg>';
+  }
+
+  /* 绑定城市选项点击 */
+  function bindCityOptions(dyn, city) {
+    document.getElementById('cityOptions').querySelectorAll('.city-opt').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var name = btn.getAttribute('data-name');
+        var fb = document.getElementById('cityFeedback');
+        if (name === city.name) {
+          btn.classList.add('correct');
+          fb.textContent = '「' + city.name + '」正是 ' + city.note + '，点亮成功！';
+          fb.className = 'city-feedback good';
+          // 标记当前点位为已完成
+          currentCityIdx++;
+          setTimeout(function () { renderCityQuiz(); }, 700);
+        } else {
+          fb.textContent = '再想想——「' + name + '」并非 ' + city.note + '。';
+          fb.className = 'city-feedback bad';
+          btn.classList.add('used');
+        }
+      });
+    });
+  }
+
+  /* 全部答对：解锁时空行馆 */
+  function renderCityUnlocked() {
+    var dyn = currentDynasty;
+    cityBody.innerHTML =
+      '<div class="city-mission">' +
+        '<span class="city-mission-tag">穿越成功</span>' +
+        '<p>你已点亮 <em>' + esc(dyn.name) + '</em> 的 ' + dyn.cities.length + ' 座要津，行馆之门已为你敞开！</p>' +
+      '</div>' +
+      '<div class="city-map-wrap">' + buildCityMapSvg(dyn) +
+        '<div class="city-map-caption">舆图底本：' + esc(dyn.mapCaption || '') + '（真实历史舆图）</div>' +
+      '</div>' +
+      '<div class="city-actions" style="margin-top:24px;">' +
+        '<button class="city-btn primary" id="cityEnterHall" type="button">进入时空行馆</button>' +
+      '</div>';
+    document.getElementById('cityEnterHall').addEventListener('click', function () {
+      closeCity();
+      switchPage('mates');
+    });
+  }
+
+  /* 洗牌 */
+  function shuffleArray(a) {
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+
+  document.getElementById('dynastyBack').addEventListener('click', closeDynasty);
+  document.getElementById('cityBack').addEventListener('click', function () {
+    closeCity();
+    openDynasty();
+  });
+
+  /* 名士录内灵魂契合度测试入口（原性格测试，作为次级入口保留） */
+  document.getElementById('galleryQuizEntry').addEventListener('click', function () {
+    if (getYaHao()) openQuiz();
+    else openYahao();
+  });
+
+  /* ---------- 今日名士：每日轮换 ---------- */
+  // 以「年-月-日」生成稳定种子，同一天全国一致；跨天自动换人，轮着来
+  function dateSeed() {
+    var d = new Date();
+    return d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate();
+  }
+
+  var dailyPoet = null;
+
+  function renderDaily() {
+    var list = POETS.filter(function (p) { return p && p.name; });
+    if (!list.length) return;
+    // 用当天日期对人物总数取模，保证每天固定一人、按顺序轮换
+    var idx = dateSeed() % list.length;
+    dailyPoet = list[idx];
+
+    var avatarEl = document.getElementById('dailyAvatar');
+    var tagsEl = document.getElementById('dailyTags');
+    var nameEl = document.getElementById('dailyName');
+    var quoteEl = document.getElementById('dailyQuote');
+    var subEl = document.getElementById('dailySub');
+    var badgeEl = document.getElementById('dailyBadge');
+    if (!nameEl) return;
+
+    badgeEl.textContent = '每日一遇 · ' + dailyPoet.name;
+
+    // 头像：复用 avatarHtml（本地图片 > SVG key > 首字兜底）
+    avatarEl.innerHTML = '<span class="daily-avatar-inner">' + avatarHtml(dailyPoet.avatar, dailyPoet.name) + '</span>';
+
+    // 标签：朝代 + 首条事迹里提炼的标签（没有则只显示朝代）
+    var tag2 = '';
+    if (dailyPoet.deeds && dailyPoet.deeds[0]) {
+      tag2 = dailyPoet.deeds[0];
+    }
+    tagsEl.innerHTML = '<span>' + esc(dailyPoet.dynasty) + '</span>' + (tag2 ? '<span class="gold">' + esc(tag2) + '</span>' : '');
+
+    nameEl.textContent = dailyPoet.name;
+    quoteEl.textContent = dailyPoet.quote || '';
+    subEl.textContent = dailyPoet.dynasty + ' · 千古风流';
+  }
+
   /* ---------- 今日名士：找他聊聊 ---------- */
   var chatBtn = document.getElementById('chatBtn');
   chatBtn.addEventListener('click', function () {
-    openChat(findPoet('苏轼'));
+    openChat(dailyPoet || findPoet('苏轼'));
+  });
+
+  /* ==========================================================================
+     复式记账 · 丰乐楼账房 —— 帮古人编会计分录
+     ========================================================================== */
+  var ledgerPage = document.getElementById('ledgerPage');
+  var ledgerBody = document.getElementById('ledgerBody');
+  var ledgerTitle = document.getElementById('ledgerTitle');
+  var ledgerBack = document.getElementById('ledgerBack');
+  var ledgerHelpBtn = document.getElementById('ledgerHelpBtn');
+  var ledgerHelpPop = document.getElementById('ledgerHelpPop');
+
+  /* 科目 → 可接受的关键词（判卷用） */
+  var LEDGER_ACCTS = {
+    '库存现金': ['库存现金', '现金'],
+    '银行存款': ['银行存款', '存款', '钱庄'],
+    '应收账款': ['应收账款', '应收'],
+    '预付账款': ['预付账款', '预付'],
+    '原材料': ['原材料', '材料', '存货'],
+    '固定资产': ['固定资产'],
+    '应付账款': ['应付账款', '应付'],
+    '预收账款': ['预收账款', '预收', '订钱', '定金'],
+    '短期借款': ['短期借款', '借款'],
+    '实收资本': ['实收资本', '本钱', '本金'],
+    '主营业务收入': ['主营业务收入', '营业收入', '收入'],
+    '主营业务成本': ['主营业务成本', '营业成本', '成本'],
+    '管理费用': ['管理费用', '管理费', '费用'],
+    '财务费用': ['财务费用', '利息'],
+    '本年利润': ['本年利润', '利润']
+  };
+
+  /* 二十五桩买卖：t标题 d描述 h提示 dr借方 cr贷方（{a科目, n金额}） */
+  var LEDGER_CASES = [
+    { t: '开张本钱', d: '赵掌柜取出积蓄白银五十两（折五十贯）作本钱，尽数存入钱柜，丰乐楼今日开张。', h: '东家投进来的本钱，记账上算作酒楼欠东家的；钱柜里凭空多出的现钱又算什么？', dr: [{ a: '库存现金', n: 50 }], cr: [{ a: '实收资本', n: 50 }] },
+    { t: '添置家什', d: '花现钱八十贯，置办桌椅、灶具、柜台，皆可用上好些年。', h: '桌椅灶具能用多年，不是一次性耗掉的食材。', dr: [{ a: '固定资产', n: 80 }], cr: [{ a: '库存现金', n: 80 }] },
+    { t: '东家追加', d: '生意兴旺，东家再添白银五十贯投入楼中，扩充经营。', h: '与第二桩不同，这回钱是东家自愿再投进来的本钱。', dr: [{ a: '库存现金', n: 50 }], cr: [{ a: '实收资本', n: 50 }] },
+    { t: '赊购米面', d: '向粮商赊购米面，计三十贯，约定月底一并结清。', h: '货已到厨房，钱尚未付——欠着谁的？', dr: [{ a: '原材料', n: 30 }], cr: [{ a: '应付账款', n: 30 }] },
+    { t: '现购鱼鲜', d: '以现钱二十贯，从鱼市购鲜鱼、时蔬与好酒入厨房。', h: '现钱买货，一手交钱一手交货。', dr: [{ a: '原材料', n: 20 }], cr: [{ a: '库存现金', n: 20 }] },
+    { t: '赊购名酒', d: '向城外酒坊赊购陈年名酒十五贯，先记在账上。', h: '酒已入柜，酒钱未结。', dr: [{ a: '原材料', n: 15 }], cr: [{ a: '应付账款', n: 15 }] },
+    { t: '堂食现结', d: '今日堂食生意兴隆，收现钱十五贯。', h: '客人当场付钱，酒菜卖得的钱进账。', dr: [{ a: '库存现金', n: 15 }], cr: [{ a: '主营业务收入', n: 15 }] },
+    { t: '秀才挂账', d: '秀才李郎中宴客，酒菜计八贯，暂挂账，日后结清。', h: '酒菜已上桌，钱却还没收——这是客人欠酒楼的。', dr: [{ a: '应收账款', n: 8 }], cr: [{ a: '主营业务收入', n: 8 }] },
+    { t: '收回挂账', d: '李郎中送来八贯，将先前挂账一笔勾销。', h: '现钱进柜，先前的挂账也就没了。', dr: [{ a: '库存现金', n: 8 }], cr: [{ a: '应收账款', n: 8 }] },
+    { t: '预订定金', d: '客官预订寿宴，先付订钱十贯。', h: '钱先收了，宴席还没办——这是酒楼欠客人的一场席面。', dr: [{ a: '库存现金', n: 10 }], cr: [{ a: '预收账款', n: 10 }] },
+    { t: '寿宴办妥', d: '寿宴办妥，总价三十贯，扣去订钱十贯，另收现钱二十贯。', h: '先前的订钱此时才算真正入账，加上新收的现钱，共成酒菜收入。', dr: [{ a: '预收账款', n: 10 }, { a: '库存现金', n: 20 }], cr: [{ a: '主营业务收入', n: 30 }] },
+    { t: '季付房租', d: '季付房租二十五贯，现钱交与房东。', h: '房租是维持生意的开销，不是卖酒的本钱。', dr: [{ a: '管理费用', n: 25 }], cr: [{ a: '库存现金', n: 25 }] },
+    { t: '伙计工钱', d: '本月伙计工钱合计十二贯，现钱发放。', h: '付给伙计的酬劳，算在经管的费用里。', dr: [{ a: '管理费用', n: 12 }], cr: [{ a: '库存现金', n: 12 }] },
+    { t: '柴火木炭', d: '现钱五贯买柴火木炭，供灶下使用。', h: '烧掉的柴火是日常开销。', dr: [{ a: '管理费用', n: 5 }], cr: [{ a: '库存现金', n: 5 }] },
+    { t: '粉刷修缮', d: '粉刷修缮店面，花现钱八贯。', h: '修葺门面的花费，也是一笔费用。', dr: [{ a: '管理费用', n: 8 }], cr: [{ a: '库存现金', n: 8 }] },
+    { t: '打碎细瓷', d: '伙计失手打碎一套名贵细瓷，损失二贯。', h: '这套瓷器原是记在长期使用器物里的，如今没了。', dr: [{ a: '管理费用', n: 2 }], cr: [{ a: '固定资产', n: 2 }] },
+    { t: '钱庄借款', d: '周转吃紧，向钱庄借入一百贯，存入钱柜。', h: '借来的钱进了柜，同时也欠下钱庄一笔债。', dr: [{ a: '库存现金', n: 100 }], cr: [{ a: '短期借款', n: 100 }] },
+    { t: '借款付息', d: '月末付钱庄利息五贯，现钱结清。', h: '为借钱付出的代价，单有一门费用。', dr: [{ a: '财务费用', n: 5 }], cr: [{ a: '库存现金', n: 5 }] },
+    { t: '钱庄存款', d: '将闲置现钱四十贯存入钱庄生息。', h: '钱从钱柜挪到钱庄，酒楼的钱并未减少，只是换了个去处。', dr: [{ a: '银行存款', n: 40 }], cr: [{ a: '库存现金', n: 40 }] },
+    { t: '缴纳商税', d: '向官府缴纳商税六贯，现钱完纳。', h: '做生意要向官府纳税，这也是一项开销。', dr: [{ a: '管理费用', n: 6 }], cr: [{ a: '库存现金', n: 6 }] },
+    { t: '结清货款', d: '现钱三十贯，还清先前欠粮商的米面货款。', h: '欠粮商的钱一笔勾销，钱柜也少了现钱。', dr: [{ a: '应付账款', n: 30 }], cr: [{ a: '库存现金', n: 30 }] },
+    { t: '预付房租', d: '预先支付下月房租二十贯。', h: '钱先付了，服务还没享受到——这是房租的预付。', dr: [{ a: '预付账款', n: 20 }], cr: [{ a: '库存现金', n: 20 }] },
+    { t: '坏账一笔', d: '客人王员外拖欠酒钱五贯，家道中落，实难收回，权作坏账。', h: '这笔应收再也收不回，只能作费用认赔。', dr: [{ a: '管理费用', n: 5 }], cr: [{ a: '应收账款', n: 5 }] },
+    { t: '结转成本', d: '月末盘点，本期售出的酒菜食材成本共计四十五贯，予以结转。', h: '酒菜卖出去了，耗掉的食材本钱要从库里转出，成为卖酒菜的成本。', dr: [{ a: '主营业务成本', n: 45 }], cr: [{ a: '原材料', n: 45 }] },
+    { t: '月末结账', d: '月末结账：本月主营业务收入共一百二十贯，主营业务成本四十五贯，管理费用六十贯，财务费用五贯。请将收支结转"本年利润"，算出本月盈亏。', h: '两笔分录：先把收入转去本年利润（贷方），再把各项费用转来本年利润（借方）。收入一百二十、费用合计一百一十，本月净赚十贯。', dr: [{ a: '主营业务收入', n: 120 }, { a: '本年利润', n: 110 }], cr: [{ a: '本年利润', n: 120 }, { a: '主营业务成本', n: 45 }, { a: '管理费用', n: 60 }, { a: '财务费用', n: 5 }] }
+  ];
+
+  var ledgerIdx = 0;      // 第几桩（0-based）
+  var ledgerCorrect = 0;  // 一次答对的桩数
+  var ledgerLocked = false;
+
+  /* 中文数字 → 阿拉伯数值 */
+  function ledgerParseCn(str) {
+    var map = { '零': 0, '〇': 0, '一': 1, '二': 2, '两': 2, '三': 3, '四': 4, '五': 5, '六': 6, '七': 7, '八': 8, '九': 9 };
+    var total = 0, section = 0, num = 0;
+    for (var i = 0; i < str.length; i++) {
+      var ch = str.charAt(i);
+      if (map[ch] !== undefined) num = map[ch];
+      else if (ch === '十') { section += (num || 1) * 10; num = 0; }
+      else if (ch === '百') { section += (num || 1) * 100; num = 0; }
+    }
+    return total + section + num;
+  }
+  /* 从文本中提取所有数字（阿拉伯 + 中文），返回数值数组 */
+  function ledgerNums(text) {
+    var out = [], m;
+    var arabic = String(text).match(/\d+/g) || [];
+    arabic.forEach(function (x) { out.push(parseInt(x, 10)); });
+    var chinese = String(text).match(/[零〇一二两三四五六七八九十百]+/g) || [];
+    chinese.forEach(function (x) { var v = ledgerParseCn(x); if (v > 0) out.push(v); });
+    return out;
+  }
+  /* 判断某一侧的输入是否匹配本桩所有分录条目 */
+  function ledgerSideOk(text, entries) {
+    var t = String(text).replace(/\s+/g, '');
+    var nums = ledgerNums(t);
+    return entries.every(function (e) {
+      var kws = LEDGER_ACCTS[e.a] || [e.a];
+      var kwOk = kws.some(function (k) { return t.indexOf(k) !== -1; });
+      var amtOk = nums.indexOf(e.n) !== -1;
+      return kwOk && amtOk;
+    });
+  }
+  function ledgerFmt(entries) {
+    return entries.map(function (e) { return e.a + ' ' + e.n + '贯'; }).join('、');
+  }
+  /* 1~25 的中文大写序号 */
+  function ledgerCN(n) {
+    var d = ['零', '壹', '贰', '叁', '肆', '伍', '陆', '柒', '捌', '玖'];
+    if (n < 10) return d[n];
+    if (n === 10) return '拾';
+    if (n < 20) return '拾' + d[n - 10];
+    if (n === 20) return '贰拾';
+    return '贰拾' + d[n - 20];
+  }
+
+  /* 打开账房：先展示引子 */
+  function openLedger() {
+    ledgerIdx = 0;
+    ledgerCorrect = 0;
+    ledgerLocked = false;
+    ledgerPage.classList.add('open');
+    document.body.classList.add('lock');
+    renderLedgerIntro();
+  }
+  function closeLedger() {
+    ledgerPage.classList.remove('open');
+    document.body.classList.remove('lock');
+    ledgerHelpPop.classList.remove('open');
+    ledgerHelpBtn.classList.remove('on');
+  }
+
+  /* 引子页（古风小说开场） */
+  function renderLedgerIntro() {
+    ledgerTitle.textContent = '丰乐楼账房';
+    ledgerBody.innerHTML =
+      '<div class="ledger-intro">' +
+        '<div class="li-kicker">复 式 记 账</div>' +
+        '<div class="li-title">丰乐楼账房</div>' +
+        '<div class="li-place">北宋 · 汴京 · 州桥之西</div>' +
+        '<div class="li-scroll">' +
+          '<p>宣和年间，汴京城里最热闹的所在，莫过于州桥之西的<em>丰乐楼</em>。三层高楼，飞檐接汉；入夜灯火映着汴水，歌管之声直到天明。南来北往的客商、赶考的举子、闲坐的士人，都爱在此叫一壶好酒，点几样时鲜小菜。</p>' +
+          '<p>楼里的<em>赵老东家</em>，是个性情豪爽的人。他做得一手好菜，待客也热忱，唯独一件事情教他头疼——<em>记账</em>。他的账簿上，今日"收钱三十贯"，明日"付米钱若干"，一笔一笔流水似的记着，到月末却总也说不清究竟赚了还是赔了。伙计们偶尔打马虎眼，他也无从查证，只能捋着胡子干着急。</p>' +
+          '<p>一日，你因缘际会穿越至此，被赵老东家错认作远房侄儿，硬是拉进账房，请帮他打理这摊账簿。你暗自思忖：我自幼习得那<em>复式记账</em>之法，讲究"有借必有贷，借贷必相等"——一笔生意，两边落账，分毫不差，正可助老东家理清这笔糊涂账。</p>' +
+          '<p>于是你铺开一张新纸，研墨提笔。赵老东家立在一旁道："小友且慢，我把这一桩桩买卖说与你听，你替我把它们一笔笔写成<em>借</em>、<em>贷</em>，可好？"</p>' +
+          '<span class="li-seal">账房新任</span>' +
+        '</div>' +
+        '<button class="ledger-enter" id="ledgerStart" type="button">阅毕 · 入账房 →</button>' +
+      '</div>';
+    ledgerBody.scrollTop = 0;
+    ledgerBody.querySelector('#ledgerStart').addEventListener('click', function () {
+      renderLedgerQuiz();
+    });
+  }
+
+  /* 答题页 */
+  function renderLedgerQuiz() {
+    var c = LEDGER_CASES[ledgerIdx];
+    ledgerLocked = false;
+    var pct = Math.round((ledgerIdx / LEDGER_CASES.length) * 100);
+    ledgerBody.innerHTML =
+      '<div class="ledger-quiz">' +
+        '<div class="lq-top">' +
+          '<span class="lq-count">第 <b>' + (ledgerIdx + 1) + '</b> / ' + LEDGER_CASES.length + ' 桩</span>' +
+          '<span class="lq-correct">已记对 ' + ledgerCorrect + ' 桩</span>' +
+        '</div>' +
+        '<div class="lq-bar"><div class="lq-bar-fill" id="lqBarFill" style="width:' + pct + '%"></div></div>' +
+        '<div class="lq-step">赵 掌 柜 · 口 述</div>' +
+        '<div class="lq-biz">' +
+          '<div class="lq-biz-title">第' + ledgerCN(ledgerIdx + 1) + '桩 · ' + esc(c.t) + '</div>' +
+          '<div class="lq-biz-desc">' + esc(c.d) + '</div>' +
+          '<div class="lq-hint"><em>账房提点：</em>' + esc(c.h) + '</div>' +
+        '</div>' +
+        '<div class="lq-entry-label">请替掌柜记下这桩分录（科目 + 金额，多笔用顿号隔开）</div>' +
+        '<div class="lq-row"><span class="lq-side debit">借</span><input class="lq-input" id="lqDebit" type="text" autocomplete="off" placeholder="如：库存现金 50贯、原材料 20贯" /></div>' +
+        '<div class="lq-row"><span class="lq-side credit">贷</span><input class="lq-input" id="lqCredit" type="text" autocomplete="off" placeholder="如：实收资本 50贯、应付账款 20贯" /></div>' +
+        '<button class="lq-submit" id="lqSubmit" type="button">落 笔 记 账</button>' +
+        '<div class="lq-feedback" id="lqFeedback"></div>' +
+      '</div>';
+    ledgerBody.scrollTop = 0;
+
+    var debitEl = ledgerBody.querySelector('#lqDebit');
+    var creditEl = ledgerBody.querySelector('#lqCredit');
+    ledgerBody.querySelector('#lqSubmit').addEventListener('click', function () { ledgerSubmit(debitEl, creditEl); });
+    function onEnter(e) { if (e.key === 'Enter' || e.keyCode === 13) { e.preventDefault(); ledgerSubmit(debitEl, creditEl); } }
+    debitEl.addEventListener('keydown', onEnter);
+    creditEl.addEventListener('keydown', onEnter);
+    debitEl.focus();
+  }
+
+  /* 判卷 */
+  function ledgerSubmit(debitEl, creditEl) {
+    if (ledgerLocked) return;
+    var d = debitEl.value.trim(), cr = creditEl.value.trim();
+    if (!d && !cr) { debitEl.focus(); return; }
+    var c = LEDGER_CASES[ledgerIdx];
+    var ok = ledgerSideOk(d, c.dr) && ledgerSideOk(cr, c.cr);
+    var fb = ledgerBody.querySelector('#lqFeedback');
+    var bar = ledgerBody.querySelector('#lqBarFill');
+
+    if (ok) {
+      ledgerLocked = true;
+      ledgerCorrect++;
+      fb.className = 'lq-feedback ok show';
+      fb.innerHTML = '<div class="lq-fb-title">✓ 记账无误，分毫不差！</div>' +
+        '<div class="lq-fb-ans"><span class="j-line"><b class="d">借</b>　' + esc(ledgerFmt(c.dr)) + '</span>' +
+        '<span class="j-line"><b class="c">贷</b>　' + esc(ledgerFmt(c.cr)) + '</span></div>';
+      var correctEl = ledgerBody.querySelector('.lq-correct');
+      if (correctEl) correctEl.textContent = '已记对 ' + ledgerCorrect + ' 桩';
+      if (bar) bar.style.width = Math.round(((ledgerIdx + 1) / LEDGER_CASES.length) * 100) + '%';
+      setTimeout(function () {
+        ledgerIdx++;
+        if (ledgerIdx >= LEDGER_CASES.length) renderLedgerDone();
+        else renderLedgerQuiz();
+      }, 900);
+    } else {
+      fb.className = 'lq-feedback no show';
+      fb.innerHTML =
+        '<div class="lq-fb-title">差之毫厘 · 且看正确记法</div>' +
+        '<div class="lq-fb-ans">' +
+          '<span class="j-line"><b class="d">借</b>　' + esc(ledgerFmt(c.dr)) + '</span>' +
+          '<span class="j-line"><b class="c">贷</b>　' + esc(ledgerFmt(c.cr)) + '</span>' +
+        '</div>' +
+        '<button class="lq-next" id="lqNext" type="button">记下了 · 下一桩 →</button>';
+      ledgerBody.querySelector('#lqNext').addEventListener('click', function () {
+        ledgerIdx++;
+        if (ledgerIdx >= LEDGER_CASES.length) renderLedgerDone();
+        else renderLedgerQuiz();
+      });
+      fb.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+  }
+
+  /* 完成页：延续开头情节，赵老东家致谢 */
+  function renderLedgerDone() {
+    var total = LEDGER_CASES.length;
+    var grade;
+    if (ledgerCorrect === total) grade = '二十五桩，桩桩分明，分毫不差。';
+    else if (ledgerCorrect >= 20) grade = '账目条理清晰，偶有小疵无伤大雅。';
+    else if (ledgerCorrect >= 12) grade = '已入门径，借贷之间尚有些生疏。';
+    else grade = '账房之道贵在细心，从头再来，自能融会贯通。';
+
+    /* 东家的谢辞按记对多少分三档，语气一贯是那位捋须豪爽的老掌柜 */
+    var thanks;
+    if (ledgerCorrect >= 20) {
+      thanks =
+        '<p>老夫开这丰乐楼几十年，账本摞起来比人还高，可从没哪一回像今日这般透亮。往日伙计多支了柴火钱、偷拿了酒钱，老夫也瞧不出来；如今一笔<em>借</em>、一笔<em>贷</em>，来处去处写得清清楚楚，两下一对分毫不差——谁也别想再糊弄老夫喽！</p>' +
+        '<p>这一个月的盈亏，老夫也算明白了：酒菜卖得一百二十贯，除却本钱、房租、工钱与利息，净赚十贯。这十贯，实打实是你的功劳。</p>' +
+        '<p>那日把你错认作远房侄儿，如今想来只是一桩笑谈。可认错了人，这份本事却是真的。小友若不嫌弃，丰乐楼往后的账，便都交给你了！</p>';
+    } else if (ledgerCorrect >= 12) {
+      thanks =
+        '<p>老夫开这丰乐楼几十年，账本记了十几摞，到月末却总也说不清赚赔。今日看你一笔笔写下来，<em>借</em>有来处、<em>贷</em>有去处，竟也渐渐透亮了。</p>' +
+        '<p>这一个月，酒菜卖得一百二十贯，除去本钱与各项开销，净赚十贯——总算有本明白账了。中间虽有二三笔生疏，老夫看你捋着胡子想了半晌，那份用心，老夫都看在眼里。</p>' +
+        '<p>那日错认你作远房侄儿，如今想来好笑。丰乐楼的账房，老夫想替你留着，你若肯，多来几回便熟了。</p>';
+    } else {
+      thanks =
+        '<p>老夫这几十年，最怕的就是这本糊涂账。今日你陪老夫把二十五桩买卖一桩桩理过，虽还有些生疏，可<em>有借必有贷</em>这句话，老夫这回是真记住了。</p>' +
+        '<p>账理清了，心里也亮堂。酒菜卖得一百二十贯，除去本钱与各项开销，净赚十贯——这可是老夫头一回算得这般明白。</p>' +
+        '<p>那日错认你作远房侄儿，如今想来是桩趣事。账房这道，贵在细心，你若愿意，改日再来，老夫陪你慢慢理。</p>';
+    }
+
+    ledgerBody.innerHTML =
+      '<div class="ledger-done">' +
+        '<div class="ld-seal">谢</div>' +
+        '<div class="ld-kicker">丰乐楼 · 月末灯下</div>' +
+        '<div class="ld-title">东家有言</div>' +
+        '<p class="ld-narration">赵老东家捧着那本新账，从第一页翻到最后一页，指头顺着墨迹一路捋下去，忽然拍案大笑，惊得檐下麻雀扑棱棱飞起。</p>' +
+        '<div class="ld-speech">' + thanks +
+          '<div class="ld-sign">—— 赵老东家 · 捋须而笑</div>' +
+        '</div>' +
+        '<div class="ld-score">二十五桩，一次记对 <b>' + ledgerCorrect + '</b> 桩</div>' +
+        '<p class="ld-comment">' + esc(grade) + '</p>' +
+        '<div class="ld-btns">' +
+          '<button class="ld-again" id="ldAgain" type="button">再理一遍</button>' +
+          '<button class="ld-back" id="ldBack" type="button">返回行馆</button>' +
+        '</div>' +
+      '</div>';
+    ledgerBody.scrollTop = 0;
+    ledgerBody.querySelector('#ldAgain').addEventListener('click', openLedger);
+    ledgerBody.querySelector('#ldBack').addEventListener('click', closeLedger);
+  }
+
+  /* 账房页事件绑定 */
+  ledgerBack.addEventListener('click', closeLedger);
+  ledgerHelpBtn.addEventListener('click', function (e) {
+    e.stopPropagation();
+    var on = ledgerHelpPop.classList.toggle('open');
+    ledgerHelpBtn.classList.toggle('on', on);
+  });
+  ledgerHelpPop.addEventListener('click', function (e) { e.stopPropagation(); });
+  document.addEventListener('click', function () {
+    if (ledgerHelpPop.classList.contains('open')) {
+      ledgerHelpPop.classList.remove('open');
+      ledgerHelpBtn.classList.remove('on');
+    }
   });
 
   /* ---------- 初始化图鉴与知己阁 ---------- */
+  renderDaily();
   renderGallery();
   renderMates();
   renderGalleryPin();
+  renderHomeSoulmate();
+
+  /* ---------- 恢复云端会话（登录态 + 云端灵魂知己） ---------- */
+  restoreCloudSession();
 })();
 </script>
 </body>
